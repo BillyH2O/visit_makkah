@@ -152,7 +152,7 @@ const HighlightCard = ({
               )}
 
               {/* Sélecteur/Counter et bouton Réserver */}
-              <div className="flex flex-wrap items-center gap-3 w-full">
+              <div className="flex flex-col items-stretch gap-3 w-full sm:flex-row sm:flex-wrap sm:items-center">
                 {hasPrice && enableQuantity && productId ? (
                   isCounterProduct ? (
                     <Counter 
@@ -167,7 +167,8 @@ const HighlightCard = ({
                       onValueChange={setPeopleCount}
                       placeholder={categoryCode === 'SADAQA' ? 'Quantité' : 'Nombre de personnes...'}
                       label={categoryCode === 'SADAQA' ? 'Quantité' : 'Nombre de personnes au total'}
-                      triggerClassName={categoryCode === 'SADAQA' ? 'px-3' : undefined}
+                      className="w-full sm:w-auto"
+                      triggerClassName={cn('w-full! sm:w-fit! h-11 sm:h-9', categoryCode === 'SADAQA' && 'px-3')}
                       isSadaqa={categoryCode === 'SADAQA'}
                     />
                   )
@@ -178,7 +179,7 @@ const HighlightCard = ({
                     productId={productId} 
                     label={buttonLabel} 
                     variant="primary" 
-                    className="w-fit h-fit shrink-0" 
+                    className="w-full sm:w-fit h-fit shrink-0 py-3 sm:py-2" 
                     peopleCount={enableQuantity ? (peopleCount || 1) : 1}
                     reservationDate={enableCalendar ? selectedDate : undefined}
                     disabled={enableCalendar ? (!selectedDate || (enableQuantity && peopleCount === undefined)) : (enableQuantity && peopleCount === undefined)}

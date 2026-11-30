@@ -26,8 +26,8 @@ export default function CheckoutButton({ productId, quantity = 1, peopleCount, r
   const [accepted, setAccepted] = useState(false)
 
   return (
-    <div className={inline ? 'flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3' : 'space-y-2'}>
-      <label className="flex w-fit items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs leading-snug font-medium text-black shadow-sm backdrop-blur-sm cursor-pointer">
+    <div className={inline ? 'flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center' : 'space-y-2'}>
+      <label className={cn('flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs leading-snug font-medium text-black shadow-sm backdrop-blur-sm cursor-pointer', inline ? 'justify-center py-2.5 sm:w-fit sm:justify-start sm:py-1.5' : 'w-fit')}>
         <input
           type="checkbox"
           className="h-4 w-4 shrink-0 cursor-pointer accent-black"
