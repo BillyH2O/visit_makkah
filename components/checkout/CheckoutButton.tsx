@@ -25,16 +25,16 @@ export default function CheckoutButton({ productId, quantity = 1, peopleCount, r
 
   return (
     <div className="space-y-2">
-      <label className="flex items-start gap-2 text-[11px] leading-snug text-black/70 dark:text-white/70 cursor-pointer">
+      <label className="flex w-fit items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs leading-snug font-medium text-black shadow-sm backdrop-blur-sm cursor-pointer">
         <input
           type="checkbox"
-          className="mt-0.5"
+          className="h-4 w-4 shrink-0 cursor-pointer accent-black"
           checked={accepted}
           onChange={(e) => setAccepted(e.target.checked)}
         />
         <span>
           J&apos;accepte les{' '}
-          <Link href={LEGAL_PATHS.cgv} target="_blank" className="underline text-primary">
+          <Link href={LEGAL_PATHS.cgv} target="_blank" className="underline font-semibold text-black">
             CGV
           </Link>
         </span>
