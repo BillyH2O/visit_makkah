@@ -19,24 +19,33 @@ type Props = {
   disabled?: boolean
   /** Sur PC : case CGV et bouton côte à côte au lieu d'empilés */
   inline?: boolean
+  /** Couleur du fond derrière la case CGV (mode inline) : texte adapté, sans pastille */
+  tone?: 'light' | 'dark'
 }
 
-export default function CheckoutButton({ productId, quantity = 1, peopleCount, reservationDate, className, label = 'Réserver', size = 'sm', variant = 'secondary', disabled, inline = false }: Props) {
+export default function CheckoutButton({ productId, quantity = 1, peopleCount, reservationDate, className, label = 'Réserver', size = 'sm', variant = 'secondary', disabled, inline = false, tone }: Props) {
   const { startCheckout, loading } = useCheckout()
   const [accepted, setAccepted] = useState(false)
 
   return (
-    <div className={inline ? 'flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center' : 'space-y-2'}>
-      <label className={cn('flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs leading-snug font-medium text-black shadow-sm backdrop-blur-sm cursor-pointer', inline ? 'justify-center py-2.5 sm:w-fit sm:justify-start sm:py-1.5' : 'w-fit')}>
+    <div className={inline ? 'flex w-full flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between' : 'space-y-2'}>
+      <label
+        className={cn(
+          'flex w-fit items-center gap-2 cursor-pointer',
+          tone
+            ? cn('text-sm', tone === 'dark' ? 'text-white/85' : 'text-black/75')
+            : 'rounded-full bg-white/90 px-3 py-1.5 text-xs leading-snug font-medium text-black shadow-sm backdrop-blur-sm'
+        )}
+      >
         <input
           type="checkbox"
-          className="h-4 w-4 shrink-0 cursor-pointer accent-black"
+          className={cn('h-4 w-4 shrink-0 cursor-pointer', tone ? 'accent-primary' : 'accent-black')}
           checked={accepted}
           onChange={(e) => setAccepted(e.target.checked)}
         />
         <span>
           J&apos;accepte les{' '}
-          <Link href={LEGAL_PATHS.cgv} target="_blank" className="underline font-semibold text-black">
+          <Link href={LEGAL_PATHS.cgv} target="_blank" className={cn('underline font-semibold', tone === 'dark' ? 'text-white' : 'text-black')}>
             CGV
           </Link>
         </span>

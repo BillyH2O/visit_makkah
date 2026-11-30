@@ -116,13 +116,14 @@ const HighlightCard = ({
 
   return (
     <div className="w-full" style={color ? { backgroundColor: color } : undefined}>
-      <div className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-12 xl:px-32 2xl:px-0 py-32">
-        <div className={`flex ${directionClass} flex-col-reverse gap-16 items-center justify-between`}>
-          <div className="w-full max-w-[500px] flex flex-col gap-16 items-center justify-center lg:items-start">
-            <h3 className={`${descriptionClassName} w-[85%] sm:w-[600px] lg:w-full text-3xl sm:text-5xl text-center lg:text-left`}>{title}</h3>
+      <div className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-12 xl:px-32 2xl:px-0 py-16 lg:py-32">
+        <div className={`flex ${directionClass} flex-col-reverse gap-10 lg:gap-16 items-center justify-between`}>
+          <div className="w-full max-w-[500px] flex flex-col gap-8 lg:gap-12 items-start justify-center">
+            <h3 className={`${descriptionClassName} w-full text-3xl sm:text-5xl text-left`}>{title}</h3>
             <div className={`${descriptionClassName} text-base`} dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
-            <div className="w-full flex flex-col gap-6">
+            <div className="w-full flex flex-col gap-5">
               <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-4 flex-wrap">
                 <div className="flex gap-2 items-end flex-wrap">
                   {displayFirstPrice && (
                     <h3 className={`text-3xl md:text-5xl whitespace-nowrap line-through ${
@@ -134,6 +135,27 @@ const HighlightCard = ({
                       ? (descriptionTextColor === 'light' ? 'text-primary' : 'text-black')
                       : 'text-primary'
                   }`}>{displayPrice}</h3>
+                </div>
+                {hasPrice && enableQuantity && productId ? (
+                  isCounterProduct ? (
+                    <Counter 
+                      value={peopleCount || 1} 
+                      onValueChange={setPeopleCount}
+                      min={1}
+                      max={1000}
+                      triggerClassName="w-fit h-11 bg-white"
+                    />
+                  ) : (
+                    <Selector 
+                      value={peopleCount} 
+                      onValueChange={setPeopleCount}
+                      placeholder={categoryCode === 'SADAQA' ? 'Quantité' : 'Nombre de personnes...'}
+                      label={categoryCode === 'SADAQA' ? 'Quantité' : 'Nombre de personnes au total'}
+                      triggerClassName={cn('h-11 bg-white', categoryCode === 'SADAQA' && 'px-3')}
+                      isSadaqa={categoryCode === 'SADAQA'}
+                    />
+                  )
+                ) : null}
                 </div>
                 {infoLabel ? <p className={`text-base wrap-break-word ${descriptionTextColor === 'light' ? 'text-primary' : 'text-black'}`}>{infoLabel}</p> : null}
               </div>
@@ -152,36 +174,15 @@ const HighlightCard = ({
               )}
 
               {/* Sélecteur/Counter et bouton Réserver */}
-              <div className="flex flex-col items-stretch gap-3 w-full sm:flex-row sm:flex-wrap sm:items-center">
-                {hasPrice && enableQuantity && productId ? (
-                  isCounterProduct ? (
-                    <Counter 
-                      value={peopleCount || 1} 
-                      onValueChange={setPeopleCount}
-                      min={1}
-                      max={1000}
-                      className="w-full sm:w-auto"
-                      triggerClassName="w-full sm:w-fit h-11 sm:h-10 bg-white"
-                    />
-                  ) : (
-                    <Selector 
-                      value={peopleCount} 
-                      onValueChange={setPeopleCount}
-                      placeholder={categoryCode === 'SADAQA' ? 'Quantité' : 'Nombre de personnes...'}
-                      label={categoryCode === 'SADAQA' ? 'Quantité' : 'Nombre de personnes au total'}
-                      className="w-full sm:w-auto"
-                      triggerClassName={cn('w-full! sm:w-fit! h-11 sm:h-9', categoryCode === 'SADAQA' && 'px-3')}
-                      isSadaqa={categoryCode === 'SADAQA'}
-                    />
-                  )
-                ) : null}
+              <div className="w-full">
                 {hasPrice && productId ? (
                   <CheckoutButton 
                     inline
+                    tone={descriptionTextColor === 'light' ? 'dark' : 'light'}
                     productId={productId} 
                     label={buttonLabel} 
                     variant="primary" 
-                    className="w-full sm:w-fit h-fit shrink-0 py-3 sm:py-2" 
+                    className="w-full sm:w-fit h-fit shrink-0 py-3 sm:py-2.5 sm:px-8" 
                     peopleCount={enableQuantity ? (peopleCount || 1) : 1}
                     reservationDate={enableCalendar ? selectedDate : undefined}
                     disabled={enableCalendar ? (!selectedDate || (enableQuantity && peopleCount === undefined)) : (enableQuantity && peopleCount === undefined)}
@@ -199,7 +200,7 @@ const HighlightCard = ({
               </div>
             </div>
           </div>
-          <div className="relative overflow-hidden lg:w-[625px] lg:h-[500px] w-[90%] sm:w-[75%] h-[280px] sm:h-[380px] rounded-3xl border border-black/20">
+          <div className="relative overflow-hidden lg:w-[625px] lg:h-[500px] w-full max-w-[500px] lg:max-w-none h-[280px] sm:h-[380px] rounded-3xl border border-black/20">
           <Image
             src={image}
             alt={title}
