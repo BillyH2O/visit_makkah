@@ -58,7 +58,7 @@ const Button = ({
     baseStyles,
     variantStyles[variant],
     sizeStyles[size],
-    disabled ? 'opacity-70 saturate-75 pointer-events-none cursor-not-allowed' : '',
+    disabled ? 'opacity-80 pointer-events-none cursor-not-allowed' : '',
     className
   )
 
