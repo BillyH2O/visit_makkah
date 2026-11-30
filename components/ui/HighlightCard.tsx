@@ -160,6 +160,8 @@ const HighlightCard = ({
                       onValueChange={setPeopleCount}
                       min={1}
                       max={1000}
+                      className="w-full sm:w-auto"
+                      triggerClassName="w-full sm:w-fit h-11 sm:h-10 bg-white"
                     />
                   ) : (
                     <Selector 
