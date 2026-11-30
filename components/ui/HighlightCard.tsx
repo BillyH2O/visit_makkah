@@ -152,7 +152,7 @@ const HighlightCard = ({
               )}
 
               {/* Sélecteur/Counter et bouton Réserver */}
-              <div className="flex items-center justify-between gap-2 w-full">
+              <div className="flex flex-wrap items-center gap-3 w-full">
                 {hasPrice && enableQuantity && productId ? (
                   isCounterProduct ? (
                     <Counter 
@@ -174,6 +174,7 @@ const HighlightCard = ({
                 ) : null}
                 {hasPrice && productId ? (
                   <CheckoutButton 
+                    inline
                     productId={productId} 
                     label={buttonLabel} 
                     variant="primary" 

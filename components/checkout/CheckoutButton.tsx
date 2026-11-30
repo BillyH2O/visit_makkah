@@ -17,14 +17,16 @@ type Props = {
   size?: 'sm' | 'md' | 'lg'
   variant?: 'primary' | 'secondary' | 'neutral'
   disabled?: boolean
+  /** Sur PC : case CGV et bouton côte à côte au lieu d'empilés */
+  inline?: boolean
 }
 
-export default function CheckoutButton({ productId, quantity = 1, peopleCount, reservationDate, className, label = 'Réserver', size = 'sm', variant = 'secondary', disabled }: Props) {
+export default function CheckoutButton({ productId, quantity = 1, peopleCount, reservationDate, className, label = 'Réserver', size = 'sm', variant = 'secondary', disabled, inline = false }: Props) {
   const { startCheckout, loading } = useCheckout()
   const [accepted, setAccepted] = useState(false)
 
   return (
-    <div className="space-y-2">
+    <div className={inline ? 'flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3' : 'space-y-2'}>
       <label className="flex w-fit items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs leading-snug font-medium text-black shadow-sm backdrop-blur-sm cursor-pointer">
         <input
           type="checkbox"
