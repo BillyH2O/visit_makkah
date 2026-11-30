@@ -269,6 +269,18 @@ function buildSeedData(categoryIds) {
       landingGradientClassName: "rounded-4xl bg-[linear-gradient(to_top,rgba(0,0,0,0.8)_8%,rgba(0,0,0,0)_60%)]",
       categoryId: categoryIds.SADAQA,
     },
+    {
+      title: "Dépôt de pack d'eau dans les mosquées du territoire sacré",
+      description: "Offrez de l'eau aux fidèles dans les mosquées du territoire sacré.",
+      longDescriptionHtml:
+        "<p>Déposez un pack d'eau dans les mosquées du territoire sacré (Haram de La Mecque), pour vous, pour un défunt ou pour un proche.</p>" +
+        "</br><p><strong>Vertus :</strong><br/>Donner à boire est l'une des meilleures aumônes. Chaque fidèle qui se désaltère grâce à votre don vous apporte des récompenses, multipliées en ce lieu béni.</p>",
+      image: '/images/makkah_photo.png',
+      price: '10€',
+      detailColorHex: '#1F4E6B',
+      landingGradientClassName: "rounded-4xl bg-[linear-gradient(to_top,rgba(0,0,0,0.8)_8%,rgba(0,0,0,0)_60%)]",
+      categoryId: categoryIds.SADAQA,
+    },
   ];
 
   const all = [...offres, ...services, ...visa, ...sadaqa];

@@ -6,6 +6,10 @@ import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import MetaTags from "@/components/layout/MetaTags";
 import { CookieBanner } from "@/components/legal/CookieBanner";
 
+const GTM_INIT = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`;
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -36,7 +40,7 @@ const baseUrl = getBaseUrl()
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "Visit Makkah  | Agence Hajj et Omra Paris France",
+    default: "Visit Makkah | Omra privée et accompagnement sur mesure",
     template: "%s | VisitMakkah",
   },
   description: "VisitMakkah est une agence spécialisée dans l'organisation du Hajj et de la Omra depuis Paris et toute la France. Nous proposons des services personnalisés, des guides expérimentés, des transferts de qualité et un accompagnement complet pour un pèlerinage serein à La Mecque.",
@@ -90,14 +94,14 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: baseUrl,
     siteName: "VisitMakkah",
-    title: "VisitMakkah Paris | Agence Hajj et Omra en France",
+    title: "VisitMakkah | Omra privée et accompagnement sur mesure",
     description: "Agence VisitMakkah à Paris spécialisée dans le Hajj et la Omra. Organisation complète, accompagnement spirituel et services premium pour votre pèlerinage.",
     images: [
       {
         url: `${baseUrl}/images/makkah_logo.png`,
         width: 1200,
         height: 630,
-        alt: "VisitMakkah Paris | Agence Hajj et Omra en France",
+        alt: "VisitMakkah | Omra privée et accompagnement sur mesure",
       },
     ],
   },
@@ -147,6 +151,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="scroll-smooth overflow-x-hidden">
+      <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KN63WWRQ"></script>
+        <script dangerouslySetInnerHTML={{ __html: GTM_INIT }} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${lexend.variable} antialiased overflow-x-hidden`}
       >
