@@ -35,7 +35,8 @@ export function useProductPriceForDate(
   const [error, setError] = useState<Error | null>(null)
 
   const fetchPrice = useCallback(async (date?: Date) => {
-    if (!productId) {
+    // Sans date, le prix de base déjà connu s'applique
+    if (!productId || !date) {
       setData(null)
       setLoading(false)
       return
@@ -45,13 +46,7 @@ export function useProductPriceForDate(
     setError(null)
 
     try {
-      let url = `/api/products/${productId}/price-for-date`
-      if (date) {
-        const dateStr = format(date, 'yyyy-MM-dd')
-        url += `?date=${dateStr}`
-      }
-
-      const res = await fetch(url)
+      const res = await fetch(`/api/products/${productId}/price-for-date?date=${format(date, 'yyyy-MM-dd')}`)
       if (!res.ok) {
         throw new Error(`Failed to fetch price (${res.status})`)
       }

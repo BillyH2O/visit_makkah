@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { refreshCatalog } from '@/server/services/catalog'
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
@@ -28,6 +29,7 @@ export async function PUT(req: NextRequest) {
       create: { key, value },
       update: { value },
     })
+    refreshCatalog()
     return Response.json({ key: setting.key, value: setting.value })
   } catch {
     return new Response('Server error', { status: 500 })

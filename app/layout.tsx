@@ -4,6 +4,8 @@ import "./globals.css";
 import { Inter, Lexend, Montserrat } from 'next/font/google';
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import MetaTags from "@/components/layout/MetaTags";
+import CatalogProvider from "@/components/layout/CatalogProvider";
+import { getCatalog } from "@/server/services/catalog";
 import { CookieBanner } from "@/components/legal/CookieBanner";
 
 const GTM_INIT = `window.dataLayer = window.dataLayer || [];
@@ -154,11 +156,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+// Filet de sécurité : l'administration rafraîchit le catalogue tout de suite
+export const revalidate = 300;
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const catalog = await getCatalog().catch((error) => {
+    console.error("[catalog] error:", error);
+    return null;
+  });
+
   return (
     <html lang="fr" className="scroll-smooth overflow-x-hidden">
       <head>
@@ -169,7 +179,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} ${lexend.variable} ${inter.variable} ${montserrat.variable} antialiased overflow-x-clip`}
       >
         <MetaTags />
-        {children}
+        <CatalogProvider catalog={catalog}>{children}</CatalogProvider>
         <CookieBanner />
         <WhatsAppButton />
       </body>

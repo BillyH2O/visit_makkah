@@ -38,6 +38,8 @@ export async function getProductsByCategory(category: CategoryCode, options?: Ge
     unitAmount: p.prices[0]?.unitAmount ?? undefined,
     firstUnitAmount: p.prices[0]?.compareAtUnitAmount ?? undefined,
     infoLabel: (p.metadata as { infoLabel?: string } | null)?.infoLabel ?? undefined,
+    isPremium: p.isPremium,
+    isHighlight: p.isHighlight,
     landingTitle: p.landingTitle ?? undefined,
     landingBio: p.landingBio ?? undefined,
     landingGradientClassName: p.landingGradientClassName ?? undefined,

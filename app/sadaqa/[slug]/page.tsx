@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import SadaqaView from "@/components/features/sadaqa/SadaqaView";
 import { FEATURED_SADAQA } from "@/data/features/sadaqa/content";
-import { getProductsByCategory } from "@/server/services/products";
+import { getCatalog } from "@/server/services/catalog";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamic = "force-dynamic";
-
-const getSadaqas = cache(() => getProductsByCategory("SADAQA"));
+const getSadaqas = async () => (await getCatalog()).products.filter((p) => p.categoryCode === "SADAQA");
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

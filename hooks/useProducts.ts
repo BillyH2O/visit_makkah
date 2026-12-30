@@ -1,5 +1,6 @@
 "use client"
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useCatalog } from '@/components/layout/CatalogProvider'
 import type { ProductDTO } from '@/types/product'
 
 type UseProductsOptions = {
@@ -9,11 +10,29 @@ type UseProductsOptions = {
 }
 
 export function useProductsByCategory(category: 'OFFRE' | 'SADAQA' | 'VISA' | 'SERVICE', options?: UseProductsOptions) {
+  const { limit, isPremium, isHighlight } = options ?? {}
+  const catalog = useCatalog()
+  // Déjà dans la page : aucune requête à attendre
+  const ready = useMemo(
+    () =>
+      catalog?.products
+        .filter(
+          (p) =>
+            p.categoryCode === category &&
+            (isPremium === undefined || p.isPremium === isPremium) &&
+            (isHighlight === undefined || p.isHighlight === isHighlight)
+        )
+        .slice(0, limit) ?? null,
+    [catalog, category, limit, isPremium, isHighlight]
+  )
+  const hasCatalog = catalog !== null
+
   const [data, setData] = useState<ProductDTO[] | null>(null)
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<Error | null>(null)
 
   useEffect(() => {
+    if (hasCatalog) return
     let cancelled = false
     const controller = new AbortController()
     async function run() {
@@ -22,9 +41,9 @@ export function useProductsByCategory(category: 'OFFRE' | 'SADAQA' | 'VISA' | 'S
       try {
         const params = new URLSearchParams()
         params.set('category', category)
-        if (options?.limit) params.set('limit', String(options.limit))
-        if (typeof options?.isPremium === 'boolean') params.set('isPremium', String(options.isPremium))
-        if (typeof options?.isHighlight === 'boolean') params.set('isHighlight', String(options.isHighlight))
+        if (limit) params.set('limit', String(limit))
+        if (isPremium !== undefined) params.set('isPremium', String(isPremium))
+        if (isHighlight !== undefined) params.set('isHighlight', String(isHighlight))
         const res = await fetch(`/api/products?${params.toString()}`, { signal: controller.signal })
         if (!res.ok) throw new Error(`Failed to fetch products (${res.status})`)
         const json = await res.json()
@@ -40,9 +59,9 @@ export function useProductsByCategory(category: 'OFFRE' | 'SADAQA' | 'VISA' | 'S
       cancelled = true
       controller.abort()
     }
-  }, [category, options?.limit, options?.isPremium, options?.isHighlight])
+  }, [hasCatalog, category, limit, isPremium, isHighlight])
 
-  return { data, loading, error }
+  return ready ? { data: ready, loading: false, error: null } : { data, loading, error }
 }
 
 

@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { refreshCatalog } from '@/server/services/catalog'
 import type { CategoryCode } from '@/types/product'
 import { PricingType } from '@prisma/client'
 
@@ -90,6 +91,7 @@ export async function PUT(req: NextRequest) {
       }
     }
 
+    refreshCatalog()
     return Response.json({ product: updated })
   } catch (error) {
     console.error('Error updating product:', error)
@@ -163,6 +165,7 @@ export async function POST(req: NextRequest) {
       })
     }
 
+    refreshCatalog()
     return Response.json({ product: created })
   } catch (error) {
     console.error('Error creating product:', error)
@@ -184,6 +187,7 @@ export async function DELETE(req: NextRequest) {
       where: { id },
     })
 
+    refreshCatalog()
     return Response.json({ success: true })
   } catch (error) {
     console.error('Error deleting product:', error)

@@ -11,6 +11,8 @@ export type ProductDTO = {
   unitAmount?: number | null
   firstUnitAmount?: number | null
   infoLabel?: string | null
+  isPremium?: boolean
+  isHighlight?: boolean
   // Landing specific
   landingTitle?: string | null
   landingBio?: string | null
@@ -22,6 +24,11 @@ export type ProductDTO = {
   detailColorHex?: string | null
   // Metadata
   metadata?: Record<string, unknown> | null
+}
+
+export type Catalog = {
+  products: ProductDTO[]
+  deposit: { depositEnabled: boolean; depositPercent: number }
 }
 
 
