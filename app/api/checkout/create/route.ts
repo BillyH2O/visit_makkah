@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { stripe } from '@/lib/stripe'
 import { calculateOrderAmounts } from '@/lib/pricing'
+import { MAX_SADAQA_QUANTITY, parseSadaqaDetails } from '@/lib/sadaqa'
 
 function getBaseUrl() {
   return process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || 'http://localhost:3000'
@@ -62,7 +63,7 @@ function generateOrderNumber(): string {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}))
-    const { productId, quantity = 1, successUrl, cancelUrl, customerEmail, peopleCount, reservationDate } = body as {
+    const { productId, quantity = 1, successUrl, cancelUrl, customerEmail, peopleCount, reservationDate, sadaqa } = body as {
       productId?: string
       quantity?: number
       successUrl?: string
@@ -70,6 +71,7 @@ export async function POST(req: NextRequest) {
       customerEmail?: string
       peopleCount?: number
       reservationDate?: string
+      sadaqa?: unknown
     }
 
     if (!productId) {
@@ -116,6 +118,13 @@ export async function POST(req: NextRequest) {
     const categoryCode = product.category?.code
     const isVisaCategory = categoryCode === 'VISA'
     const isSadaqaCategory = categoryCode === 'SADAQA'
+    const sadaqaDetails = isSadaqaCategory ? parseSadaqaDetails(sadaqa) : null
+    if (isSadaqaCategory && !sadaqaDetails) {
+      return new Response('Informations de la sadaqa incomplètes', { status: 400 })
+    }
+    if (isSadaqaCategory && peopleCount != null && !(Number.isInteger(peopleCount) && peopleCount >= 1 && peopleCount <= MAX_SADAQA_QUANTITY)) {
+      return new Response('Quantité invalide', { status: 400 })
+    }
     // Transport = catégorie SERVICE, mais l'unité est "véhicule" (pas "personne")
     const isTransportService =
       categoryCode === 'SERVICE' &&
@@ -195,6 +204,7 @@ export async function POST(req: NextRequest) {
         email: customerEmail || '',
         currency: defaultPrice.currency,
         totalAmount: orderTotal,
+        ...(sadaqaDetails ? { metadata: { sadaqa: sadaqaDetails } } : {}),
         reservationDate: parsedReservationDate && !isNaN(parsedReservationDate.getTime()) ? parsedReservationDate : null,
         items: {
           create: [

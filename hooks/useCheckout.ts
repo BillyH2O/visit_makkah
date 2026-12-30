@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useState } from 'react'
+import type { SadaqaDetails } from '@/lib/sadaqa'
 
 export type StartCheckoutOptions = {
   quantity?: number
@@ -9,6 +10,7 @@ export type StartCheckoutOptions = {
   customerEmail?: string
   peopleCount?: number
   reservationDate?: Date | string
+  sadaqa?: SadaqaDetails
 }
 
 export function useCheckout() {

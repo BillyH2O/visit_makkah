@@ -3,7 +3,11 @@ import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { sendMail } from '@/lib/mail'
 import { createCalendarEvent } from '@/lib/google-calendar'
+import { dedicationText, parseSadaqaDetails } from '@/lib/sadaqa'
 import type Stripe from 'stripe'
+
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 export const runtime = 'nodejs'
 
@@ -490,6 +494,16 @@ Pour toute question: visitmakkah@visit-makkah.fr`
 
           const totalPeople = peopleCount || order.items.reduce((sum, item) => sum + item.quantity, 0).toString()
 
+          // Dédicace et contact saisis dans la commande sadaqa
+          const sadaqaDetails = parseSadaqaDetails((order.metadata as { sadaqa?: unknown } | null)?.sadaqa)
+          const sadaqaLines: [string, string][] = sadaqaDetails
+            ? [
+                ['Dédiée à', dedicationText(sadaqaDetails)],
+                ['Nom indiqué', sadaqaDetails.name],
+                ['WhatsApp', sadaqaDetails.phone],
+              ]
+            : []
+
           const htmlAdmin = `
             <div style="font-family:system-ui,Arial,sans-serif;font-size:14px;line-height:1.6">
               <h2 style="color:#dc2626;margin:0 0 20px 0">🛒 Nouvelle commande payée</h2>
@@ -512,6 +526,7 @@ Pour toute question: visitmakkah@visit-makkah.fr`
 
               <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:20px 0">
                 <h3 style="margin:0 0 12px 0;color:#1a1a1a">Informations client</h3>
+                ${sadaqaLines.map(([label, value]) => `<p style="margin:4px 0"><strong>${label}:</strong> ${escapeHtml(value)}</p>`).join('')}
                 <p style="margin:4px 0"><strong>Nom:</strong> ${name || '—'}</p>
                 <p style="margin:4px 0"><strong>Email:</strong> ${email ? `<a href="mailto:${email}">${email}</a>` : '—'}</p>
                 <p style="margin:4px 0"><strong>Téléphone:</strong> ${phone ? `<a href="tel:${phone}">${phone}</a>` : '—'}</p>
@@ -549,7 +564,7 @@ ${totalPeople ? `- ${quantityLabel}: ${totalPeople}\n` : ''}
 ${paymentIntentId ? `- Payment Intent ID: ${paymentIntentId}\n` : ''}
 
 Informations client:
-- Nom: ${name || '—'}
+${sadaqaLines.map(([label, value]) => `- ${label}: ${value}\n`).join('')}- Nom: ${name || '—'}
 - Email: ${email || '—'}
 - Téléphone: ${phone || '—'}
 

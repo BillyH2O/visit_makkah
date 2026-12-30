@@ -30,10 +30,10 @@ export const footerData = {
     {
       label: 'Sadaqa',
       links: [
-        { title: 'Omra Badal', href: '/sadaqa' },
-        { title: 'Sacrifice de mouton', href: '/sadaqa' },
-        { title: 'Sadaqa Jariya', href: '/sadaqa' },
-        { title: 'Dépôt de Coran à la Mosquée Sacrée', href: '/sadaqa' },
+        { title: 'Omra Badal', href: '/sadaqa/omra-badal' },
+        { title: 'Sacrifice de mouton', href: '/sadaqa/sacrifice-de-mouton' },
+        { title: 'Sadaqa Jariya', href: '/sadaqa/sadaqa-jariya' },
+        { title: 'Dépôt de Coran à la Mosquée Sacrée', href: '/sadaqa/depot-de-coran-a-la-mosquee-sacree' },
         { title: 'Cartons d\'eau à Makkah', href: '/sadaqa' },
       ],
     },
