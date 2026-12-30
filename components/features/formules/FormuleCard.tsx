@@ -20,10 +20,10 @@ const parseLocalDate = (value: string) => {
   return new Date(year, month - 1, day);
 };
 
-type Props = { product: ProductDTO; featured?: boolean; /** Hauteur selon le texte, sans place réservée pour aligner les prix */ fitContent?: boolean; className?: string };
+type Props = { product: ProductDTO; featured?: boolean; className?: string };
 
 /** Carte commune aux formules et aux services */
-const FormuleCard = ({ product, featured = false, fitContent = false, className }: Props) => {
+const FormuleCard = ({ product, featured = false, className }: Props) => {
   const [peopleCount, setPeopleCount] = useState<number | undefined>(undefined);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const { data: availability } = useProductAvailability(product.id);
@@ -91,7 +91,7 @@ const FormuleCard = ({ product, featured = false, fitContent = false, className 
           <span className="text-lg text-stone-500 line-through">{oldPrice}€</span>
         )}
       </div>
-      <div className={cn("mt-2 text-xs leading-relaxed text-stone-600", !fitContent && "min-h-[3.75rem]")}>
+      <div className="mt-2 min-h-[3.75rem] text-xs leading-relaxed text-stone-600">
         {priceData?.periodName && <p className="font-medium text-ink">Prix {priceData.periodName}</p>}
         {extraPerPersonCents > 0 && includedPeople > 0 && (
           <p>+{Math.round(extraPerPersonCents / 100)}€ par personne supplémentaire</p>
