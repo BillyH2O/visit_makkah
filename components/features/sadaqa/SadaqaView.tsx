@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/navbar";
 import { SecondPart } from "@/components/layout/SecondPart";
@@ -63,7 +64,13 @@ const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductD
                 <>
                   <figure className="mt-5">
                     <blockquote className="font-display text-xl font-semibold leading-relaxed text-ink md:text-2xl md:leading-relaxed">
-                      {content.value.hadith}
+                      {/* ﷺ reste en graisse normale : en gras, il devient illisible */}
+                      {content.value.hadith.split("ﷺ").map((part, index) => (
+                        <Fragment key={index}>
+                          {index > 0 && <span className="font-body font-normal">ﷺ</span>}
+                          {part}
+                        </Fragment>
+                      ))}
                     </blockquote>
                     <figcaption className="mt-3 text-sm text-stone-600">{content.value.source}</figcaption>
                   </figure>
