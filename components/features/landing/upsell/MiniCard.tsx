@@ -26,14 +26,14 @@ export const MiniCard: React.FC<MiniCardProps> = ({ imageSrc, title, href, onCli
   
   const cardContent = (
     <div
-      className="relative col-span-1 w-full h-full bg-cover bg-center rounded-3xl overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 hover:scale-[1.02]"
+      className="relative col-span-1 w-full h-full bg-cover bg-center rounded-3xl rounded-br-none overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 hover:scale-[1.02]"
       style={{ backgroundImage: `url('${imageSrc}')` }}
     >
-      <div className="bg-gradient-to-b from-transparent to-black/50 absolute inset-0 rounded-3xl transition-opacity duration-300 group-hover:opacity-80" />
-      <h3 className="absolute top-5 left-5 text-center text-white text-xl font-medium z-10">
+      <div className="bg-linear-to-b from-black/60 via-transparent to-black/50 lg:from-transparent absolute inset-0 transition-opacity duration-300 group-hover:opacity-80" />
+      <h3 className="absolute inset-x-4 top-4 text-left text-white text-lg leading-tight font-medium z-10 lg:inset-x-5 lg:top-5 lg:text-xl">
         {title}
       </h3>
-      <div className="absolute bottom-0 right-0 bg-[#000904] border-black/50 rounded-tl-3xl w-16 h-16 flex items-center justify-center group-hover:bg-[#000904]/90 transition-colors duration-300">
+      <div className="absolute -bottom-px -right-px bg-[#000904] rounded-tl-3xl w-14 h-14 lg:w-16 lg:h-16 flex items-center justify-center group-hover:bg-[#000904]/90 transition-colors duration-300">
         <div className="bg-primary relative rounded-full w-10 h-10 flex items-center justify-center group-hover:bg-primary/90 transition-colors duration-300">
           <ArrowUpRight className="w-6 h-6 text-white group-hover:scale-110 transition-transform duration-300" />
         </div>
