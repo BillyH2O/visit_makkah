@@ -3,6 +3,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { heroData } from "@/data/features/visa/hero";
 import HeroSection from "@/components/ui/hero/HeroSection";
 import { SecondPart } from "@/components/layout/SecondPart";
+import MotifFrame from "@/components/ui/MotifFrame";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import FormuleStandard from "@/components/features/visa/FormuleStandard";
 import EligibilitySimulator from "@/components/features/visa/EligibilitySimulator";
@@ -21,7 +22,8 @@ export default function Visa() {
         id={heroData.buttons.primary.href}
         id2={heroData.buttons.secondary.href}
       />
-        <section id="visa" className="w-full max-w-7xl mx-auto gap-16 px-4 sm:px-6 lg:px-8 py-16">
+        <MotifFrame>
+        <section id="visa" className="w-full max-w-7xl mx-auto gap-16 px-5 md:px-16 xl:px-24 2xl:px-0 py-16">
         <div className="w-full flex flex-col items-center justify-center gap-32">
             <SectionTitle
                 label="Offres"
@@ -47,6 +49,7 @@ export default function Visa() {
         </div>
 
         </section>
+        </MotifFrame>
 
         <SecondPart />
     </div>

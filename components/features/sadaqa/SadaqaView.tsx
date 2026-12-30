@@ -4,6 +4,7 @@ import { SecondPart } from "@/components/layout/SecondPart";
 import { formatPrice } from "@/lib/pricing";
 import { getSadaqaContent } from "@/lib/sadaqa-content";
 import type { ProductDTO } from "@/types/product";
+import MotifFrame from "@/components/ui/MotifFrame";
 import SadaqaCard from "./SadaqaCard";
 import SadaqaHero from "./SadaqaHero";
 import SadaqaOrderForm from "./SadaqaOrderForm";
@@ -35,7 +36,8 @@ const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductD
         tallImage={content.tallImage}
       />
 
-      <section id="sadaqa" className="w-full scroll-mt-20 bg-[#F7F5F1] px-4 py-12 font-body text-black md:px-10 md:py-16">
+      <MotifFrame>
+      <section id="sadaqa" className="w-full scroll-mt-20 bg-[#F7F5F1] px-5 py-12 font-body text-black md:px-16 md:py-16">
         <div id="commander" className="mx-auto max-w-5xl scroll-mt-24">
         {product.unitAmount != null ? (
           <SadaqaOrderForm
@@ -89,7 +91,7 @@ const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductD
       </section>
 
       {others.length > 0 && (
-        <section className="w-full bg-white px-4 py-12 font-body text-black md:px-10 md:py-16">
+        <section className="w-full bg-white px-5 py-12 font-body text-black md:px-16 md:py-16 xl:px-24">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">Nos autres sadaqas</h2>
             <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -100,6 +102,7 @@ const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductD
           </div>
         </section>
       )}
+      </MotifFrame>
 
       <SecondPart />
     </div>

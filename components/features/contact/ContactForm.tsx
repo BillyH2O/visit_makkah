@@ -38,7 +38,7 @@ const ContactForm = ({
   }
 
   return (
-    <section className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16 flex flex-col gap-12">
+    <section className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-5 md:px-16 xl:px-24 pt-32 pb-16 flex flex-col gap-12">
       <SectionTitle as="h1" label={label} title={title} text={text} />
 
       {status === 'ok' ? (

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { Navbar } from '@/components/layout/navbar'
 import { Footer } from '@/components/layout/footer'
-import MotifStrip from '@/components/ui/MotifStrip'
+import MotifFrame from '@/components/ui/MotifFrame'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { COMPANY } from '@/lib/legal/company'
 
@@ -18,14 +18,14 @@ export function LegalPageShell({
   return (
     <div className="relative min-h-screen w-full font-sans dark:bg-black">
       <Navbar />
-      <section className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 mt-16">
+      <MotifFrame>
+      <section className="w-full max-w-4xl mx-auto px-5 md:px-16 xl:px-8 py-16 mt-16">
         <div className="w-full flex flex-col items-center justify-center gap-16">
           <SectionTitle as="h1" label="Informations" title={title} text={subtitle} />
           <div className="w-full space-y-8 text-black dark:text-white leading-relaxed">{children}</div>
         </div>
       </section>
-      <MotifStrip side="left" color="white" />
-      <MotifStrip side="right" color="white" />
+      </MotifFrame>
       <div className="w-full bg-black">
         <Footer />
       </div>

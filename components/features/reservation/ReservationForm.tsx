@@ -129,7 +129,7 @@ const ReservationForm = ({ initialProductId, initialDate, initialPeople }: Props
   };
 
   return (
-    <main className="min-h-[60vh] w-full bg-[#F7F5F1] px-4 pb-20 pt-28 font-body md:pt-32 text-black md:px-10">
+    <main className="min-h-[60vh] w-full bg-[#F7F5F1] px-5 pb-20 pt-28 font-body md:pt-32 text-black md:px-16">
       <div className="mx-auto grid max-w-5xl items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
         <section className="rounded-xl bg-white p-5 md:p-8">
           <h1 className="font-display text-2xl font-bold text-ink md:text-3xl">Réservez votre formule</h1>

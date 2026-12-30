@@ -3,16 +3,14 @@
 import Link from "next/link"
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
-import MotifStrip from "@/components/ui/MotifStrip"
+import MotifFrame from "@/components/ui/MotifFrame"
 import { Home, ArrowLeft } from "lucide-react"
 
 export default function NotFound() {
   return (
     <div className="relative min-h-screen w-full font-sans dark:bg-black">
       <Navbar />
-      <MotifStrip side="left" color="white" />
-      <MotifStrip side="right" color="white" />
-      
+      <MotifFrame>
       <div className="relative z-10 min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center">
           {/* 404 Number */}
@@ -24,13 +22,13 @@ export default function NotFound() {
 
           {/* Error Message */}
           <div className="mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mb-4">
               Page introuvable
             </h2>
-            <p className="text-lg md:text-xl text-gray-400 mb-2">
+            <p className="text-lg md:text-xl text-black mb-2">
               Désolé, la page que vous recherchez n&apos;existe pas ou a été déplacée.
             </p>
-            <p className="text-base text-gray-500">
+            <p className="text-base text-stone-600">
               Il se peut que l&apos;URL soit incorrecte ou que la page ait été supprimée.
             </p>
           </div>
@@ -46,7 +44,7 @@ export default function NotFound() {
             </Link>
             <button
               onClick={() => window.history.back()}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-secondary text-white rounded-lg hover:bg-secondary/80 transition-colors font-medium border border-gray-700"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-lg hover:bg-ink/90 transition-colors font-medium"
             >
               <ArrowLeft className="w-5 h-5" />
               Page précédente
@@ -64,6 +62,8 @@ export default function NotFound() {
           </div>
         </div>
       </div>
+
+      </MotifFrame>
 
       <div className="w-full bg-black relative z-10">
         <Footer />

@@ -4,7 +4,7 @@ import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
 import { useTestimonials } from '@/hooks/useTestimonials'
 import Loader from '@/components/ui/Loader'
-import MotifStrip from "@/components/ui/MotifStrip"
+import MotifFrame from "@/components/ui/MotifFrame"
 
 export default function AvisPage() {
   const { data: testimonials, loading, error } = useTestimonials()
@@ -12,9 +12,7 @@ export default function AvisPage() {
   return (
     <div className="relative min-h-screen w-full font-sans dark:bg-black">
       <Navbar />
-      <MotifStrip side="left" color="white" />
-      <MotifStrip side="right" color="white" />
-      
+      <MotifFrame>
       {loading ? (
         <div className="min-h-screen flex items-center justify-center">
           <Loader label="Chargement des avis..." />
@@ -34,11 +32,11 @@ export default function AvisPage() {
           </div>
         </div>
       ) : (
-        <div className="relative py-16 px-4 sm:px-6 lg:px-8 z-10">
+        <div className="relative z-10 px-5 pb-16 pt-32 md:px-16 xl:px-24 2xl:px-0">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
-              <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">Avis Clients</h1>
-              <p className="text-gray-400 text-lg">Découvrez les témoignages de nos pèlerins</p>
+              <h1 className="mb-4 font-display text-3xl font-bold text-ink md:text-[2.5rem]">Avis Clients</h1>
+              <p className="text-lg text-black">Découvrez les témoignages de nos pèlerins</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -70,7 +68,8 @@ export default function AvisPage() {
           </div>
         </div>
       )}
-      
+      </MotifFrame>
+
       <div className="w-full bg-black">
         <Footer />
       </div>

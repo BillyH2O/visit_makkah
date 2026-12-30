@@ -9,11 +9,9 @@ import { TestimonialSectionHorizontal } from "../features/landing/avis/Testimoni
 type Props = {
   /** Couleur de la section juste au-dessus, pour un fondu sans coupure */
   from?: string;
-  /** false quand les barres commencent déjà plus haut dans la page */
-  fadeMotif?: boolean;
 };
 
-export const SecondPart = ({ from = "#FFFFFF", fadeMotif = true }: Props) => {
+export const SecondPart = ({ from = "#FFFFFF" }: Props) => {
   return (
     <>
       <div className="relative w-full h-full">
@@ -31,8 +29,9 @@ export const SecondPart = ({ from = "#FFFFFF", fadeMotif = true }: Props) => {
                 <UpsellSection />
             </section>
         </div>
-        <MotifDoor side="left" fade={fadeMotif} />
-        <MotifDoor side="right" fade={fadeMotif} />
+        {/* Suite des barres qui commencent plus haut dans chaque page */}
+        <MotifDoor side="left" fade={false} />
+        <MotifDoor side="right" fade={false} />
       </div>
       <Footer />
     </>

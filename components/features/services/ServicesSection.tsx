@@ -13,7 +13,7 @@ export const ServicesSection = ({ type }: { type?: ServiceType }) => {
   const filters = [{ value: undefined, label: "Tout" }, ...SERVICE_TYPES];
 
   return (
-    <section id="services" className="w-full bg-[#F7F5F1] px-4 pb-20 pt-32 font-body md:px-10">
+    <section id="services" className="w-full bg-[#F7F5F1] px-5 pb-20 pt-32 font-body md:px-16 xl:px-24 2xl:px-10">
       <div className="mx-auto flex max-w-7xl flex-col gap-8">
         <div className="flex flex-col items-center gap-3 text-center">
           <h1 className="font-display text-3xl font-bold text-ink md:text-[2.75rem] md:leading-tight">

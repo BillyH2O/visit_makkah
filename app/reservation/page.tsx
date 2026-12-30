@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import MotifFrame from "@/components/ui/MotifFrame";
 import ReservationForm from "@/components/features/reservation/ReservationForm";
 
 export const metadata: Metadata = {
@@ -18,7 +19,9 @@ export default async function ReservationPage({ searchParams }: Props) {
   return (
     <>
       <Navbar />
-      <ReservationForm initialProductId={get("produit")} initialDate={get("date")} initialPeople={Number(get("personnes"))} />
+      <MotifFrame>
+        <ReservationForm initialProductId={get("produit")} initialDate={get("date")} initialPeople={Number(get("personnes"))} />
+      </MotifFrame>
       <Footer />
     </>
   );

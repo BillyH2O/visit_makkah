@@ -4,7 +4,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { OfferSection } from "@/components/features/landing/offer/OfferSection";
 import { ServiceSection } from "@/components/features/landing/service/ServiceSection";
 import { SadaqaSection } from "@/components/features/landing/SadaqaSection";
-import MotifDoor from "@/components/ui/MotifDoor";
+import MotifFrame from "@/components/ui/MotifFrame";
 import MotifStrip from "@/components/ui/MotifStrip";
 import { VideoSection } from "@/components/features/landing/video/Video";
 import PresentationSection from "@/components/features/landing/presentation/PresentationSection";
@@ -24,17 +24,15 @@ export default function Home() {
         <div className={containerClass}><OfferSection /></div>
       </div>
       {/* Les barres vont des services jusqu'en bas de page */}
-      <div className="relative">
+      <MotifFrame>
         <div className="bg-[#F7F5F1]">
           <div className={containerClass}><ServiceSection /></div>
         </div>
         <div className={containerClass}><SadaqaSection /></div>
         <VideoSection />
         <PresentationSection />
-        <MotifDoor side="left" />
-        <MotifDoor side="right" fade={false} />
-      </div>
-      <SecondPart from="#F7F5F1" fadeMotif={false} />
+      </MotifFrame>
+      <SecondPart from="#F7F5F1" />
     </div>
   );
 }

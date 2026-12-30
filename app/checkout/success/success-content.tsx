@@ -2,11 +2,13 @@
 
 import Link from 'next/link'
 import { Navbar } from '@/components/layout/navbar'
+import MotifFrame from '@/components/ui/MotifFrame'
 
 export default function SuccessContent() {
   return (
     <div className="min-h-screen w-full font-sans dark:bg-black">
       <Navbar />
+      <MotifFrame>
       <div className="relative h-screen w-full max-w-7xl mx-auto flex items-center justify-center p-8">
         <div className="max-w-xl w-full text-center space-y-6">
           <h1 className="text-3xl font-bold">Merci pour votre paiement</h1>
@@ -15,13 +17,14 @@ export default function SuccessContent() {
           <div className="pt-4">
             <Link
               href="/"
-              className="inline-block rounded-full border border-white/5 bg-secondary px-6 py-3 text-white hover:bg-secondary/90"
+              className="inline-block rounded-full border border-white/5 bg-ink px-6 py-3 text-white hover:bg-ink/90"
             >
               Revenir à l&apos;accueil
             </Link>
           </div>
         </div>
       </div>
+      </MotifFrame>
     </div>
   )
 }
