@@ -55,9 +55,9 @@ const stats: StatItem[] = [
   }
 ];
 
-export const WhyUs = () => {
+export const WhyUs = ({ from = "#FFFFFF" }: { from?: string }) => {
   return (
-    <section className="w-full py-16 lg:py-32" style={{ backgroundColor: '#F7F5F1' }}>
+    <section className="w-full py-16 lg:py-32" style={{ background: `linear-gradient(to bottom, ${from}, #F7F5F1 320px)` }}>
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="w-full flex flex-col items-center justify-center gap-16">
           <SectionTitle

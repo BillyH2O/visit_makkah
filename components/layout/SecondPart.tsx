@@ -6,13 +6,18 @@ import MotifDoor from "../ui/MotifDoor"
 import Image from "next/image"
 import { TestimonialSectionHorizontal } from "../features/landing/avis/TestimonialSectionHorizontal"
 
-export const SecondPart = () => {
+type Props = {
+  /** Couleur de la section juste au-dessus, pour un fondu sans coupure */
+  from?: string;
+};
+
+export const SecondPart = ({ from = "#FFFFFF" }: Props) => {
   return (
     <>
       <div className="relative w-full h-full">
         <div className="relative w-full h-full">
-              <div className="relative w-full flex flex-col items-center justify-center gap-24 border-y border-b-3 border-b-green-500/10">
-              <WhyUs />
+              <div className="relative w-full flex flex-col items-center justify-center gap-24 border-b-3 border-b-green-500/10">
+              <WhyUs from={from} />
               <FaqSection />
               <Image src="/images/nabawi.png" alt="Motif" width={100} height={100} className="absolute right-0 -bottom-7 object-cover" />
               </div>

@@ -8,7 +8,7 @@ export default function Formules() {
     <div className="min-h-screen w-full font-sans dark:bg-black">
         <Navbar />
         <FormulesSection />
-        <SecondPart />
+        <SecondPart from="#E9F2FC" />
     </div>
   )
 }
