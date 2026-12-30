@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import React, { useState, useMemo } from 'react'
 import Button from '../../ui/MainButton'
-import CheckoutButton from '@/components/checkout/CheckoutButton'
+import { reservationHref } from '@/lib/reservation'
 import Selector from '@/components/ui/Selector'
 import { DatePicker } from '@/components/ui/DatePicker'
 import { useProductAvailability } from '@/hooks/useProductAvailability'
@@ -152,13 +152,12 @@ const StandardCard = ({title, image, description, color, firstUnitAmount, basePr
                   onValueChange={setPeopleCount}
                 />
                 {productId ? (
-                  <CheckoutButton 
-                    productId={productId} 
-                    label={buttonLabel} 
-                    className="w-fit h-fit shrink-0" 
-                    peopleCount={peopleCount || 1} 
-                    reservationDate={enableCalendar ? selectedDate : undefined}
-                    disabled={enableCalendar ? (!selectedDate || !peopleCount || peopleCount < 1) : (!peopleCount || peopleCount < 1)}
+                  <Button
+                    label={buttonLabel}
+                    size="sm"
+                    variant="primary"
+                    href={reservationHref(productId, { date: enableCalendar ? selectedDate : undefined, people: peopleCount })}
+                    className="w-fit h-fit shrink-0"
                   />
                 ) : (
                   <Button label={buttonLabel} size="sm" variant="secondary" blur={true} className="w-fit h-fit shrink-0"/>

@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import CheckoutButton from "@/components/checkout/CheckoutButton";
+import Button from "@/components/ui/MainButton";
 import { DatePicker } from "@/components/ui/DatePicker";
 import Selector from "@/components/ui/Selector";
 import { useDepositSettings } from "@/hooks/useDepositSettings";
 import { useProductAvailability } from "@/hooks/useProductAvailability";
 import { useProductPriceForDate } from "@/hooks/useProductPriceForDate";
 import { calculatePrice } from "@/lib/pricing";
+import { reservationHref } from "@/lib/reservation";
 import { cn } from "@/lib/utils";
 import type { ProductDTO } from "@/types/product";
 
@@ -104,14 +105,11 @@ const FormuleCard = ({ product, featured = false }: { product: ProductDTO; featu
           className="h-11"
         />
         <Selector value={peopleCount} onValueChange={setPeopleCount} triggerClassName="w-full! h-11!" />
-        <CheckoutButton
-          productId={product.id}
+        <Button
           label="Réserver"
           variant="primary"
-          tone="light"
-          peopleCount={peopleCount || 1}
-          reservationDate={selectedDate}
-          disabled={!selectedDate || !peopleCount}
+          size="sm"
+          href={reservationHref(product.id, { date: selectedDate, people: peopleCount })}
           className={cn(
             "mt-2 h-11 w-full rounded-lg font-semibold",
             featured && "border-navy bg-navy text-white hover:border-navy hover:bg-navy/90"

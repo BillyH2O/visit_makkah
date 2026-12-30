@@ -9,6 +9,7 @@ import Counter from '@/components/ui/Counter'
 import { DatePicker } from '@/components/ui/DatePicker'
 import { useProductAvailability } from '@/hooks/useProductAvailability'
 import { calculatePrice } from '@/lib/pricing'
+import { reservationHref } from '@/lib/reservation'
 
 type HighlightCardProps = {
   title: string
@@ -175,7 +176,15 @@ const HighlightCard = ({
 
               {/* Sélecteur/Counter et bouton Réserver */}
               <div className="w-full">
-                {hasPrice && productId ? (
+                {hasPrice && productId && categoryCode !== 'SADAQA' ? (
+                  <Button
+                    label={buttonLabel}
+                    size="sm"
+                    variant="primary"
+                    href={reservationHref(productId, { date: enableCalendar ? selectedDate : undefined, people: peopleCount })}
+                    className="w-full sm:w-fit h-fit shrink-0 py-3 sm:py-2.5 sm:px-8"
+                  />
+                ) : hasPrice && productId ? (
                   <CheckoutButton 
                     inline
                     tone={descriptionTextColor === 'light' ? 'dark' : 'light'}

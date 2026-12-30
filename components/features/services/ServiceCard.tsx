@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { useState, useMemo } from 'react'
 import Button from '@/components/ui/MainButton'
-import CheckoutButton from '@/components/checkout/CheckoutButton'
+import { reservationHref } from '@/lib/reservation'
 import { cn } from '@/lib/utils'
 import Selector from '@/components/ui/Selector'
 import { DatePicker } from '@/components/ui/DatePicker'
@@ -153,14 +153,13 @@ const ServiceCard = ({ image, title, description, firstUnitAmount, basePriceEuro
               isTransport={title.toLowerCase().includes('hôtel') || title.toLowerCase().includes('transport')}
             />          
           {productId ? (
-              <CheckoutButton 
-                productId={productId} 
-                label={buttonLabel} 
-                className="w-fit h-fit shrink-0" 
-                peopleCount={peopleCount || 1} 
-                reservationDate={selectedDate}
-                disabled={!selectedDate || peopleCount === undefined}
-              />
+              <Button
+                    label={buttonLabel}
+                    size="sm"
+                    variant="primary"
+                    href={reservationHref(productId, { date: selectedDate, people: peopleCount })}
+                    className="w-fit h-fit shrink-0"
+                  />
           ) : (
               <Button label={buttonLabel} size="sm" variant="secondary" blur={true} className="w-fit h-fit shrink-0" />
           )}
