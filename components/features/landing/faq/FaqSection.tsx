@@ -3,12 +3,9 @@ import { useState } from "react";
 import { SectionTitle } from "../../../ui/SectionTitle";
 import { FaqItem } from "./FaqItem";
 import { faqData } from "@/data";
-import { useFaqItems } from "@/hooks/useFaq";
-import Loader from "@/components/ui/Loader";
 
 const FaqSection = () => {
     const [openIndex, setOpenIndex] = useState<number | null>(null);
-    const { data: faqItems, loading } = useFaqItems();
 
     const handleToggle = (index: number) => {
         setOpenIndex(openIndex === index ? null : index);
@@ -21,13 +18,10 @@ const FaqSection = () => {
                 title={faqData.text.title} 
                 text={faqData.text.text} 
             />
-            {loading ? (
-              <Loader label="Chargement de la FAQ..." />
-            ) : (
-              <div className="w-full flex flex-col items-center justify-center gap-4">
-              {(faqItems ?? []).map((faq, index) => (
+            <div className="w-full flex flex-col items-center justify-center gap-4">
+              {faqData.faqs.map((faq, index) => (
                   <FaqItem
-                      key={faq.id}
+                      key={faq.question}
                       question={faq.question}
                       answer={faq.answer}
                       index={index}
@@ -35,8 +29,7 @@ const FaqSection = () => {
                       onClick={() => handleToggle(index)}
                   />
               ))}
-              </div>
-            )}
+            </div>
         </div>
     );
 };

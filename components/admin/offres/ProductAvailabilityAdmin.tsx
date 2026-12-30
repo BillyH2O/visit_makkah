@@ -132,27 +132,27 @@ export default function ProductAvailabilityAdmin({ productId, productName }: Pro
   }
 
   if (loading) {
-    return <div className="text-center py-4">Chargement...</div>
+    return <div className="text-center py-4">Chargement…</div>
   }
 
   return (
-    <div className="space-y-4 p-4 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900">
+    <div className="space-y-4 p-4 border border-stone-200 rounded-xl bg-white">
       <div>
         <h3 className="text-lg font-semibold">Dates indisponibles - {productName}</h3>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-stone-500 mt-1">
           Par défaut, toutes les dates sont disponibles. Ajoutez ici uniquement les dates à marquer comme indisponibles.
         </p>
       </div>
 
       {/* Toggle entre date unique et période */}
-      <div className="flex gap-2 border-b border-gray-200 dark:border-gray-700">
+      <div className="flex gap-2 border-b border-stone-200">
         <button
           type="button"
           onClick={() => setMode('single')}
           className={`flex items-center gap-2 px-4 py-2 border-b-2 transition-colors ${
             mode === 'single'
-              ? 'border-blue-500 text-blue-600 dark:text-blue-400'
-              : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
+              ? 'border-primary text-ink'
+              : 'border-transparent text-stone-500 hover:text-stone-700'
           }`}
         >
           <Calendar className="h-4 w-4" />
@@ -163,8 +163,8 @@ export default function ProductAvailabilityAdmin({ productId, productName }: Pro
           onClick={() => setMode('period')}
           className={`flex items-center gap-2 px-4 py-2 border-b-2 transition-colors ${
             mode === 'period'
-              ? 'border-blue-500 text-blue-600 dark:text-blue-400'
-              : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
+              ? 'border-primary text-ink'
+              : 'border-transparent text-stone-500 hover:text-stone-700'
           }`}
         >
           <CalendarRange className="h-4 w-4" />
@@ -189,7 +189,7 @@ export default function ProductAvailabilityAdmin({ productId, productName }: Pro
               type="button" 
               onClick={addUnavailableDate} 
               disabled={!selectedDate} 
-              className="w-full bg-red-500 hover:bg-red-600"
+              className="w-full "
             >
               Marquer comme indisponible
             </Button>
@@ -220,7 +220,7 @@ export default function ProductAvailabilityAdmin({ productId, productName }: Pro
           </div>
           
           {startDate && endDate && (
-            <div className="text-sm text-gray-600 dark:text-gray-400 bg-blue-50 dark:bg-blue-900/20 p-3 rounded">
+            <div className="text-sm text-stone-600 bg-[#F7F5F1] p-3 rounded">
               Période sélectionnée : {format(startDate, 'PPP', { locale: fr })} → {format(endDate, 'PPP', { locale: fr })}
               {startDate <= endDate && (
                 <span className="block mt-1 font-medium">
@@ -234,7 +234,7 @@ export default function ProductAvailabilityAdmin({ productId, productName }: Pro
             type="button" 
             onClick={addUnavailablePeriod} 
             disabled={!startDate || !endDate} 
-            className="w-fit bg-red-500 hover:bg-red-500 text-white"
+            className="w-fit"
           >
             Marquer la période comme indisponible
           </Button>
@@ -244,21 +244,21 @@ export default function ProductAvailabilityAdmin({ productId, productName }: Pro
       <div className="mt-6">
         <h4 className="text-sm font-medium mb-2">Dates marquées comme indisponibles</h4>
         {unavailableDates.length === 0 ? (
-          <p className="text-sm text-gray-500">Aucune date indisponible. Toutes les dates sont disponibles par défaut.</p>
+          <p className="text-sm text-stone-500">Aucune date indisponible. Toutes les dates sont disponibles par défaut.</p>
         ) : (
           <div className="space-y-2 max-h-64 overflow-y-auto">
             {unavailableDates.map((date) => (
               <div
                 key={format(date, 'yyyy-MM-dd')}
-                className="flex items-center justify-between p-2 border border-red-200 dark:border-red-800 rounded bg-red-50 dark:bg-red-900/20"
+                className="flex items-center justify-between p-2 border border-red-200 rounded bg-red-50"
               >
-                <span className="text-sm font-medium text-red-700 dark:text-red-400">
+                <span className="text-sm font-medium text-red-700">
                   {format(date, 'PPP', { locale: fr })}
                 </span>
                 <button
                   type="button"
                   onClick={() => removeUnavailableDate(date)}
-                  className="p-1 text-red-500 hover:text-red-700 hover:bg-red-100 dark:hover:bg-red-900/40 rounded"
+                  className="p-1 text-red-500 hover:text-red-700 hover:bg-red-100 rounded"
                   title="Rendre cette date disponible"
                 >
                   <X className="h-4 w-4" />
@@ -269,7 +269,7 @@ export default function ProductAvailabilityAdmin({ productId, productName }: Pro
         )}
       </div>
 
-      <Button onClick={saveAvailability} disabled={saving} className="w-fit bg-green-600 hover:bg-green-700 text-white">
+      <Button onClick={saveAvailability} disabled={saving} className="w-fit bg-ink hover:bg-ink/90 text-white">
         {saving ? 'Sauvegarde...' : 'Sauvegarder les dates indisponibles'}
       </Button>
     </div>

@@ -1,4 +1,6 @@
+import { randomUUID } from 'node:crypto'
 import { NextRequest } from 'next/server'
+import type { OrderMetadata } from '@/lib/follow-up'
 import { sendMail } from '@/lib/mail'
 import { calculatePrice } from '@/lib/pricing'
 import { prisma } from '@/lib/prisma'
@@ -80,12 +82,45 @@ export async function POST(req: NextRequest) {
       (period ? period.extraPerPersonCents : null) ?? metadata?.extraPerPersonCents ?? 0
     )
 
+    const byVehicle = isTransport({ name: product.name, categoryCode })
+    const totalCents = price != null ? Math.round(price) * 100 : 0
+    const currency = product.prices[0]?.currency ?? 'eur'
+
+    // Enregistre la demande dans le suivi clients du dashboard
+    let saved = false
+    try {
+      const now = new Date()
+      await prisma.order.create({
+        data: {
+          orderNumber: `DEM-${now.toISOString().slice(0, 10).replace(/-/g, '')}-${randomUUID().slice(0, 6).toUpperCase()}`,
+          email,
+          customerPhone: phone,
+          currency,
+          totalAmount: totalCents,
+          reservationDate: needsDate(categoryCode) ? validDay : null,
+          metadata: {
+            source: 'form',
+            name,
+            peopleCount: people,
+            unit: byVehicle ? 'Véhicules' : 'Personnes',
+            followUp: { status: 'new', history: [{ status: 'new', at: now.toISOString() }], notes: [] },
+          } satisfies OrderMetadata,
+          items: {
+            create: { name: product.detailTitle || product.name, unitAmount: totalCents, currency, productId: product.id },
+          },
+        },
+      })
+      saved = true
+    } catch (e) {
+      console.error('[reservation] save error:', e)
+    }
+
     const rows: [string, string][] = [['Formule', product.detailTitle || product.name]]
     if (needsDate(categoryCode) && validDay) {
       rows.push(['Date souhaitée', validDay.toLocaleDateString('fr-FR', { dateStyle: 'full', timeZone: 'UTC' })])
     }
     rows.push(
-      [isTransport({ name: product.name, categoryCode }) ? 'Nombre de véhicules' : 'Nombre de personnes', String(people)],
+      [byVehicle ? 'Nombre de véhicules' : 'Nombre de personnes', String(people)],
       ['Montant total', price != null ? `${Math.round(price)} €` : 'Sur devis'],
       ['Nom', name],
       ['WhatsApp', phone],
@@ -93,13 +128,19 @@ export async function POST(req: NextRequest) {
     )
 
     const adminIntro = ['Nouvelle demande de réservation reçue sur le site. Aucun paiement n’a été fait avec ce formulaire.']
-    await sendMail({
+    const adminMail = sendMail({
       to: process.env.ADMIN_EMAIL || 'visitmakkah@visit-makkah.fr',
       subject: `[Réservation] ${product.detailTitle || product.name} – ${name}`,
       html: toHtml(adminIntro, rows),
       text: toText(adminIntro, rows),
       replyTo: email,
     })
+    try {
+      await adminMail
+    } catch (e) {
+      // Sans e-mail, la demande reste visible dans le dashboard ; sans les deux, le client doit la renvoyer
+      if (!saved) throw e
+    }
 
     // La demande est déjà arrivée : un accusé de réception en échec ne doit pas la faire renvoyer
     try {

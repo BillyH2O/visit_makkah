@@ -204,7 +204,11 @@ export async function POST(req: NextRequest) {
         email: customerEmail || '',
         currency: defaultPrice.currency,
         totalAmount: orderTotal,
-        ...(sadaqaDetails ? { metadata: { sadaqa: sadaqaDetails } } : {}),
+        metadata: {
+          peopleCount: groupSize,
+          unit: unitLabelLong,
+          ...(sadaqaDetails ? { sadaqa: sadaqaDetails } : {}),
+        },
         reservationDate: parsedReservationDate && !isNaN(parsedReservationDate.getTime()) ? parsedReservationDate : null,
         items: {
           create: [

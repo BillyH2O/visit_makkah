@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { LEGAL_PATHS } from '@/lib/legal/company'
 import { getStoredConsent, persistConsent } from '@/lib/cookies/consent'
 
 const OPEN_EVENT = 'visitmakkah:open-cookie-preferences'
 
 export function CookieBanner() {
+  const isAdmin = usePathname().startsWith('/admin')
   const [visible, setVisible] = useState(false)
   const [customize, setCustomize] = useState(false)
   const [analytics, setAnalytics] = useState(false)
@@ -43,7 +45,7 @@ export function CookieBanner() {
     hide()
   }
 
-  if (!visible) return null
+  if (!visible || isAdmin) return null
 
   return (
     <div

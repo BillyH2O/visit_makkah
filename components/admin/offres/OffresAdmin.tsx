@@ -1,10 +1,15 @@
 "use client"
 import { useState } from 'react'
-import { useAdminProducts } from '@/hooks/useAdminProducts'
-import ProductForm from './ProductForm'
-import ProductAvailabilityAdmin from './ProductAvailabilityAdmin'
-import ProductPricePeriodsAdmin from './ProductPricePeriodsAdmin'
+import Image from 'next/image'
+import { ArrowLeft, CalendarDays, ImageOff, Pencil, Plus, Tag, Trash2 } from 'lucide-react'
+import AdminHeader from '@/components/admin/common/AdminHeader'
+import { getFormuleImage } from '@/data/features/formules/images'
+import { useAdminProducts, type AdminProduct } from '@/hooks/useAdminProducts'
+import { cn } from '@/lib/utils'
 import type { CategoryCode } from '@/types/product'
+import ProductAvailabilityAdmin from './ProductAvailabilityAdmin'
+import ProductForm from './ProductForm'
+import ProductPricePeriodsAdmin from './ProductPricePeriodsAdmin'
 
 const categories: { id: CategoryCode; label: string }[] = [
   { id: 'OFFRE', label: 'Formules' },
@@ -13,176 +18,130 @@ const categories: { id: CategoryCode; label: string }[] = [
   { id: 'VISA', label: 'Visa' },
 ]
 
+type View = { mode: 'list' | 'create' } | { mode: 'edit' | 'dates' | 'prices'; id: string }
+
+const primaryButton = 'inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-ink transition-colors hover:bg-primary/85'
+const outlineButton = 'inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-3 text-sm font-medium text-ink transition-colors hover:border-primary hover:bg-stone-50'
+
 export default function OffresAdmin() {
   const [activeCategory, setActiveCategory] = useState<CategoryCode>('OFFRE')
-  const { data, loading, updateProduct, createProduct, deleteProduct, refetch } = useAdminProducts(activeCategory)
-  const [editingId, setEditingId] = useState<string | null>(null)
-  const [managingAvailabilityId, setManagingAvailabilityId] = useState<string | null>(null)
-  const [managingPricePeriodsId, setManagingPricePeriodsId] = useState<string | null>(null)
-  const [creatingNew, setCreatingNew] = useState(false)
+  const { data, loading, error, updateProduct, createProduct, deleteProduct } = useAdminProducts(activeCategory)
+  const [view, setView] = useState<View>({ mode: 'list' })
+  const backToList = () => setView({ mode: 'list' })
+  const product = 'id' in view ? data?.find((p) => p.id === view.id) : undefined
 
-  if (loading) {
-    return <div className="text-center py-8">Chargement...</div>
-  }
-
-  const handleDelete = async (id: string) => {
-    if (!confirm('Êtes-vous sûr de vouloir supprimer cette offre ?')) {
-      return
-    }
+  const handleDelete = async ({ id, name }: AdminProduct) => {
+    if (!confirm(`Supprimer définitivement « ${name} » ?`)) return
     try {
       await deleteProduct(id)
-      refetch()
-    } catch (error) {
+    } catch (e) {
       alert('Erreur lors de la suppression')
-      console.error(error)
+      console.error(e)
     }
+  }
+
+  if (loading) {
+    return <p className="py-16 text-center text-stone-600">Chargement…</p>
+  }
+
+  if (view.mode === 'create' || product) {
+    return (
+      <div>
+        <button type="button" onClick={backToList} className={cn(outlineButton, 'mb-6')}>
+          <ArrowLeft className="h-4 w-4" aria-hidden /> Retour aux offres
+        </button>
+        {view.mode === 'dates' && product && <ProductAvailabilityAdmin productId={product.id} productName={product.name} />}
+        {view.mode === 'prices' && product && (
+          <ProductPricePeriodsAdmin productId={product.id} productName={product.name} basePrice={product.price != null ? Math.round(product.price * 100) : null} />
+        )}
+        {(view.mode === 'create' || view.mode === 'edit') && (
+          <div className="rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
+            <h1 className="mb-5 font-display text-xl font-bold">{product ? product.name : 'Nouvelle offre'}</h1>
+            <ProductForm
+              product={product ?? null}
+              onSave={async (values) => {
+                if (product) await updateProduct(product.id, values)
+                else await createProduct(activeCategory, values)
+                backToList()
+              }}
+              onCancel={backToList}
+            />
+          </div>
+        )}
+      </div>
+    )
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-800 pb-4">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => {
-                setActiveCategory(cat.id)
-                setCreatingNew(false)
-                setEditingId(null)
-              }}
-              className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                activeCategory === cat.id
-                  ? 'bg-primary text-white'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-        {!managingAvailabilityId && !managingPricePeriodsId && !creatingNew && (
-          <button
-            onClick={() => {
-              setCreatingNew(true)
-              setEditingId(null)
-            }}
-            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium"
-          >
-            + Ajouter une offre
-          </button>
-        )}
-      </div>
+    <div>
+      <AdminHeader title="Offres" description="Textes, prix et dates de tout ce qui est vendu sur le site.">
+        <button type="button" onClick={() => setView({ mode: 'create' })} className={primaryButton}>
+          <Plus className="h-4 w-4" aria-hidden /> Ajouter une offre
+        </button>
+      </AdminHeader>
 
-      {managingAvailabilityId ? (
-        <div>
-          {data?.find((p) => p.id === managingAvailabilityId) && (
-            <ProductAvailabilityAdmin
-              productId={managingAvailabilityId}
-              productName={data.find((p) => p.id === managingAvailabilityId)?.name || ''}
-            />
-          )}
+      <div className="mb-5 flex flex-wrap gap-2">
+        {categories.map((cat) => (
           <button
-            onClick={() => setManagingAvailabilityId(null)}
-            className="mt-4 px-4 py-2 bg-black text-white rounded-lg hover:bg-black/90"
-          >
-            Retour
-          </button>
-        </div>
-      ) : managingPricePeriodsId ? (
-        <div>
-          {(() => {
-            const product = data?.find((p) => p.id === managingPricePeriodsId)
-            if (!product) return null
-            const basePriceInCents = product.price != null ? Math.round(product.price * 100) : null
-            return (
-              <ProductPricePeriodsAdmin
-                productId={managingPricePeriodsId}
-                productName={product.name}
-                basePrice={basePriceInCents}
-              />
-            )
-          })()}
-          <button
-            onClick={() => setManagingPricePeriodsId(null)}
-            className="mt-4 px-4 py-2 bg-black text-white rounded-lg hover:bg-black/90"
-          >
-            Retour
-          </button>
-        </div>
-      ) : creatingNew ? (
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg p-6">
-          <h2 className="text-xl font-bold mb-4">Nouvelle offre</h2>
-          <ProductForm
-            product={null}
-            categoryCode={activeCategory}
-            onSave={async (data) => {
-              await createProduct(activeCategory, data)
-              setCreatingNew(false)
-              refetch()
-            }}
-            onCancel={() => setCreatingNew(false)}
-          />
-        </div>
-      ) : (
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {data?.map((product) => (
-          <div
-            key={product.id}
-            className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg p-4"
-          >
-            {editingId === product.id ? (
-              <ProductForm
-                product={product}
-                onSave={async (data) => {
-                  await updateProduct(product.id, data)
-                  setEditingId(null)
-                }}
-                onCancel={() => setEditingId(null)}
-              />
-            ) : (
-              <div className="space-y-2">
-                <h3 className="font-semibold">{product.name}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  {product.detailTitle || product.landingTitle || 'Sans titre'}
-                </p>
-                {product.price && (
-                  <p className="text-lg font-bold text-primary">{product.price}€</p>
-                )}
-                  <div className="flex flex-col gap-2 mt-4">
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() => setEditingId(product.id)}
-                        className="flex-1 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
-                      >
-                        Modifier
-                      </button>
-                      <button
-                        onClick={() => setManagingAvailabilityId(product.id)}
-                        className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
-                      >
-                        Dates
-                      </button>
-                    </div>
-                    <button
-                      onClick={() => setManagingPricePeriodsId(product.id)}
-                      className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-                    >
-                      Périodes de prix
-                    </button>
-                    <button
-                      onClick={() => handleDelete(product.id)}
-                      className="w-full px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
-                    >
-                      Supprimer
-                    </button>
-                  </div>
-              </div>
+            key={cat.id}
+            type="button"
+            aria-pressed={activeCategory === cat.id}
+            onClick={() => setActiveCategory(cat.id)}
+            className={cn(
+              'h-10 rounded-full border px-4 text-sm font-medium transition-colors',
+              activeCategory === cat.id ? 'border-ink bg-ink text-white' : 'border-stone-300 bg-white text-stone-700 hover:border-primary'
             )}
-          </div>
+          >
+            {cat.label}
+          </button>
         ))}
       </div>
-      )}
+
+      {error && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">Impossible de charger les offres. Rechargez la page.</p>}
+      {data?.length === 0 && <p className="rounded-xl border border-dashed border-stone-300 bg-white px-6 py-12 text-center text-stone-600">Aucune offre dans cette catégorie.</p>}
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {data?.map((item) => {
+          const photo = getFormuleImage(item.slug)
+          const image = photo?.src ?? item.imageUrl
+          return (
+          <article key={item.id} className="flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white">
+            <div className="relative h-44 bg-stone-100">
+              {image ? (
+                <Image src={image} alt="" fill sizes="(min-width: 1280px) 330px, (min-width: 640px) 50vw, 100vw" unoptimized={!photo} className={cn('object-cover', photo?.className)} />
+              ) : (
+                <ImageOff className="absolute inset-0 m-auto h-6 w-6 text-stone-400" aria-hidden />
+              )}
+              <span className={cn('absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-semibold', item.active ? 'bg-green-100 text-green-900' : 'bg-stone-200 text-stone-700')}>
+                {item.active ? 'En ligne' : 'Masquée'}
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col p-4">
+              <h2 className="font-semibold">{item.name}</h2>
+              {item.detailTitle && item.detailTitle !== item.name && <p className="text-sm text-stone-600">{item.detailTitle}</p>}
+              <p className="mb-4 mt-2 text-lg font-bold">
+                {item.price != null ? `${item.price} €` : 'Sur devis'}
+                {item.firstPrice != null && <span className="ml-2 text-sm font-normal text-stone-500 line-through">{item.firstPrice} €</span>}
+              </p>
+              <div className="mt-auto grid grid-cols-2 gap-2">
+                <button type="button" onClick={() => setView({ mode: 'edit', id: item.id })} className={cn(primaryButton, 'col-span-2 h-10')}>
+                  <Pencil className="h-4 w-4" aria-hidden /> Modifier
+                </button>
+                <button type="button" onClick={() => setView({ mode: 'dates', id: item.id })} className={outlineButton}>
+                  <CalendarDays className="h-4 w-4" aria-hidden /> Dates
+                </button>
+                <button type="button" onClick={() => setView({ mode: 'prices', id: item.id })} className={outlineButton}>
+                  <Tag className="h-4 w-4" aria-hidden /> Prix par période
+                </button>
+                <button type="button" onClick={() => handleDelete(item)} className="col-span-2 inline-flex h-9 items-center justify-center gap-2 text-sm font-medium text-red-700 hover:underline">
+                  <Trash2 className="h-4 w-4" aria-hidden /> Supprimer
+                </button>
+              </div>
+            </div>
+          </article>
+          )
+        })}
+      </div>
     </div>
   )
 }
-

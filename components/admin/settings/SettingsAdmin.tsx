@@ -1,85 +1,74 @@
 "use client"
 
 import { useState } from 'react'
-import { useAdminSettings } from '@/hooks/useAdminSettings'
+import AdminHeader from '@/components/admin/common/AdminHeader'
 import SaveButton from '@/components/admin/common/SaveButton'
+import { useAdminSettings } from '@/hooks/useAdminSettings'
+
+type Settings = ReturnType<typeof useAdminSettings>
 
 export default function SettingsAdmin() {
-  const { videoSrc, depositEnabled, depositPercent, loading, error, updateVideoSrc, updateDepositEnabled, updateDepositPercent } = useAdminSettings()
-  const [value, setValue] = useState<string>('')
-  const [localDepositEnabled, setLocalDepositEnabled] = useState<boolean>(true)
-  const [localDepositPercent, setLocalDepositPercent] = useState<number>(20)
-  const [saving, setSaving] = useState(false)
+  const settings = useAdminSettings()
 
-  // sync input when loaded
-  if (!loading && value === '' && videoSrc) {
-    setTimeout(() => setValue(videoSrc), 0)
-  }
-  if (!loading && depositEnabled !== undefined && localDepositEnabled !== depositEnabled) {
-    setTimeout(() => setLocalDepositEnabled(depositEnabled), 0)
-  }
-  if (!loading && Number.isFinite(depositPercent) && localDepositPercent !== depositPercent) {
-    setTimeout(() => setLocalDepositPercent(depositPercent), 0)
-  }
+  return (
+    <div className="max-w-2xl">
+      <AdminHeader title="Paramètres" description="Réglages du site et du paiement." />
+      {settings.loading ? (
+        <p className="py-8 text-center text-stone-600">Chargement…</p>
+      ) : settings.error ? (
+        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">Impossible de charger les paramètres. Rechargez la page.</p>
+      ) : (
+        <SettingsForm settings={settings} />
+      )}
+    </div>
+  )
+}
+
+function SettingsForm({ settings }: { settings: Settings }) {
+  const [videoSrc, setVideoSrc] = useState(settings.videoSrc)
+  const [depositEnabled, setDepositEnabled] = useState(settings.depositEnabled)
+  const [depositPercent, setDepositPercent] = useState(String(settings.depositPercent))
+  const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSaving(true)
+    setState('saving')
     try {
-      await updateVideoSrc(value)
-      await updateDepositEnabled(localDepositEnabled)
-      await updateDepositPercent(localDepositPercent)
-    } finally {
-      setSaving(false)
+      await settings.updateVideoSrc(videoSrc)
+      await settings.updateDepositEnabled(depositEnabled)
+      await settings.updateDepositPercent(Number(depositPercent))
+      setState('saved')
+    } catch {
+      setState('error')
     }
   }
 
   return (
-    <div className="max-w-2xl">
-      <h2 className="text-xl font-semibold mb-4">Paramètres du site</h2>
+    <form onSubmit={onSubmit} onChange={() => setState('idle')} className="space-y-4">
+      <section className="rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
+        <h2 className="mb-4 font-display text-lg font-bold">Vidéo de la page d&apos;accueil</h2>
+        <label htmlFor="videoSrc" className="mb-1 block text-sm font-medium">Adresse de la vidéo</label>
+        <input id="videoSrc" type="text" value={videoSrc} onChange={(e) => setVideoSrc(e.target.value)} placeholder="https://www.youtube.com/watch?v=…" className="w-full px-3 py-2 border border-stone-300 rounded-lg bg-white outline-none focus:border-primary" />
+        <p className="mt-1 text-xs text-stone-500">Lien YouTube ou autre source vidéo.</p>
+      </section>
 
-      <form onSubmit={onSubmit} className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium mb-1">URL de la vidéo (landing)</label>
-          <input
-            type="text"
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            placeholder="https://www.youtube.com/watch?v=V1RPi2MYptM"
-            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800"
-          />
-          <p className="text-xs text-gray-500 mt-1">URL Youtube ou autre source vidéo.</p>
-        </div>
+      <section className="rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
+        <h2 className="mb-4 font-display text-lg font-bold">Acompte</h2>
+        <label className="flex items-center gap-3 text-sm">
+          <input type="checkbox" className="h-4 w-4 accent-primary" checked={depositEnabled} onChange={(e) => setDepositEnabled(e.target.checked)} />
+          Demander seulement un acompte (hors visa et sadaqa, toujours payés en totalité)
+        </label>
+        <label htmlFor="depositPercent" className="mb-1 mt-4 block text-sm font-medium">Pourcentage de l&apos;acompte</label>
+        <input id="depositPercent" type="number" min={1} max={100} required disabled={!depositEnabled} value={depositPercent} onChange={(e) => setDepositPercent(e.target.value)} className="w-32 px-3 py-2 border border-stone-300 rounded-lg bg-white outline-none focus:border-primary disabled:opacity-50" />
+      </section>
 
-        <div className="border-t border-black/10 dark:border-white/10 pt-4">
-          <h3 className="text-lg font-semibold mb-2">Paiement — Acompte</h3>
-          <div className="flex items-center gap-3 mb-3">
-            <input
-              id="depositEnabled"
-              type="checkbox"
-              checked={localDepositEnabled}
-              onChange={(e) => setLocalDepositEnabled(e.target.checked)}
-            />
-            <label htmlFor="depositEnabled" className="text-sm">Activer l&apos;acompte (hors VISA et SADAQA)</label>
-          </div>
-          <div className="max-w-xs">
-            <label className="block text-sm font-medium mb-1">Pourcentage d&apos;acompte</label>
-            <input
-              type="number"
-              min={1}
-              max={100}
-              value={localDepositPercent}
-              onChange={(e) => setLocalDepositPercent(Math.min(100, Math.max(1, Number(e.target.value) || 20)))}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800"
-            />
-            <p className="text-xs text-gray-500 mt-1">Par défaut: 20%. S&apos;applique à toutes les catégories sauf VISA et SADAQA (paiement total).</p>
-          </div>
-        </div>
-
-        <SaveButton saving={saving} />
-      </form>
-
-      {error ? <p className="text-sm text-red-500 mt-2">{error}</p> : null}
-    </div>
+      <div className="flex items-center gap-4">
+        <SaveButton saving={state === 'saving'} />
+        <p role="status" className={`text-sm ${state === 'error' ? 'text-red-700' : 'text-green-800'}`}>
+          {state === 'saved' && 'Paramètres enregistrés.'}
+          {state === 'error' && 'L’enregistrement a échoué. Réessayez.'}
+        </p>
+      </div>
+    </form>
   )
 }

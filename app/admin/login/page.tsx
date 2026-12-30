@@ -6,7 +6,8 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 function AdminLoginContent() {
   const router = useRouter()
   const params = useSearchParams()
-  const redirect = params.get('redirect') || '/admin'
+  const target = params.get('redirect') ?? ''
+  const redirect = /^\/admin(\/|$)/.test(target) ? target : '/admin'
 
   const [digits, setDigits] = useState<string[]>(['', '', '', ''])
   const [loading, setLoading] = useState(false)
@@ -81,15 +82,17 @@ function AdminLoginContent() {
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-6">
-      <form onSubmit={onSubmit} className="w-full max-w-sm border border-black/10 rounded-2xl p-6 bg-white/80 dark:bg-black/30">
-        <h1 className="text-2xl font-semibold mb-4">Accès administration</h1>
-        <label className="block text-sm mb-2">Code à 4 chiffres</label>
-        <div className="flex items-center gap-3">
+    <div className="min-h-screen w-full flex items-center justify-center bg-[#F7F5F1] p-6 font-body text-ink">
+      <form onSubmit={onSubmit} className="w-full max-w-sm rounded-xl border border-stone-200 bg-white p-8">
+        <p className="font-display text-lg font-bold">Visit <span className="text-primary">Makkah</span></p>
+        <h1 className="mb-6 mt-1 font-display text-2xl font-bold">Administration</h1>
+        <p id="pin-label" className="mb-2 text-sm font-medium">Code à 4 chiffres</p>
+        <div role="group" aria-labelledby="pin-label" className="flex items-center justify-between gap-3">
           {digits.map((val, idx) => (
             <input
               key={idx}
               ref={(el) => { inputsRef.current[idx] = el }}
+              aria-label={`Chiffre ${idx + 1}`}
               type="password"
               inputMode="numeric"
               autoComplete="one-time-code"
@@ -97,7 +100,7 @@ function AdminLoginContent() {
               onChange={(e) => handleChange(idx, e.target.value)}
               onKeyDown={(e) => handleKeyDown(idx, e)}
               onPaste={handlePaste}
-              className="w-14 h-14 text-center text-2xl rounded-xl border-2 border-black/20 bg-white/90 outline-none focus:border-primary"
+              className="h-14 w-full min-w-0 text-center text-2xl rounded-lg border border-stone-300 bg-white outline-none focus:border-primary"
               placeholder="•"
             />
           ))}
@@ -105,7 +108,7 @@ function AdminLoginContent() {
         <button
           type="submit"
           disabled={loading}
-          className="mt-4 w-full px-4 py-2 rounded-lg bg-primary text-white hover:bg-primary/90 disabled:opacity-50"
+          className="mt-5 h-12 w-full rounded-lg bg-primary font-semibold text-ink hover:bg-primary/90 disabled:opacity-50"
         >
           {loading ? 'Connexion…' : 'Se connecter'}
         </button>

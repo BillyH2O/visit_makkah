@@ -4,6 +4,7 @@ import type { CategoryCode } from '@/types/product'
 
 export type AdminProduct = {
   id: string
+  slug: string
   name: string
   description?: string | null
   landingTitle?: string | null
@@ -40,6 +41,7 @@ export function useAdminProducts(category?: CategoryCode) {
         const json = await res.json()
         const mapped = json.products.map((p: {
           id: string
+          slug: string
           name: string
           description?: string | null
           landingTitle?: string | null
@@ -57,6 +59,7 @@ export function useAdminProducts(category?: CategoryCode) {
           category: { code: CategoryCode }
         }) => ({
           id: p.id,
+          slug: p.slug,
           name: p.name,
           description: p.description,
           landingTitle: p.landingTitle,

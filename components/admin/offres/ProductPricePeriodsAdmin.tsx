@@ -167,17 +167,17 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
   }
 
   if (loading) {
-    return <div className="text-center py-4">Chargement...</div>
+    return <div className="text-center py-4">Chargement…</div>
   }
 
   return (
-    <div className="space-y-4 p-4 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900">
+    <div className="space-y-4 p-4 border border-stone-200 rounded-xl bg-white">
       <div>
         <h3 className="text-lg font-semibold flex items-center gap-2">
           <Euro className="h-5 w-5" />
           Périodes de prix - {productName}
         </h3>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-stone-500 mt-1">
           Définissez des prix différents pour des périodes spécifiques (ex: Hajj, Ramadan, haute saison).
           {basePrice && (
             <span className="block mt-1">
@@ -191,7 +191,7 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
       <div className="space-y-3">
         <h4 className="text-sm font-medium">Périodes configurées</h4>
         {pricePeriods.length === 0 ? (
-          <p className="text-sm text-gray-500 italic">
+          <p className="text-sm text-stone-500 italic">
             Aucune période de prix configurée. Le prix de base s&apos;applique à toutes les dates.
           </p>
         ) : (
@@ -201,20 +201,20 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
                 key={period.id || index}
                 className={`flex items-center justify-between p-3 border rounded-lg ${
                   period.isActive 
-                    ? 'border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20' 
-                    : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 opacity-60'
+                    ? 'border-primary bg-[#F7F5F1]' 
+                    : 'border-stone-200 bg-stone-50 opacity-60'
                 }`}
               >
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <span className="font-medium">{period.name}</span>
                     {!period.isActive && (
-                      <span className="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-0.5 rounded">
+                      <span className="text-xs bg-stone-200 px-2 py-0.5 rounded">
                         Désactivée
                       </span>
                     )}
                   </div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                  <div className="text-sm text-stone-600 mt-1">
                     <Calendar className="inline h-3 w-3 mr-1" />
                     {format(period.startDate, 'dd MMM yyyy', { locale: fr })} → {format(period.endDate, 'dd MMM yyyy', { locale: fr })}
                     <span className="ml-2">
@@ -236,7 +236,7 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
                           ? 'text-red-500' 
                           : period.unitAmount < basePrice 
                           ? 'text-green-500' 
-                          : 'text-gray-500'
+                          : 'text-stone-500'
                       }`}>
                         ({period.unitAmount > basePrice ? '+' : ''}{(((period.unitAmount - basePrice) / basePrice) * 100).toFixed(0)}% vs base)
                       </span>
@@ -254,8 +254,8 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
                     onClick={() => togglePeriodActive(index)}
                     className={`px-2 py-1 text-xs rounded ${
                       period.isActive 
-                        ? 'bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600' 
-                        : 'bg-blue-500 hover:bg-blue-600 text-white'
+                        ? 'bg-stone-200 hover:bg-stone-300' 
+                        : 'bg-ink text-white'
                     }`}
                   >
                     {period.isActive ? 'Désactiver' : 'Activer'}
@@ -263,7 +263,7 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
                   <button
                     type="button"
                     onClick={() => removePricePeriod(index)}
-                    className="p-1 text-red-500 hover:text-red-700 hover:bg-red-100 dark:hover:bg-red-900/40 rounded"
+                    className="p-1 text-red-500 hover:text-red-700 hover:bg-red-100 rounded"
                     title="Supprimer cette période"
                   >
                     <X className="h-4 w-4" />
@@ -290,7 +290,7 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
 
       {/* Formulaire d'ajout */}
       {showForm && (
-        <div className="border border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-4 space-y-4">
+        <div className="border border-dashed border-stone-300 rounded-lg p-4 space-y-4">
           <h4 className="font-medium">Nouvelle période de prix</h4>
           
           <div>
@@ -300,7 +300,7 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
               value={newPeriod.name}
               onChange={(e) => setNewPeriod({ ...newPeriod, name: e.target.value })}
               placeholder="Ex: Période Hajj, Ramadan, Haute saison..."
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800"
+              className="w-full px-3 py-2 border border-stone-300 rounded-lg bg-white outline-none focus:border-primary"
             />
           </div>
 
@@ -333,7 +333,7 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
                 value={newPeriod.unitAmount}
                 onChange={(e) => setNewPeriod({ ...newPeriod, unitAmount: e.target.value })}
                 placeholder="Ex: 1500.00"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800"
+                className="w-full px-3 py-2 border border-stone-300 rounded-lg bg-white outline-none focus:border-primary"
               />
             </div>
             <div>
@@ -345,7 +345,7 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
                 value={newPeriod.compareAtAmount}
                 onChange={(e) => setNewPeriod({ ...newPeriod, compareAtAmount: e.target.value })}
                 placeholder="Ex: 1800.00"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800"
+                className="w-full px-3 py-2 border border-stone-300 rounded-lg bg-white outline-none focus:border-primary"
               />
             </div>
             <div>
@@ -357,15 +357,15 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
                 value={newPeriod.extraPerPersonCents}
                 onChange={(e) => setNewPeriod({ ...newPeriod, extraPerPersonCents: e.target.value })}
                 placeholder="Ex: 150.00"
-                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800"
+                className="w-full px-3 py-2 border border-stone-300 rounded-lg bg-white outline-none focus:border-primary"
               />
-              <p className="text-xs text-gray-500 mt-1">Prix par personne au-delà du seuil inclus</p>
+              <p className="text-xs text-stone-500 mt-1">Prix par personne au-delà du seuil inclus</p>
             </div>
           </div>
 
           {newPeriod.startDate && newPeriod.endDate && newPeriod.startDate <= newPeriod.endDate && (
-            <div className="text-sm text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 p-3 rounded">
-              📅 Cette période couvre {eachDayOfInterval({ start: newPeriod.startDate, end: newPeriod.endDate }).length} jour(s)
+            <div className="text-sm text-stone-700 bg-[#F7F5F1] p-3 rounded">
+              Cette période couvre {eachDayOfInterval({ start: newPeriod.startDate, end: newPeriod.endDate }).length} jour(s)
             </div>
           )}
 
@@ -373,7 +373,7 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
             <Button
               type="button"
               onClick={addPricePeriod}
-              className="flex-1 bg-blue-600 hover:bg-blue-700"
+              className="flex-1 "
             >
               Ajouter la période
             </Button>
@@ -402,7 +402,7 @@ export default function ProductPricePeriodsAdmin({ productId, productName, baseP
       <Button 
         onClick={savePricePeriods} 
         disabled={saving} 
-        className="w-full bg-green-600 hover:bg-green-700 text-white"
+        className="w-full bg-ink hover:bg-ink/90 text-white"
       >
         {saving ? 'Sauvegarde...' : 'Sauvegarder les périodes de prix'}
       </Button>

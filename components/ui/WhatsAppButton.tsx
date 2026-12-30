@@ -1,12 +1,15 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon"
 
 const WHATSAPP_NUMBER = "+966 54 731 9133"
 const WHATSAPP_URL = "https://wa.me/966547319133"
 
 export default function WhatsAppButton() {
+  if (usePathname().startsWith("/admin")) return null
+
   return (
     <Link
       href={WHATSAPP_URL}

@@ -166,7 +166,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: GTM_INIT }} />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${lexend.variable} ${inter.variable} ${montserrat.variable} antialiased overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} ${lexend.variable} ${inter.variable} ${montserrat.variable} antialiased overflow-x-clip`}
       >
         <MetaTags />
         {children}

@@ -15,12 +15,12 @@ export default function SaveButton({ saving, label = 'Enregistrer', className, e
       type="submit"
       disabled={saving}
       className={cn(
-        'px-4 py-2 rounded-lg bg-secondary text-white hover:bg-secondary/90 disabled:opacity-50',
+        'h-11 px-6 rounded-lg bg-ink text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50',
         expand ? 'flex-1' : undefined,
         className,
       )}
     >
-      {saving ? 'Enregistrement...' : label}
+      {saving ? 'Enregistrement…' : label}
     </button>
   )
 }

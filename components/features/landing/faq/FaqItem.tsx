@@ -12,7 +12,7 @@ export const FaqItem = ({ question, answer, index, openIndex, onClick }: FaqItem
   const isOpen = openIndex === index;
 
   return (
-    <div className="w-full border-b border-slate-200 py-4 cursor-pointer" onClick={onClick}>
+    <div className="w-full border-b border-stone-200 py-4 cursor-pointer" onClick={onClick}>
       <div className="flex items-center justify-between">
         <h3 className="text-base font-medium">
           {question}
@@ -27,7 +27,7 @@ export const FaqItem = ({ question, answer, index, openIndex, onClick }: FaqItem
         >
           <path 
             d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" 
-            stroke="#1D293D" 
+            stroke="#15131B" 
             strokeWidth="1.5" 
             strokeLinecap="round" 
             strokeLinejoin="round" 
@@ -35,8 +35,8 @@ export const FaqItem = ({ question, answer, index, openIndex, onClick }: FaqItem
         </svg>
       </div>
       <p 
-        className={`text-sm text-slate-500 transition-all duration-500 ease-in-out max-w-md ${
-          isOpen ? "opacity-100 max-h-[300px] translate-y-0 pt-4" : "opacity-0 max-h-0 -translate-y-2"
+        className={`overflow-hidden whitespace-pre-line text-sm text-stone-600 transition-all duration-500 ease-in-out max-w-md ${
+          isOpen ? "opacity-100 max-h-[900px] translate-y-0 pt-4" : "opacity-0 max-h-0 -translate-y-2"
         }`}
       >
         {answer}

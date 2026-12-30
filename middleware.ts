@@ -1,26 +1,19 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { ADMIN_COOKIE, isValidSession } from '@/lib/admin-auth'
 
-const ADMIN_COOKIE = 'admin_auth'
-
-export function middleware(req: NextRequest) {
+export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl
 
-  const isAdminPage = pathname.startsWith('/admin') && pathname !== '/admin/login'
-  const isAdminApi = pathname.startsWith('/api/admin') && pathname !== '/api/admin/auth'
-
-  if (!isAdminPage && !isAdminApi) {
+  if (pathname === '/admin/login' || pathname === '/api/admin/auth') {
     return NextResponse.next()
   }
 
-  const cookie = req.cookies.get(ADMIN_COOKIE)?.value
-  const isAuthed = cookie === '1'
-
-  if (isAuthed) {
+  if (await isValidSession(req.cookies.get(ADMIN_COOKIE)?.value)) {
     return NextResponse.next()
   }
 
-  if (isAdminApi) {
+  if (pathname.startsWith('/api/')) {
     return new NextResponse('Unauthorized', { status: 401 })
   }
 
@@ -31,5 +24,6 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*'],
+  // Les outils de diagnostic Stripe montrent des données clients ; le webhook lui-même reste ouvert à Stripe
+  matcher: ['/admin/:path*', '/api/admin/:path*', '/api/webhooks/stripe/:path+'],
 }
