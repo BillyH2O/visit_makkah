@@ -5,7 +5,7 @@ import Script from 'next/script'
 import { useSyncExternalStore } from 'react'
 import { hasAnalyticsConsent, subscribeConsent } from '@/lib/cookies/consent'
 
-const GTM_ID = 'GTM-KN63WWRQ'
+const GTM_ID = 'GTM-TTZ9MNKW'
 
 /** Mesure d'audience : rien n'est chargé tant que le visiteur n'a pas accepté */
 export function GoogleTagManager() {
