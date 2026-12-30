@@ -312,7 +312,7 @@ export async function POST(req: NextRequest) {
         locale,
       },
       customer_email: customerEmail || undefined,
-    }, locale)
+    }, locale, baseUrl)
 
     await prisma.order.update({
       where: { id: order.id },
