@@ -38,6 +38,9 @@ export const sadaqaContent = {
     description: "Une aumône continue, dont les récompenses durent dans le temps.",
     unit: "la chaise roulante",
     quantityLabel: "Nombre de chaises roulantes",
+    image: "/images/sadaqa_fauteuil.jpg",
+    imageAlt: "Un fauteuil roulant sur le marbre d’une mosquée",
+    imageNote: "Image d’illustration",
   },
   "depot-de-coran-a-la-mosquee-sacree": {
     description: "Un Coran déposé à la Mosquée Sacrée, pour vous, pour un défunt ou pour un proche.",
