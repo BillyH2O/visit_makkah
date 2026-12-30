@@ -5,6 +5,7 @@ import Link from "next/link";
 import { format } from "date-fns";
 import { DatePicker } from "@/components/ui/DatePicker";
 import Loader from "@/components/ui/Loader";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { navbarData } from "@/data";
 import { useCheckout } from "@/hooks/useCheckout";
 import { useDepositSettings } from "@/hooks/useDepositSettings";
@@ -18,7 +19,8 @@ import { MAX_PEOPLE, isTransport, needsDate } from "@/lib/reservation";
 type Props = { initialProductId: string; initialDate: string; initialPeople: number };
 
 const fieldClass =
-  "h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-[15px] text-black outline-none focus:border-primary";
+  "h-11 w-full rounded-lg border border-slate-300 bg-white px-4 text-[15px] text-black outline-none focus:border-primary";
+const selectClass = "h-11 border-slate-300 bg-white text-[15px] focus:border-primary focus:ring-0 focus:ring-offset-0";
 const labelClass = "mb-1.5 block text-sm font-medium text-black";
 const buttonClass =
   "h-12 w-full rounded-lg px-6 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
@@ -138,16 +140,21 @@ const ReservationForm = ({ initialProductId, initialDate, initialPeople }: Props
             <form onSubmit={handleSubmit} className="mt-5 grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="formule" className={labelClass}>Formule choisie</label>
-                <select id="formule" required value={product ? productId : ""} onChange={(e) => { setProductId(e.target.value); setStatus("idle"); setError(null); }} className={fieldClass}>
-                  <option value="" disabled>Choisir une formule</option>
-                  {groups.map((group) => (
-                    <optgroup key={group.label} label={group.label}>
-                      {group.products.map((p) => (
-                        <option key={p.id} value={p.id}>{p.detailTitle || p.name}</option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </select>
+                <Select value={product ? productId : ""} onValueChange={(id) => { if (!id) return; setProductId(id); setStatus("idle"); setError(null); }}>
+                  <SelectTrigger id="formule" className={selectClass}>
+                    <SelectValue placeholder="Choisir une formule" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {groups.map((group) => (
+                      <SelectGroup key={group.label}>
+                        <SelectLabel>{group.label}</SelectLabel>
+                        {group.products.map((p) => (
+                          <SelectItem key={p.id} value={p.id}>{p.detailTitle || p.name}</SelectItem>
+                        ))}
+                      </SelectGroup>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               {withDate && (
@@ -159,17 +166,24 @@ const ReservationForm = ({ initialProductId, initialDate, initialPeople }: Props
                     availableDates={availableDates}
                     unavailableDates={unavailableDates}
                     placeholder="Choisir une date"
-                    className="h-11 rounded-lg border-slate-300"
+                    className="h-11 rounded-lg border-slate-300 px-4! text-[15px]"
                   />
                 </div>
               )}
               <div className={withDate ? "" : "sm:col-span-2"}>
                 <label htmlFor="personnes" className={labelClass}>{byVehicle ? "Nombre de véhicules" : "Nombre de personnes"}</label>
-                <select id="personnes" value={people} onChange={(e) => setPeople(Number(e.target.value))} className={fieldClass}>
-                  {Array.from({ length: MAX_PEOPLE }, (_, i) => i + 1).map((count) => (
-                    <option key={count} value={count}>{count}</option>
-                  ))}
-                </select>
+                <Select value={String(people)} onValueChange={(count) => { if (count) setPeople(Number(count)); }}>
+                  <SelectTrigger id="personnes" className={selectClass}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {Array.from({ length: MAX_PEOPLE }, (_, i) => i + 1).map((count) => (
+                      <SelectItem key={count} value={String(count)}>
+                        {count} {byVehicle ? "véhicule" : "personne"}{count > 1 ? "s" : ""}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="sm:col-span-2">

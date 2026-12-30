@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { parseDate, today, getLocalTimeZone, CalendarDate, DateValue } from "@internationalized/date"
+import { today, getLocalTimeZone, CalendarDate, DateValue } from "@internationalized/date"
 
 type DatePickerProps = {
   date?: Date
@@ -26,7 +26,8 @@ type DatePickerProps = {
 
 // Convert Date to CalendarDate
 function dateToCalendarDate(date: Date): CalendarDate {
-  return parseDate(date.toISOString().split('T')[0])
+  // Jour local : toISOString() reculerait d'un jour à l'est de Greenwich
+  return new CalendarDate(date.getFullYear(), date.getMonth() + 1, date.getDate())
 }
 
 // Convert CalendarDate to Date
@@ -112,23 +113,23 @@ export function DatePicker({
         <Button
           variant={"outline"}
           className={cn(
-            "w-full justify-start text-left font-normal",
+            "w-full justify-start text-left font-normal data-[state=open]:border-primary [&[data-state=open]>svg:last-child]:rotate-180",
             !date && "text-muted-foreground",
             className
           )}
         >
           <CalendarIcon className="mr-2 h-4 w-4" />
           {date ? format(date, "PPP", { locale: fr }) : <span>{placeholder}</span>}
-          <ChevronDown className="ml-auto h-4 w-4 opacity-50" />
+          <ChevronDown className="ml-auto h-4 w-4 shrink-0 opacity-60 transition-transform duration-200" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+      <PopoverContent className="w-auto overflow-hidden rounded-xl border-slate-200 p-0 font-body shadow-xl" align="start" sideOffset={6}>
         <Calendar
           value={selectedDate}
           onChange={handleSelect}
           isDateUnavailable={isDateUnavailable}
           minValue={todayDate}
-          className="p-3"
+          className="date-picker p-4"
         />
       </PopoverContent>
     </Popover>
