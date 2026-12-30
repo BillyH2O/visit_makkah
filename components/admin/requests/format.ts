@@ -1,6 +1,6 @@
 import type { AdminRequest } from '@/lib/follow-up'
 
-const timeZone = 'Europe/Paris'
+export const timeZone = 'Europe/Paris'
 
 export const formatDay = (iso: string) =>
   new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', timeZone })

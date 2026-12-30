@@ -43,8 +43,8 @@ function toRequest(order: OrderRow): AdminRequest {
 
 export async function GET() {
   try {
-    // ponytail: les 500 plus récentes, triées et filtrées dans le navigateur ; paginer si ça ne suffit plus
-    const orders = await prisma.order.findMany({ where: TRACKED, orderBy: { createdAt: 'desc' }, take: 500, include })
+    // ponytail: les 5000 plus récentes, triées, filtrées et paginées dans le navigateur ; paginer ici si ça ne suffit plus
+    const orders = await prisma.order.findMany({ where: TRACKED, orderBy: { createdAt: 'desc' }, take: 5000, include })
     return Response.json({ requests: orders.map(toRequest) })
   } catch (e) {
     console.error('[admin/requests] GET error:', e)
