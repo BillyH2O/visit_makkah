@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { format } from "date-fns";
 import { DatePicker } from "@/components/ui/DatePicker";
@@ -128,12 +127,8 @@ const ReservationForm = ({ initialProductId, initialDate, initialPeople }: Props
   };
 
   return (
-    <main className="min-h-screen w-full bg-[#E9F2FC] px-4 pb-28 pt-8 font-body text-black md:px-10">
-      <Link href="/" className="mx-auto block w-fit">
-        <Image src={navbarData.logo.src} alt={navbarData.logo.alt} width={navbarData.logo.width} height={navbarData.logo.height} className="h-16 w-auto" priority />
-      </Link>
-
-      <div className="mx-auto mt-8 grid max-w-5xl items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
+    <main className="min-h-[60vh] w-full bg-[#E9F2FC] px-4 pb-20 pt-28 font-body md:pt-32 text-black md:px-10">
+      <div className="mx-auto grid max-w-5xl items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
         <section className="rounded-xl bg-white p-5 md:p-8">
           <h1 className="font-display text-2xl font-bold text-navy md:text-3xl">Réservez votre formule</h1>
 

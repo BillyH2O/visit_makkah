@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
 import ReservationForm from "@/components/features/reservation/ReservationForm";
 
 export const metadata: Metadata = {
@@ -14,6 +16,10 @@ export default async function ReservationPage({ searchParams }: Props) {
   const get = (key: string) => (typeof params[key] === "string" ? params[key] : "");
 
   return (
-    <ReservationForm initialProductId={get("produit")} initialDate={get("date")} initialPeople={Number(get("personnes"))} />
+    <>
+      <Navbar />
+      <ReservationForm initialProductId={get("produit")} initialDate={get("date")} initialPeople={Number(get("personnes"))} />
+      <Footer />
+    </>
   );
 }
