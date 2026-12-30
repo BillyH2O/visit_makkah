@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import type { TestimonialItem } from "@/hooks/useTestimonials";
 
 
@@ -10,6 +11,7 @@ export const TestimonialsRow = (props: {
   testimonials: TestimonialItem[];
   duration?: number;
 }) => {
+  const { dir } = useI18n();
   return (
     <div className={`overflow-hidden ${props.className || ''}`}>
       <motion.div
@@ -29,7 +31,7 @@ export const TestimonialsRow = (props: {
           ...new Array(2).fill(0).map((_, index) => (
             <React.Fragment key={index}>
               {props.testimonials.map(({ text, image, name, role }, i) => (
-                <div className="p-6 shadow-lg shadow-primary/10 min-w-[300px] w-[300px] max-h-[280px] border border-foreground/10 rounded-3xl bg-white/5 text-foreground flex-shrink-0 flex flex-col" key={i}>
+                <div dir={dir} className="p-6 shadow-lg shadow-primary/10 min-w-[300px] w-[300px] max-h-[280px] border border-foreground/10 rounded-3xl bg-white/5 text-foreground flex-shrink-0 flex flex-col" key={i}>
                   <div className="line-clamp-5 text-sm leading-relaxed flex-1 overflow-hidden">{text}</div>
                   <div className="flex items-center gap-2 mt-4 pt-4 border-t border-foreground/10">
                     {image ? (
@@ -46,7 +48,7 @@ export const TestimonialsRow = (props: {
                       </div>
                     )}
                     <div className="flex flex-col">
-                      <div className="font-medium tracking-tight leading-5">{name}</div>
+                      <div className="font-medium tracking-tight leading-5"><bdi>{name}</bdi></div>
                       {role && <div className="leading-5 opacity-60 tracking-tight text-xs">{role}</div>}
                     </div>
                   </div>

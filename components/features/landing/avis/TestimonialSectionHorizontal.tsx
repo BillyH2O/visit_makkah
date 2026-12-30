@@ -16,7 +16,7 @@ const sliceRows = (arr: TestimonialItem[]) => {
 }
 
 export const TestimonialSectionHorizontal = () => {
-  const { t } = useI18n()
+  const { locale, t } = useI18n()
   const { data, loading } = useTestimonials()
   const { first, second } = sliceRows(data ?? [])
   return (
@@ -40,8 +40,9 @@ export const TestimonialSectionHorizontal = () => {
           >
           </motion.div>
 
-          {/* Les avis restent dans leur langue d'origine, le français */}
-          <div lang="fr" dir="ltr" className="flex flex-col justify-center gap-6 mt-10 [mask-image:linear-gradient(to_right,transparent,black_25%,black_75%,transparent)] w-full overflow-hidden">
+          {locale !== 'fr' && <p className="text-center text-sm text-stone-600">{t("Avis traduits du français.")}</p>}
+          {/* Le défilement va toujours de droite à gauche ; chaque carte garde le sens de sa langue */}
+          <div dir="ltr" className="flex flex-col justify-center gap-6 mt-10 [mask-image:linear-gradient(to_right,transparent,black_25%,black_75%,transparent)] w-full overflow-hidden">
             <TestimonialsRow testimonials={first} duration={70} />
             <TestimonialsRow testimonials={second} className="hidden md:block" duration={76} />
           </div>

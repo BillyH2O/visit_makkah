@@ -4,7 +4,6 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import MotifFrame from "@/components/ui/MotifFrame";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { testimonials } from "@/data/testimonials";
 import { pageMetadata } from "@/lib/i18n/metadata";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -24,7 +23,7 @@ export default function AvisPage() {
         <section className="px-5 pb-20 pt-32 md:px-16 xl:px-24 2xl:px-10">
           <div className="mx-auto flex max-w-7xl flex-col gap-10">
             <SectionTitle as="h1" label="Avis clients" title="Ce que disent nos pèlerins" />
-            <AvisList items={testimonials} />
+            <AvisList />
           </div>
         </section>
       </MotifFrame>

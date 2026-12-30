@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
-import type { TestimonialItem } from "@/data/testimonials";
+import { useTestimonials, type TestimonialItem } from "@/hooks/useTestimonials";
 import { cn } from "@/lib/utils";
 
 const STEP = 9;
@@ -15,7 +15,7 @@ const AvisCard = ({ text, name }: TestimonialItem) => {
   return (
     <figure data-open={open || undefined} className="flex h-full flex-col rounded-xl border border-stone-200 bg-white p-5">
       <span aria-hidden className="h-6 font-display text-5xl font-bold leading-none text-primary">“</span>
-      <blockquote lang="fr" dir="ltr" className={cn("mt-3 whitespace-pre-line text-[15px] leading-relaxed text-black", isLong && !open && "line-clamp-6")}>
+      <blockquote className={cn("mt-3 whitespace-pre-line text-[15px] leading-relaxed text-black", isLong && !open && "line-clamp-6")}>
         {text.replace(/\n{2,}/g, "\n").trim()}
       </blockquote>
       {isLong && (
@@ -29,16 +29,18 @@ const AvisCard = ({ text, name }: TestimonialItem) => {
           <span className="sr-only">{` ${t("de l'avis de {name}", { name })}`}</span>
         </button>
       )}
-      <figcaption className="mt-auto pt-4 font-semibold text-ink">{name}</figcaption>
+      <figcaption className="mt-auto pt-4 font-semibold text-ink"><bdi>{name}</bdi></figcaption>
     </figure>
   );
 };
 
-const AvisList = ({ items }: { items: TestimonialItem[] }) => {
-  const { t } = useI18n();
+const AvisList = () => {
+  const { locale, t } = useI18n();
+  const { data: items } = useTestimonials();
   const [shown, setShown] = useState(STEP);
   return (
     <>
+      {locale !== "fr" && <p className="-mt-4 text-center text-sm text-stone-600">{t("Avis traduits du français.")}</p>}
       <ul className="grid gap-5 has-data-open:items-start md:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => (
           // Tous les avis restent dans la page pour Google, les suivants sont juste cachés

@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { productTexts } from '@/lib/i18n/product'
 import { i18nFor } from '@/lib/i18n/server'
-import { stripe } from '@/lib/stripe'
+import { createCheckoutSession } from '@/lib/stripe'
 import { calculateOrderAmounts } from '@/lib/pricing'
 import { MAX_SADAQA_QUANTITY, parseSadaqaDetails } from '@/lib/sadaqa'
 
@@ -244,10 +244,8 @@ export async function POST(req: NextRequest) {
       },
     })
 
-    const session = await stripe.checkout.sessions.create({
+    const session = await createCheckoutSession({
       mode: 'payment',
-      // Stripe n'a pas l'arabe : sa page s'affiche alors dans la langue du navigateur
-      locale: locale === 'ar' ? 'auto' : locale,
       customer_creation: 'always',
       phone_number_collection: { enabled: true },
       billing_address_collection: 'required',
@@ -326,7 +324,7 @@ export async function POST(req: NextRequest) {
         locale,
       },
       customer_email: customerEmail || undefined,
-    })
+    }, locale)
 
     await prisma.order.update({
       where: { id: order.id },

@@ -16,7 +16,7 @@ export function Footer({ className, ...props }: React.ComponentProps<"footer">) 
       className={cn("relative z-10 w-full bg-ink px-4 font-body text-white md:px-10", className)}
       {...props}
     >
-      <div className="mx-auto max-w-7xl pt-12">
+      <div className="mx-auto max-w-7xl pt-16 lg:pt-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.35fr_repeat(5,1fr)]">
           <div className="col-span-2 flex flex-col items-center gap-4 text-center md:col-span-3 lg:col-span-1 lg:items-start lg:text-start">
             <Link href="/">

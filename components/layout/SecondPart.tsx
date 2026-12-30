@@ -27,7 +27,7 @@ export const SecondPart = ({ from = "#FFFFFF", testimonials = true }: Props) => 
           <Image src="/images/Kaaba.png" alt="Motif" width={100} height={100} className="absolute left-0 bottom-0 object-cover" />
         </div>  
         <div className="bg-ink relative w-full h-full">
-            <section className="w-full mx-auto max-w-7xl px-4 sm:px-12 xl:px-32 2xl:px-0 py-12 lg:py-20 flex flex-col items-center justify-center relative z-20">
+            <section className="w-full mx-auto max-w-7xl px-4 sm:px-12 xl:px-32 2xl:px-0 pt-12 pb-20 lg:pt-20 lg:pb-32 flex flex-col items-center justify-center relative z-20">
                 <UpsellSection />
             </section>
         </div>
