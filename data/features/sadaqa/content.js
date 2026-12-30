@@ -42,6 +42,9 @@ export const sadaqaContent = {
     description: "Un Coran déposé à la Mosquée Sacrée, pour vous, pour un défunt ou pour un proche.",
     unit: "le Coran",
     quantityLabel: "Nombre de Corans",
+    image: "/images/sadaqa_coran.jpg",
+    imageAlt: "Trois Corans posés devant une balustrade dorée",
+    imageClassName: "object-[50%_80%]",
   },
 };
 
