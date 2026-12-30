@@ -26,7 +26,7 @@ export const FormulesSection = () => {
           <p className="py-16 text-center text-stone-600">Les formules sont momentanément indisponibles.</p>
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-5 md:auto-rows-fr md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 has-data-open:items-start md:grid-cols-2 xl:grid-cols-4">
               {products.map((p) => (
                 <FormuleCard key={p.id} product={p} featured={premium?.includes(p)} />
               ))}

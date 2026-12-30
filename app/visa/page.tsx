@@ -23,8 +23,9 @@ export default function Visa() {
         id2={heroData.buttons.secondary.href}
       />
         <MotifFrame>
-        <section id="visa" className="w-full max-w-7xl mx-auto gap-16 px-5 md:px-16 xl:px-24 2xl:px-0 py-16">
-        <div className="w-full flex flex-col items-center justify-center gap-32">
+        <section id="visa" className="w-full bg-[#F7F5F1] px-5 py-14 md:px-16 md:py-20 xl:px-24 2xl:px-10">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-16 md:gap-20">
+            <div className="flex w-full flex-col items-center gap-10">
             <SectionTitle
                 label="Offres"
                 title="Formules visa"
@@ -32,26 +33,31 @@ export default function Visa() {
             />
             
             <FormuleStandard/>
+            </div>
           
+            <div className="flex w-full flex-col items-center gap-10">
             <SectionTitle
                 label="Vérification"
                 title="Simulateur d'éligibilité"
                 text="Vérifiez votre éligibilité pour obtenir un visa saoudien selon votre situation"
             />
             <EligibilitySimulator id="eligibility" />
+            </div>
             
+            <div className="flex w-full flex-col items-center gap-10">
             <SectionTitle
                 label="Documents"
                 title="Envoi de documents"
                 text="Téléversez vos documents nécessaires pour votre demande de visa"
             />
             <VisaUploadForm id="visa-documents" />
+            </div>
         </div>
 
         </section>
         </MotifFrame>
 
-        <SecondPart />
+        <SecondPart from="#F7F5F1" />
     </div>
   )
 }

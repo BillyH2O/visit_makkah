@@ -22,6 +22,8 @@ type DatePickerProps = {
   unavailableDates?: Date[]
   className?: string
   placeholder?: string
+  /** Version courte, pour tenir sur une demi-ligne */
+  compact?: boolean
 }
 
 // Convert Date to CalendarDate
@@ -43,6 +45,7 @@ export function DatePicker({
   unavailableDates = [],
   className,
   placeholder = "Sélectionner une date",
+  compact = false,
 }: DatePickerProps) {
   const [open, setOpen] = React.useState(false)
   
@@ -112,14 +115,16 @@ export function DatePicker({
       <PopoverTrigger asChild>
         <Button
           variant={"outline"}
+          aria-label={compact ? (date ? `Date : ${format(date, "PPP", { locale: fr })}` : "Choisir une date") : undefined}
           className={cn(
             "w-full justify-start text-left font-normal data-[state=open]:border-primary [&[data-state=open]>svg:last-child]:rotate-180",
             !date && "text-muted-foreground",
+            compact && "h-11 min-w-0 gap-2 px-3",
             className
           )}
         >
-          <CalendarIcon className="mr-2 h-4 w-4" />
-          {date ? format(date, "PPP", { locale: fr }) : <span>{placeholder}</span>}
+          <CalendarIcon className={cn("h-4 w-4 shrink-0", compact ? date && "hidden" : "mr-2")} />
+          {date ? format(date, compact ? "dd/MM/yy" : "PPP", { locale: fr }) : <span>{placeholder}</span>}
           <ChevronDown className="ml-auto h-4 w-4 shrink-0 opacity-60 transition-transform duration-200" />
         </Button>
       </PopoverTrigger>

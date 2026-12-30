@@ -45,7 +45,7 @@ export const ServicesSection = ({ type }: { type?: ServiceType }) => {
         ) : products.length === 0 ? (
           <p className="py-16 text-center text-stone-600">Aucun service disponible ici pour le moment.</p>
         ) : (
-          <div className="grid justify-center gap-5 md:auto-rows-fr md:grid-cols-[repeat(auto-fit,calc(50%-0.625rem))] lg:grid-cols-[repeat(auto-fit,calc(33.333%-0.834rem))]">
+          <div className="grid justify-center gap-5 has-data-open:items-start md:grid-cols-[repeat(auto-fit,calc(50%-0.625rem))] lg:grid-cols-[repeat(auto-fit,calc(33.333%-0.834rem))]">
             {products.map((product) => (
               <FormuleCard key={product.id} product={product} />
             ))}
