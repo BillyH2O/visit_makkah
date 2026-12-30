@@ -1,6 +1,7 @@
 import { SectionTitle} from '../../../ui/SectionTitle'
 import OfferCard from './OfferCard'
 import { offersData } from '@/data'
+import { getFormuleImage } from '@/data/features/formules/images'
 import { useProductsByCategory } from '@/hooks/useProducts'
 import Loader from '@/components/ui/Loader'
 
@@ -20,12 +21,13 @@ export const OfferSection = () => {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
           {(products ?? []).map((p) => {
-            const imageClassName = (p.metadata as { imageClassName?: string } | null)?.imageClassName
+            const photo = getFormuleImage(p.slug)
+            const imageClassName = photo ? photo.className : (p.metadata as { imageClassName?: string } | null)?.imageClassName
             return (
               <OfferCard
                 key={p.id}
-                imageSrc={p.landingImageUrl || p.imageUrl || '/images/placeholder.png'}
-                imageAlt={p.name}
+                imageSrc={photo?.src || p.landingImageUrl || p.imageUrl || '/images/placeholder.png'}
+                imageAlt={photo?.alt || p.name}
                 gradientClassName={p.landingGradientClassName || 'rounded-4xl'}
                 title={p.landingTitle || p.name}
                 bio={p.landingBio || undefined}

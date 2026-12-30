@@ -3,6 +3,7 @@ import Image from "next/image";
 import Button from "@/components/ui/MainButton";
 import { DatePicker } from "@/components/ui/DatePicker";
 import Selector from "@/components/ui/Selector";
+import { getFormuleImage, premiumImages } from "@/data/features/formules/images";
 import { useDepositSettings } from "@/hooks/useDepositSettings";
 import { useProductAvailability } from "@/hooks/useProductAvailability";
 import { useProductPriceForDate } from "@/hooks/useProductPriceForDate";
@@ -12,13 +13,6 @@ import { cn } from "@/lib/utils";
 import type { ProductDTO } from "@/types/product";
 
 type Metadata = { includedPeople?: number; extraPerPersonCents?: number; imageClassName?: string };
-
-// Le montage enregistré pour la formule premium se recadre mal : on compose les trois photos ici
-const FEATURED_IMAGES = [
-  { src: "/images/makkah_illustration.png", alt: "La Kaaba à La Mecque" },
-  { src: "/images/quba.png", alt: "La mosquée de Quba" },
-  { src: "/images/nabawi_illustration.png", alt: "La mosquée du Prophète à Médine" },
-];
 
 // "YYYY-MM-DD" en date locale, pas UTC
 const parseLocalDate = (value: string) => {
@@ -48,6 +42,7 @@ const FormuleCard = ({ product, featured = false }: { product: ProductDTO; featu
   const unavailableDates = useMemo(() => availability?.unavailableDates.map(parseLocalDate) ?? [], [availability]);
 
   const title = product.detailTitle || product.name;
+  const photo = getFormuleImage(product.slug);
 
   return (
     <article
@@ -58,19 +53,19 @@ const FormuleCard = ({ product, featured = false }: { product: ProductDTO; featu
     >
       {featured ? (
         <div className="grid aspect-[10/7] w-full grid-cols-2 grid-rows-2 gap-1 overflow-hidden rounded-lg">
-          {FEATURED_IMAGES.map((image, index) => (
+          {premiumImages.map((image, index) => (
             <div key={image.src} className={cn("relative", index === 0 && "row-span-2")}>
-              <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1280px) 150px, 50vw" className="object-cover" />
+              <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1280px) 150px, 50vw" className={cn("object-cover", image.className)} />
             </div>
           ))}
         </div>
       ) : (
         <Image
-          src={product.imageUrl || "/images/placeholder.png"}
-          alt={title}
+          src={photo?.src || product.imageUrl || "/images/placeholder.png"}
+          alt={photo?.alt || title}
           width={600}
           height={420}
-          className={cn("aspect-[10/7] w-full rounded-lg object-cover", metadata?.imageClassName)}
+          className={cn("aspect-[10/7] w-full rounded-lg object-cover", photo ? photo.className : metadata?.imageClassName)}
         />
       )}
       <h2 className="mt-4 font-display text-xl font-bold leading-snug text-navy">{title}</h2>
