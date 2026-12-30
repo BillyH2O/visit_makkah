@@ -253,20 +253,6 @@ export async function POST(req: NextRequest) {
       // Note: Pour activer PayPal, il faut d'abord l'activer dans le Dashboard Stripe
       // https://dashboard.stripe.com/account/payments/settings
       payment_method_types: ['card'],
-      custom_fields: [
-        {
-          key: 'first_name',
-          label: { type: 'custom', custom: t('Prénom') },
-          type: 'text',
-          optional: false,
-        },
-        {
-          key: 'last_name',
-          label: { type: 'custom', custom: t('Nom') },
-          type: 'text',
-          optional: false,
-        },
-      ],
       line_items: [
         {
           quantity: baseUnits * quantity,
@@ -281,7 +267,9 @@ export async function POST(req: NextRequest) {
                   ? `\n\n* ${t("Paiement de {percent} % d'acompte. Le reste sera à payer sur place.", { percent: depositPercent })}`
                   : ''
                 const fullDesc = baseDesc + depositText
-                return fullDesc.trim() || undefined
+                if (!fullDesc.trim()) return undefined
+                // La page Stripe s'écrit de gauche à droite : la marque garde le point final à sa place en arabe
+                return fullDesc.trim() + (locale === 'ar' ? '\u200F' : '')
               })(),
             },
           },

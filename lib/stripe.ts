@@ -11,8 +11,8 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
 })
 
 /**
- * Ouvre la page de paiement dans la langue du client. Stripe annonce l'arabe dans sa documentation,
- * mais pas encore dans ses types : s'il le refuse, la page prend la langue du navigateur.
+ * Ouvre la page de paiement dans la langue du client. Stripe accepte la demande en arabe, mais sa page
+ * restait dans la langue du navigateur (essai du 30/12/2026). S'il la refuse un jour, on passe en « auto ».
  */
 export async function createCheckoutSession(params: Omit<Stripe.Checkout.SessionCreateParams, 'locale'>, locale: Locale) {
   const create = (language: string) =>
