@@ -1,7 +1,7 @@
 export const servicesData = {
   text: {
     label: "Services",
-    title: "Services d'accompagnement",
+    title: "Nos services sur place",
     text: "Voyagez l'esprit tranquille, nous gérons chaque étape."
   },
   services: [

@@ -12,7 +12,7 @@ const FaqSection = () => {
     };
 
     return ( 
-        <div className="relative w-full px-12 sm:px-24 xl:px-32 2xl:px-0 py-32 max-w-4xl mx-auto flex flex-col items-center justify-center gap-24 ">
+        <div className="relative w-full px-5 md:px-16 py-14 md:py-20 max-w-4xl mx-auto flex flex-col items-center justify-center gap-10">
             <SectionTitle
                 label={faqData.text.label} 
                 title={faqData.text.title} 

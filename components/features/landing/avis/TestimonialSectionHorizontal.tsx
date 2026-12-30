@@ -10,19 +10,15 @@ import { ArrowRight } from "lucide-react";
 
 
 const sliceRows = (arr: TestimonialItem[]) => {
-  const third = Math.ceil(arr.length / 3)
-  const first = arr.slice(0, third)
-  const second = arr.slice(third, third * 2)
-  const thirdRow = arr.slice(third * 2)
-  return { first, second, third: thirdRow }
+  const half = Math.ceil(arr.length / 2)
+  return { first: arr.slice(0, half), second: arr.slice(half) }
 }
-
 
 export const TestimonialSectionHorizontal = () => {
   const { data, loading } = useTestimonials()
-  const { first, second, third } = sliceRows(data ?? [])
+  const { first, second } = sliceRows(data ?? [])
   return (
-    <section className="relative w-full mx-auto max-w-7xl px-4 sm:px-12 xl:px-32 2xl:px-0 flex flex-col items-center justify-center gap-24 py-32">
+    <section className="relative w-full mx-auto max-w-7xl px-5 md:px-16 xl:px-24 2xl:px-0 flex flex-col items-center justify-center gap-4 pt-4 pb-16 md:pb-24">
       <div className="relative w-full h-full flex flex-col md:flex-row items-center justify-center">
       <SectionTitle 
         label="Avis Client" 
@@ -43,9 +39,8 @@ export const TestimonialSectionHorizontal = () => {
           </motion.div>
 
           <div className="flex flex-col justify-center gap-6 mt-10 [mask-image:linear-gradient(to_right,transparent,black_25%,black_75%,transparent)] w-full overflow-hidden">
-            <TestimonialsRow testimonials={first} duration={50} />
-            <TestimonialsRow testimonials={second} className="hidden md:block" duration={55} />
-            <TestimonialsRow testimonials={third} className="hidden lg:block" duration={52} />
+            <TestimonialsRow testimonials={first} duration={70} />
+            <TestimonialsRow testimonials={second} className="hidden md:block" duration={76} />
           </div>
 
           <motion.div
@@ -57,7 +52,7 @@ export const TestimonialSectionHorizontal = () => {
           >
             <Link
               href="/avis"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium shadow-lg hover:shadow-xl"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-medium shadow-lg hover:shadow-xl"
             >
               Voir tous les avis
               <ArrowRight className="w-4 h-4" />

@@ -10,7 +10,7 @@ type ContactFormProps = {
 }
 
 const ContactForm = ({
-  title = 'FORMULAIRE DE CONTACT',
+  title = 'Formulaire de contact',
   label = 'Formulaire',
   text = "Contactez-nous via notre formulaire si vous avez des questions, ou demande spécifique",
   onSubmit,
@@ -39,7 +39,7 @@ const ContactForm = ({
 
   return (
     <section className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16 flex flex-col gap-12">
-      <SectionTitle label={label} title={title} text={text} />
+      <SectionTitle as="h1" label={label} title={title} text={text} />
 
       {status === 'ok' ? (
         <div className="max-w-3xl mx-auto w-full rounded-xl border border-green-200 bg-green-50 text-green-700 px-4 py-3">

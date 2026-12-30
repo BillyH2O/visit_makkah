@@ -1,49 +1,42 @@
-import { servicesData } from '@/data'
-import { SectionTitle } from '../../../ui/SectionTitle'
-import SimpleSlider from './SimpleSlider'
-import ServiceCard from './ServiceCard'
-import { useProductsByCategory } from '@/hooks/useProducts'
-import Loader from '@/components/ui/Loader'
+import { servicesData } from "@/data";
+import { useProductsByCategory } from "@/hooks/useProducts";
+import { serviceHref, serviceType } from "@/lib/services";
+import Loader from "@/components/ui/Loader";
+import PhotoCard from "@/components/ui/PhotoCard";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 
 export const ServiceSection = () => {
-  const { data: services, loading } = useProductsByCategory('SERVICE')
+  const { data: services, loading } = useProductsByCategory("SERVICE");
   return (
-    <section className="w-full flex flex-col gap-16">
-        <SectionTitle 
-        label={servicesData.text.label}
-        title={servicesData.text.title}
-        text={servicesData.text.text}
-        />
-        {loading ? (
-          <Loader label="Chargement des services..." />
-        ) : (
-          <SimpleSlider
-          className="w-full"
-          itemClassName="w-[calc(85%-12px)] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[400px]"
-          itemsPerView={{ mobile: 1, tablet: 2, desktop: 3 }}
-          >
+    <section className="flex w-full flex-col gap-10">
+      <SectionTitle {...servicesData.text} />
+      {loading ? (
+        <Loader label="Chargement des services..." />
+      ) : (
+        // Sur mobile, les cartes défilent sur le côté pour ne pas allonger la page
+        <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {(services ?? []).map((s) => {
-            const imageClassName = (s.metadata as { imageClassName?: string } | null)?.imageClassName
+            const title = s.detailTitle || s.name;
+            // Pas de texte qui répète le titre
+            const text = s.landingBio && !title.includes(s.landingBio.trim()) ? s.landingBio : undefined;
             return (
-              <ServiceCard
-                key={s.id}
-                imageSrc={s.imageUrl || '/images/placeholder.png'}
-                imageAlt={s.name}
-                title={s.landingTitle || s.name}
-                bio={s.landingBio || undefined}
-                buttonLabel={'En savoir plus'}
-                gradientClassName={s.landingGradientClassName || 'rounded-3xl'}
-                className="shrink-0"
-                productId={s.id}
-                productSlug={s.slug}
-                imageClassName={imageClassName}
+            <li key={s.id} className="w-[80%] shrink-0 snap-start sm:w-auto">
+              <PhotoCard
+                href={serviceHref(serviceType(s.name))}
+                image={s.imageUrl || "/images/placeholder.png"}
+                imageClassName={(s.metadata as { imageClassName?: string } | null)?.imageClassName}
+                title={title}
+                text={text}
+                price={s.unitAmount}
+                oldPrice={s.firstUnitAmount}
               />
-            )
+            </li>
+            );
           })}
-          </SimpleSlider>
-        )}
-    </section>  
-  )
-}
+        </ul>
+      )}
+    </section>
+  );
+};
 
-export default ServiceSection
+export default ServiceSection;

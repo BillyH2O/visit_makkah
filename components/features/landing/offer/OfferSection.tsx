@@ -1,43 +1,39 @@
-import { SectionTitle} from '../../../ui/SectionTitle'
-import OfferCard from './OfferCard'
-import { offersData } from '@/data'
-import { getFormuleImage } from '@/data/features/formules/images'
-import { useProductsByCategory } from '@/hooks/useProducts'
-import Loader from '@/components/ui/Loader'
+import { offersData } from "@/data";
+import { getFormuleImage } from "@/data/features/formules/images";
+import { useProductsByCategory } from "@/hooks/useProducts";
+import Loader from "@/components/ui/Loader";
+import PhotoCard from "@/components/ui/PhotoCard";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 
 export const OfferSection = () => {
-  // Page d'accueil : afficher toutes les offres (premium incluses)
-  const { data: products, loading } = useProductsByCategory('OFFRE')
+  // Page d'accueil : toutes les offres, premium comprise
+  const { data: products, loading } = useProductsByCategory("OFFRE");
   return (
-    <div className="flex flex-col items-center gap-16 w-full">
-      <SectionTitle 
-        label={offersData.text.label}
-        title={offersData.text.title}
-        text={offersData.text.text}
-        warningText={offersData.text.warningText}
-      />
+    <section className="flex w-full flex-col gap-10">
+      <SectionTitle {...offersData.text} />
       {loading ? (
         <Loader label="Chargement des offres..." />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {(products ?? []).map((p) => {
-            const photo = getFormuleImage(p.slug)
-            const imageClassName = photo ? photo.className : (p.metadata as { imageClassName?: string } | null)?.imageClassName
+            const photo = getFormuleImage(p.slug);
             return (
-              <OfferCard
-                key={p.id}
-                imageSrc={photo?.src || p.landingImageUrl || p.imageUrl || '/images/placeholder.png'}
-                imageAlt={photo?.alt || p.name}
-                gradientClassName={p.landingGradientClassName || 'rounded-4xl'}
-                title={p.landingTitle || p.name}
-                bio={p.landingBio || undefined}
-                buttonLabel={'Découvrir'}
-                imageClassName={imageClassName}
-              />
-            )
+              <li key={p.id}>
+                <PhotoCard
+                  href="/formules"
+                  image={photo?.src || p.imageUrl || "/images/placeholder.png"}
+                  imageAlt={photo?.alt}
+                  imageClassName={photo?.className}
+                  title={p.detailTitle || p.name}
+                  price={p.unitAmount}
+                  oldPrice={p.firstUnitAmount}
+                  priceLabel="À partir de"
+                />
+              </li>
+            );
           })}
-        </div>
+        </ul>
       )}
-    </div>
-  )
-}
+    </section>
+  );
+};

@@ -25,7 +25,7 @@ export default function Visa() {
         <div className="w-full flex flex-col items-center justify-center gap-32">
             <SectionTitle
                 label="Offres"
-                title="FORMULES VISA"
+                title="Formules visa"
                 text="Choisissez la formule spirituelle qui vous correspond"
             />
             
@@ -33,14 +33,14 @@ export default function Visa() {
           
             <SectionTitle
                 label="Vérification"
-                title="SIMULATEUR D'ÉLIGIBILITÉ"
+                title="Simulateur d'éligibilité"
                 text="Vérifiez votre éligibilité pour obtenir un visa saoudien selon votre situation"
             />
             <EligibilitySimulator id="eligibility" />
             
             <SectionTitle
                 label="Documents"
-                title="ENVOI DE DOCUMENTS"
+                title="Envoi de documents"
                 text="Téléversez vos documents nécessaires pour votre demande de visa"
             />
             <VisaUploadForm id="visa-documents" />

@@ -1,9 +1,9 @@
 export const offersData = {
   text: {
     label: "Nos Offres",
-    title: "FORMULES OMRA",
+    title: "Nos formules Omra",
     text: "Choisissez la formule spirituelle qui vous correspond.",
-    warningText: "À noter qu'aucune Omra ne pourra être accomplie durant la période du Hajj."
+    warningText: "Aucune Omra ne peut être accomplie durant la période du Hajj."
   },
   offers: [
     {

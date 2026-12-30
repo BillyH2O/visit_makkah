@@ -1,30 +1,26 @@
 import { Badge } from "./Badge"
 
 type Props = {
-    label : string
-    title : string
-    text? : string
-    warningText? : string
-    darkMode?: boolean
+  label: string
+  title: string
+  text?: string
+  warningText?: string
+  darkMode?: boolean
+  /** "h1" quand c'est le titre de la page */
+  as?: "h1" | "h2"
 }
 
-export const SectionTitle = ({ label, title, text, warningText, darkMode = false }: Props) => {
-  const textColor = darkMode ? 'text-white' : 'text-black';
-  
+export const SectionTitle = ({ label, title, text, warningText, darkMode = false, as: Heading = "h2" }: Props) => {
+  const textColor = darkMode ? "text-white" : "text-black"
+
   return (
-    <div className="relative flex flex-col items-center justify-center gap-12 w-full">
-        <Badge label={label} />
-        <h1 className={`text-3xl md:text-5xl w-full xl:w-[1100px] font-bold text-center ${textColor}`}>{title}</h1>
-        <div className="w-full sm:px-8 md:px-12 md:w-[700px] xl:w-[1250px] flex flex-col gap-4">
-          {text && (
-            <p className={`text-lg md:text-xl text-center ${textColor}`}>{text}</p>
-          )}
-          {warningText && (
-            <p className="text-lg md:text-xl text-center !text-red-600 dark:!text-red-400 font-bold mt-2">
-              {warningText}
-            </p>
-          )}
-        </div>
-      </div>
-    )
+    <div className="relative flex w-full flex-col items-center text-center font-body">
+      <Badge label={label} />
+      <Heading className={`mt-5 max-w-3xl font-display text-3xl font-bold leading-tight md:text-[2.5rem] ${darkMode ? "text-white" : "text-ink"}`}>
+        {title}
+      </Heading>
+      {text && <p className={`mt-3 max-w-2xl text-base leading-relaxed md:text-lg ${textColor}`}>{text}</p>}
+      {warningText && <p className="mt-2 max-w-2xl text-sm text-stone-600">{warningText}</p>}
+    </div>
+  )
 }

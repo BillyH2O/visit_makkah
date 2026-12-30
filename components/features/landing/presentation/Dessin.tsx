@@ -1,59 +1,36 @@
 import Image from "next/image";
+import { Badge } from "@/components/ui/Badge";
+import { cn } from "@/lib/utils";
 
 interface DessinProps {
-  backgroundColor: string;
+  className?: string;
   label: string;
   title: string;
   paragraph: string;
   imageSrc: string;
   imageAlt?: string;
   reverseOrder?: boolean;
-  labelColor?: string;
 }
 
-export const Dessin = ({
-  backgroundColor,
-  label,
-  title,
-  paragraph,
-  imageSrc,
-  imageAlt = "Image",
-  reverseOrder = false,
-  labelColor,
-}: DessinProps) => {
-  const flexDirection = reverseOrder 
-    ? "flex-col-reverse lg:flex-row-reverse" 
-    : "flex-col-reverse lg:flex-row";
-
-  const labelStyle = labelColor 
-    ? { borderColor: labelColor, color: labelColor, borderWidth: '1px', borderStyle: 'solid' }
-    : {};
-
-  return (
-    <div className={`relative w-full h-full ${backgroundColor}`}>
-      <div className={`w-full max-w-7xl mx-auto flex ${flexDirection} items-center justify-center gap-4 lg:gap-12 xl:gap-20 2xl:gap-24 py-20 sm:p-12 md:p-16 px-4 sm:px-12 xl:px-32 2xl:px-0`}>
-        <div className="flex flex-col justify-center gap-4 text-left w-full">
-          <label 
-            className={`w-fit text-md font-semibold text-center rounded-full px-4 py-2 border ${labelColor ? '' : 'text-primary border-primary'}`}
-            style={labelStyle}
-          >
-            {label}
-          </label>
-          <h1 className="text-4xl font-bold">{title}</h1>
-          <div 
-            className="text-lg [&_ul]:list-disc [&_ul]:ml-6 [&_ul]:space-y-2 [&_li]:ml-4" 
-            dangerouslySetInnerHTML={{ __html: paragraph }} 
-          />
-        </div>
-        <Image
-          src={imageSrc}
-          alt={imageAlt}
-          width={1000}
-          height={1000}
-          className="sm:w-[80%] md:w-[50%] xl:w-[550px] h-full object-cover"
+export const Dessin = ({ className, label, title, paragraph, imageSrc, imageAlt = "", reverseOrder = false }: DessinProps) => (
+  <section className={cn("w-full px-5 py-14 font-body text-black md:px-16 md:py-20 xl:px-24", className)}>
+    <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <Badge label={label} />
+        <h2 className="mt-5 font-display text-3xl font-bold text-ink md:text-[2.5rem]">{title}</h2>
+        <div
+          className="mt-4 text-base leading-relaxed [&_li]:mt-1.5 [&_p+p]:mt-4 [&_ul]:mt-3 [&_ul]:list-outside [&_ul]:list-disc [&_ul]:pl-5 [&_ul+p]:mt-4"
+          dangerouslySetInnerHTML={{ __html: paragraph }}
         />
       </div>
+      <Image
+        src={imageSrc}
+        alt={imageAlt}
+        width={1000}
+        height={1000}
+        sizes="(min-width: 1024px) 520px, 90vw"
+        className={cn("mx-auto h-auto w-full max-w-[520px]", reverseOrder && "lg:order-first")}
+      />
     </div>
-  );
-};
-
+  </section>
+);

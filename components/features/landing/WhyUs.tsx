@@ -19,7 +19,7 @@ type StatItem = {
 const stats: StatItem[] = [
   {
     icon: Heart,
-    title: "Omra effectués",
+    title: "Omra effectuées",
     value: "~720",
     description: "Omra organisées avec Visit Makkah"
   },
@@ -57,36 +57,24 @@ const stats: StatItem[] = [
 
 export const WhyUs = ({ from = "#FFFFFF" }: { from?: string }) => {
   return (
-    <section className="w-full py-16 lg:py-32" style={{ background: `linear-gradient(to bottom, ${from}, #F7F5F1 320px)` }}>
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="w-full flex flex-col items-center justify-center gap-16">
+    <section className="w-full py-14 md:py-20" style={{ background: `linear-gradient(to bottom, ${from}, #F7F5F1 320px)` }}>
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 md:px-16 xl:px-24 2xl:px-0">
+        <div className="w-full flex flex-col items-center justify-center gap-10">
           <SectionTitle
             label="Pourquoi nous ?"
-            title="NOTRE EXPÉRIENCE À VOTRE SERVICE"
+            title="Notre expérience à votre service"
             text="Une équipe expérimentée et passionnée pour vous accompagner dans votre pèlerinage"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+          <div className="grid w-full grid-cols-2 gap-3 font-body sm:gap-5 lg:grid-cols-3">
             {stats.map((stat, index) => {
               const Icon = stat.icon;
               return (
-                <div
-                  key={index}
-                  className="flex flex-col items-center text-center gap-4 p-6 rounded-2xl bg-white/50 hover:bg-white/80 transition-all duration-300 hover:shadow-lg"
-                >
-                  <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center">
-                    <Icon className="w-8 h-8 text-white" />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <h3 className="text-xl font-semibold text-black">
-                      {stat.title} : <span className="text-primary">{stat.value}</span>
-                    </h3>
-                    {stat.description && (
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        {stat.description}
-                      </p>
-                    )}
-                  </div>
+                <div key={index} className="flex flex-col rounded-xl bg-white p-4 sm:p-6">
+                  <Icon className="h-6 w-6 text-primary" />
+                  <p className="mt-3 break-words font-display text-xl font-bold leading-tight text-ink sm:text-3xl">{stat.value}</p>
+                  <h3 className="mt-1.5 text-sm font-semibold text-black sm:text-base">{stat.title}</h3>
+                  {stat.description && <p className="mt-0.5 text-sm text-stone-600">{stat.description}</p>}
                 </div>
               );
             })}

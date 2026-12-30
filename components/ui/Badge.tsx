@@ -1,11 +1,9 @@
-import React from 'react'
-
 type Props = {
-    label: string
+  label: string
 }
 
-export const Badge = ({ label }: Props) => {
-  return (
-    <label className={`text-md font-semibold text-center text-primary border border-primary rounded-full px-4 py-2`}>{label}</label>
-  )
-}
+export const Badge = ({ label }: Props) => (
+  <p className="w-fit rounded-full border border-primary px-4 py-1.5 font-body text-xs font-semibold uppercase tracking-wider text-primary">
+    {label}
+  </p>
+)

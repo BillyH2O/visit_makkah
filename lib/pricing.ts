@@ -88,3 +88,7 @@ export function calculateOrderAmounts(
   return { baseAmount, extraAmount, baseUnits, extraUnits }
 }
 
+
+/** 49000 → « 490 € » ; sans prix → « Sur devis » */
+export const formatPrice = (cents?: number | null) =>
+  cents != null ? `${(cents / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} €` : "Sur devis"

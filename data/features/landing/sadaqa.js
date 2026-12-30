@@ -1,7 +1,7 @@
 export const sadaqaData = {
   text: {
     label: "Sadaqa",
-    title: "Sadaqa",
+    title: "Offrez une sadaqa",
     text: "Faites un don et participez à des actes de bienfaisance."
   },
   offers: [

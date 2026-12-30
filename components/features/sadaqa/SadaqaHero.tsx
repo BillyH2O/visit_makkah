@@ -28,6 +28,9 @@ const SadaqaHero = ({ label, title, description, price, unit, image, imageAlt, i
           <span className="font-display text-4xl font-extrabold text-primary sm:text-5xl">{price}</span>
           {unit && <span className="text-sm font-medium sm:text-base">{unit}</span>}
         </p>
+        <a href="#commander" className="inline-flex h-12 items-center rounded-lg bg-primary px-6 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary/85">
+          Offrir ma sadaqa
+        </a>
       </div>
     </div>
 

@@ -1,7 +1,7 @@
 export const DEDICATIONS = [
-  { value: "self", label: "Moi-même" },
-  { value: "living", label: "Une personne vivante" },
-  { value: "deceased", label: "Une personne décédée" },
+  { value: "self", label: "Moi-même", hint: "Une aumône accomplie avec votre propre intention." },
+  { value: "living", label: "Une personne vivante", hint: "Un parent, un proche, un ami." },
+  { value: "deceased", label: "Une personne décédée", hint: "Avec l’intention que la récompense lui parvienne." },
 ] as const;
 
 export type Dedication = (typeof DEDICATIONS)[number]["value"];

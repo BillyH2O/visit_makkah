@@ -15,7 +15,7 @@ export default function WhatsAppButton() {
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="whatsapp-float fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#25D366] rounded-full font-body text-[#0B2A17] shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group px-5 py-3"
+      className="whatsapp-float fixed bottom-6 right-6 z-50 flex lg:hidden items-center gap-3 bg-[#25D366] rounded-full font-body text-[#0B2A17] shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group px-5 py-3"
       aria-label={`Contacter sur WhatsApp : ${WHATSAPP_NUMBER}`}
     >
       <WhatsAppIcon className="h-6 w-6 shrink-0 text-white" />
