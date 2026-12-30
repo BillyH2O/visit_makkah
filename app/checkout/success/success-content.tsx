@@ -6,7 +6,7 @@ import { Navbar } from '@/components/layout/navbar'
 export default function SuccessContent() {
   return (
     <div className="min-h-screen w-full font-sans dark:bg-black">
-      <Navbar solid/>
+      <Navbar />
       <div className="relative h-screen w-full max-w-7xl mx-auto flex items-center justify-center p-8">
         <div className="max-w-xl w-full text-center space-y-6">
           <h1 className="text-3xl font-bold">Merci pour votre paiement</h1>

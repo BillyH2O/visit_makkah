@@ -46,7 +46,7 @@ const QRContact = ({
   ]
 
   return (
-    <section className="mt-24 w-full max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col gap-12 items-center">
+    <section className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col gap-12 items-center">
       <SectionTitle label={label} title={title} text={text} />
       <div className="w-full flex flex-col items-center gap-8">
         <div className="w-full flex items-center justify-center">
@@ -56,7 +56,6 @@ const QRContact = ({
             width={500}
             height={500}
             className="w-[400px] h-[400px] sm:w-[540px] sm:h-[540px] md:w-[580px] md:h-[580px] rounded-xl object-contain bg-white"
-            priority
           />
         </div>
         <div className="flex flex-col items-center gap-4">

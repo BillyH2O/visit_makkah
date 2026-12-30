@@ -8,6 +8,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-lexend);
   --font-mono: var(--font-geist-mono);
+  --font-body: var(--font-inter);
+  --font-display: var(--font-montserrat);
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
   --color-sidebar-ring: var(--sidebar-ring);
@@ -35,6 +37,8 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-navy: var(--navy);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -84,6 +88,8 @@ body {
 }
 
 :root {
+  --navy: #14365C;
+  --primary-strong: #876317;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -91,7 +97,7 @@ body {
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #AE9A71;
+  --primary: #C79F4E;
   --primary-foreground: #111111;
   --secondary: #123200;
   --secondary-foreground: oklch(0.205 0 0);
@@ -125,7 +131,7 @@ body {
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: #AE9A71;
+  --primary: #C79F4E;
   --primary-foreground: #111111;
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);

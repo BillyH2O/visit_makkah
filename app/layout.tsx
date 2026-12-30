@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Lexend } from 'next/font/google';
+import { Inter, Lexend, Montserrat } from 'next/font/google';
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import MetaTags from "@/components/layout/MetaTags";
 import { CookieBanner } from "@/components/legal/CookieBanner";
@@ -22,6 +22,16 @@ const geistMono = Geist_Mono({
 
 const lexend = Lexend({
   variable: "--font-lexend",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
 });
 
@@ -81,11 +91,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/images/makkah_logo.png", sizes: "any" },
+      { url: "/images/logo_icon.png", sizes: "any" },
     ],
-    shortcut: "/images/makkah_logo.png",
+    shortcut: "/images/logo_icon.png",
     apple: [
-      { url: "/images/makkah_logo.png", sizes: "180x180", type: "image/png" },
+      { url: "/images/logo_icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
   manifest: "/manifest.json",
@@ -98,7 +108,7 @@ export const metadata: Metadata = {
     description: "Agence VisitMakkah à Paris spécialisée dans le Hajj et la Omra. Organisation complète, accompagnement spirituel et services premium pour votre pèlerinage.",
     images: [
       {
-        url: `${baseUrl}/images/makkah_logo.png`,
+        url: `${baseUrl}/images/og_logo.png`,
         width: 1200,
         height: 630,
         alt: "VisitMakkah | Omra privée et accompagnement sur mesure",
@@ -109,7 +119,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "VisitMakkah – Voyage et accompagnement Omra à La Mecque",
     description: "Votre voyage spirituel en toute sérénité. Services complets pour votre Omra : formules, accompagnement, transport, visa et sadaqa.",
-    images: [`${baseUrl}/images/makkah_logo.png`],
+    images: [`${baseUrl}/images/og_logo.png`],
     creator: "@visitmakkah",
   },
   alternates: {
@@ -156,7 +166,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: GTM_INIT }} />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${lexend.variable} antialiased overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} ${lexend.variable} ${inter.variable} ${montserrat.variable} antialiased overflow-x-hidden`}
       >
         <MetaTags />
         {children}

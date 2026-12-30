@@ -17,7 +17,7 @@ export function LegalPageShell({
 }) {
   return (
     <div className="relative min-h-screen w-full font-sans dark:bg-black">
-      <Navbar solid />
+      <Navbar />
       <section className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 mt-16">
         <div className="w-full flex flex-col items-center justify-center gap-16">
           <SectionTitle label="Informations" title={title} text={subtitle} />

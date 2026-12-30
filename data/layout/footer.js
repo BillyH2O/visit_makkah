@@ -9,21 +9,21 @@ export const footerData = {
     {
       label: 'Offres',
       links: [
-        { title: 'Formule PREMIUM Makkah + Médine', href: '/formules' },
+        { title: 'Formule Premium Makkah + Médine', href: '/formules' },
         { title: 'Formule complète à Makkah', href: '/formules' },
-        { title: 'Formule standart accompagnement Omra', href: '/formules' },
-        { title: 'Formule complète à Médine', href: '/formules' },
+        { title: 'Formule standard accompagnement Omra', href: '/formules' },
+        { title: 'Formule standard à Médine', href: '/formules' },
       ],
     },
     {
-      label: 'Service',
+      label: 'Services',
       links: [
-        { title: 'Réservation d\'hotel', href: '/services' },
+        { title: 'Réservation d\'hôtel', href: '/services' },
         { title: 'Omra privée', href: '/services' },
-        { title: 'Visite lieux sacrés Makkah', href: '/services' },
+        { title: 'Visite des lieux sacrés à Makkah', href: '/services' },
         { title: 'Visite guidée à Médine', href: '/services' },
-        { title: 'Transport Aéroport vers Hôtel', href: '/services' },
-        { title: 'Transport Gare vers Hôtel', href: '/services' },
+        { title: 'Transport aéroport vers hôtel', href: '/services' },
+        { title: 'Transport gare vers hôtel', href: '/services' },
       ],
     },
     {
@@ -31,23 +31,24 @@ export const footerData = {
       links: [
         { title: 'Omra Badal', href: '/sadaqa' },
         { title: 'Sacrifice de mouton', href: '/sadaqa' },
-        { title: 'Sadaqua Jariya', href: '/sadaqa' },
+        { title: 'Sadaqa Jariya', href: '/sadaqa' },
         { title: 'Dépôt de Coran à la Mosquée Sacrée', href: '/sadaqa' },
+        { title: 'Cartons d\'eau à Makkah', href: '/sadaqa' },
       ],
     },
     {
       label: 'Demande de visa',
       links: [
         { title: 'Visa Omra', href: '/visa' },
-        { title: 'Visa touriste pour les ressortissants étrangers résidant en Schengen, USA ou Royaume-Uni', href: '/visa' },
-        { title: 'Visa Touriste (e-Visa Arabie Saoudite)', href: '/visa' },
+        { title: 'Visa touriste pour les résidents étrangers Schengen, USA ou Royaume-Uni', href: '/visa' },
+        { title: 'Visa touriste (e-Visa Arabie Saoudite)', href: '/visa' },
       ],
     },
     {
-      label: 'Information',
+      label: 'Informations',
       links: [
-        { title: 'Email : visitmakkah@visit-makkah.fr', href: 'mailto:visitmakkah@visit-makkah.fr' },
-        { title: 'WhatsApp : +966 54 731 9133', href: 'https://wa.me/966547319133' },
+        { title: 'visitmakkah@visit-makkah.fr', href: 'mailto:visitmakkah@visit-makkah.fr' },
+        { title: '+966 54 731 9133', href: 'https://wa.me/966547319133' },
         { title: 'Mentions légales', href: '/mentions-legales' },
         { title: 'Politique de confidentialité', href: '/politique-de-confidentialite' },
         { title: 'CGV', href: '/conditions-generales-de-vente' },
@@ -55,6 +56,5 @@ export const footerData = {
       ],
     },
   ],
-  copyright: '© 2025 Visit Makkah. Tous droits réservés.',
 };
 

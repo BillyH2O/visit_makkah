@@ -11,7 +11,7 @@ export default function AvisPage() {
 
   return (
     <div className="relative min-h-screen w-full font-sans dark:bg-black">
-      <Navbar solid />
+      <Navbar />
       <MotifStrip side="left" color="white" />
       <MotifStrip side="right" color="white" />
       

@@ -38,8 +38,8 @@ const Button = ({
   
   const variantStyles = {
     primary: blur
-      ? 'bg-primary backdrop-blur-md text-white border border-primary/30 hover:bg-primary/80 hover:border-primary/50'
-      : 'bg-primary/70 text-white border border-primary/50 hover:bg-primary hover:border-primary',
+      ? 'bg-primary backdrop-blur-md text-primary-foreground border border-primary/30 hover:bg-primary/80 hover:border-primary/50'
+      : 'bg-primary text-primary-foreground border border-primary/50 hover:bg-primary/80 hover:border-primary',
     neutral: blur
       ? 'bg-white/20 backdrop-blur-md text-white border border-white/30 hover:bg-white/30 hover:border-white/50'
       : 'bg-white/10 text-white border border-white/20 hover:bg-white/20 hover:border-white/30',
