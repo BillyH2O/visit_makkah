@@ -12,6 +12,7 @@ export const sadaqaContent = {
     imageAlt: "Un homme tenant une bouteille d’eau, la main sur l’épaule d’un garçon souriant",
     imageClassName: "object-[50%_5%]",
     imageNote: "Photo d’illustration",
+    tallImage: true,
     value: {
       hadith: "Sa’d ibn ‘Ubada, dont la mère était décédée, demanda au Prophète ﷺ quelle aumône était la meilleure. Il répondit : l’eau.",
       source: "Rapporté par Abû Dâwûd et an-Nasâ’î.",

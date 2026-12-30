@@ -18,6 +18,7 @@ type Content = {
   imageAlt?: string;
   imageClassName?: string;
   imageNote?: string;
+  tallImage?: boolean;
   forOthersOnly?: boolean;
   value?: { hadith: string; source: string; text: string };
 };
@@ -48,6 +49,7 @@ const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductD
         imageAlt={content.imageAlt ?? name}
         imageClassName={content.imageClassName}
         imageNote={content.imageNote}
+        tallImage={content.tallImage}
       />
 
       <section id="sadaqa" className="w-full scroll-mt-20 bg-[#E9F2FC] px-4 py-12 font-body text-black md:px-10 md:py-16">
