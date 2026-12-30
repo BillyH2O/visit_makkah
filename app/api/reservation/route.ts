@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { NextRequest } from 'next/server'
 import type { OrderMetadata } from '@/lib/follow-up'
+import { escapeHtml } from '@/lib/html'
 import { sendMail } from '@/lib/mail'
 import { calculatePrice } from '@/lib/pricing'
 import { prisma } from '@/lib/prisma'
@@ -11,9 +12,6 @@ export const runtime = 'nodejs'
 
 const clean = (value: unknown, max = 200) =>
   typeof value === 'string' ? value.replace(/[\r\n]+/g, ' ').trim().slice(0, max) : ''
-
-const escapeHtml = (value: string) =>
-  value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
 
 const toHtml = (intro: string[], rows: [string, string][], outro: string[] = []) => `
   <div style="font-family:system-ui,Arial,sans-serif;font-size:14px;line-height:1.5">

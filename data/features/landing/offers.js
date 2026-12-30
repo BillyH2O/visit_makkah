@@ -10,7 +10,7 @@ export const offersData = {
       imageSrc: "/images/violet_masjid.png",
       imageAlt: "Mosquée",
       gradientClassName: "rounded-4xl bg-[linear-gradient(to_top,rgba(36,2,51,0.8)_8%,rgba(241,216,166,0)_60%)]",
-      title: "Formule Premium Makkah + Medine",
+      title: "Formule Premium Makkah + Médine",
       buttonLabel: "Découvrir",
     },
     {
@@ -25,7 +25,7 @@ export const offersData = {
       imageSrc: "/images/clocktower.png",
       imageAlt: "Clock Tower",
       gradientClassName: "rounded-4xl bg-[linear-gradient(to_top,rgba(0,53,128,0.7)_8%,rgba(241,216,166,0)_60%)]",
-      title: "Formule standart à Makkah",
+      title: "Formule standard à Makkah",
       buttonLabel: "Découvrir",
       imageClassName: "object-cover scale-110",
     },
@@ -33,7 +33,7 @@ export const offersData = {
       imageSrc: "/images/nabawi_illustration.png",
       imageAlt: "Nabawi",
       gradientClassName: "rounded-4xl bg-[linear-gradient(to_top,rgba(2,51,16,0.8)_8%,rgba(241,216,166,0)_60%)]",
-      title: "Formule complète  à Medine",
+      title: "Formule complète à Médine",
       buttonLabel: "Découvrir",
       imageClassName: "object-cover scale-180 md:scale-190 -translate-y-30 md:-translate-y-40 translate-x-20 md:translate-x-10",
     }

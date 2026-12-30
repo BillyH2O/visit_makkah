@@ -1,79 +1,35 @@
-"use client"
+import type { Metadata } from "next";
+import AvisList from "@/components/features/avis/AvisList";
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import MotifFrame from "@/components/ui/MotifFrame";
+import { SectionTitle } from "@/components/ui/SectionTitle";
+import { testimonials } from "@/data/testimonials";
 
-import { Navbar } from "@/components/layout/navbar"
-import { Footer } from "@/components/layout/footer"
-import { useTestimonials } from '@/hooks/useTestimonials'
-import Loader from '@/components/ui/Loader'
-import MotifFrame from "@/components/ui/MotifFrame"
+const title = "Avis des pèlerins";
+const description = "Les avis de pèlerins accompagnés par VisitMakkah pour leur Omra et leurs visites à Makkah et Médine.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: { title, description, url: "/avis" },
+  twitter: { title, description },
+  alternates: { canonical: "/avis" },
+};
 
 export default function AvisPage() {
-  const { data: testimonials, loading, error } = useTestimonials()
-
   return (
-    <div className="relative min-h-screen w-full font-sans dark:bg-black">
+    <div className="min-h-screen w-full font-body">
       <Navbar />
-      <MotifFrame>
-      {loading ? (
-        <div className="min-h-screen flex items-center justify-center">
-          <Loader label="Chargement des avis..." />
-        </div>
-      ) : error ? (
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold text-red-500 mb-4">Erreur</h1>
-            <p className="text-gray-600">Impossible de charger les avis.</p>
+      <MotifFrame className="bg-[#F7F5F1]">
+        <section className="px-5 pb-20 pt-32 md:px-16 xl:px-24 2xl:px-10">
+          <div className="mx-auto flex max-w-7xl flex-col gap-10">
+            <SectionTitle as="h1" label="Avis clients" title="Ce que disent nos pèlerins" />
+            <AvisList items={testimonials} />
           </div>
-        </div>
-      ) : !testimonials || testimonials.length === 0 ? (
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold mb-4">Aucun avis disponible</h1>
-            <p className="text-gray-600">Il n&apos;y a pas encore d&apos;avis à afficher.</p>
-          </div>
-        </div>
-      ) : (
-        <div className="relative z-10 px-5 pb-16 pt-32 md:px-16 xl:px-24 2xl:px-0">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <h1 className="mb-4 font-display text-3xl font-bold text-ink md:text-[2.5rem]">Avis Clients</h1>
-              <p className="text-lg text-black">Découvrez les témoignages de nos pèlerins</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {testimonials.map((testimonial) => (
-                <div
-                  key={testimonial.id}
-                  className="bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 border-2 border-primary/30 rounded-xl p-6 shadow-lg hover:shadow-xl hover:border-primary/50 transition-all duration-300 hover:-translate-y-1"
-                >
-                  <div className="mb-4">
-                    <svg 
-                      className="w-8 h-8 text-primary mb-3" 
-                      fill="currentColor" 
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l1.017.52c-4.504.902-7.996 4.135-7.996 9.477V21h-2zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l1.017.52c-4.504.902-8 4.135-8 9.477V21h-1.017z"/>
-                    </svg>
-                  </div>
-                  <p className="text-base text-gray-800 dark:text-gray-200 leading-relaxed mb-6 whitespace-pre-wrap min-h-[120px]">
-                    {testimonial.text}
-                  </p>
-                  <div className="pt-4 border-t border-primary/20">
-                    <div className="font-bold text-lg text-primary dark:text-primary">
-                      {testimonial.name}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+        </section>
       </MotifFrame>
-
-      <div className="w-full bg-ink">
-        <Footer />
-      </div>
+      <Footer />
     </div>
-  )
+  );
 }
-

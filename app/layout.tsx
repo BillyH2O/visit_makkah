@@ -7,10 +7,7 @@ import MetaTags from "@/components/layout/MetaTags";
 import CatalogProvider from "@/components/layout/CatalogProvider";
 import { getCatalog } from "@/server/services/catalog";
 import { CookieBanner } from "@/components/legal/CookieBanner";
-
-const GTM_INIT = `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`;
+import { GoogleTagManager } from "@/components/legal/GoogleTagManager";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -171,16 +168,13 @@ export default async function RootLayout({
 
   return (
     <html lang="fr" className="scroll-smooth overflow-x-hidden">
-      <head>
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KN63WWRQ"></script>
-        <script dangerouslySetInnerHTML={{ __html: GTM_INIT }} />
-      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${lexend.variable} ${inter.variable} ${montserrat.variable} antialiased overflow-x-clip`}
       >
         <MetaTags />
         <CatalogProvider catalog={catalog}>{children}</CatalogProvider>
         <CookieBanner />
+        <GoogleTagManager />
         <WhatsAppButton />
       </body>
     </html>

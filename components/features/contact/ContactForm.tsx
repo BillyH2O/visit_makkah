@@ -1,76 +1,55 @@
-import { SectionTitle } from '@/components/ui/SectionTitle'
-import Button from '@/components/ui/MainButton'
 import { useContact } from '@/hooks/useContact'
+import { fieldClass, labelClass, submitClass, textareaClass } from '@/lib/form-styles'
 
-type ContactFormProps = {
-  title?: string
-  label?: string
-  text?: string
-  onSubmit?: (form: { lastName: string; firstName: string; email: string; message: string }) => void
-}
-
-const ContactForm = ({
-  title = 'Formulaire de contact',
-  label = 'Formulaire',
-  text = "Contactez-nous via notre formulaire si vous avez des questions, ou demande spécifique",
-  onSubmit,
-}: ContactFormProps) => {
-  const { sending, status, errorMsg, sendContact } = useContact()
+const ContactForm = () => {
+  const { sending, status, sendContact } = useContact()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const formEl = e.currentTarget
-    const formData = new FormData(formEl)
-    const payload = {
-      lastName: String(formData.get('lastName') || ''),
-      firstName: String(formData.get('firstName') || ''),
-      email: String(formData.get('email') || ''),
-      message: String(formData.get('message') || ''),
-    }
-
-    if (onSubmit) {
-      onSubmit(payload)
-      return
-    }
-
-    const res = await sendContact(payload)
-    if (res.ok) formEl.reset()
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const get = (key: string) => String(data.get(key) || '')
+    const res = await sendContact({
+      lastName: get('lastName'),
+      firstName: get('firstName'),
+      email: get('email'),
+      message: get('message'),
+    })
+    if (res.ok) form.reset()
   }
 
   return (
-    <section className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-5 md:px-16 xl:px-24 pt-32 pb-16 flex flex-col gap-12">
-      <SectionTitle as="h1" label={label} title={title} text={text} />
-
-      {status === 'ok' ? (
-        <div className="max-w-3xl mx-auto w-full rounded-xl border border-green-200 bg-green-50 text-green-700 px-4 py-3">
-          Votre message a bien été envoyé. Merci, nous vous répondrons rapidement.
+    <section className="rounded-xl bg-white p-6 md:p-8">
+      <h2 className="font-display text-2xl font-bold text-ink">Écrivez-nous</h2>
+      <form className="mt-5 grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="lastName" className={labelClass}>Nom</label>
+          <input id="lastName" name="lastName" required autoComplete="family-name" className={fieldClass} />
         </div>
-      ) : null}
-      {status === 'error' ? (
-        <div className="max-w-3xl mx-auto w-full rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3">
-          {errorMsg}
+        <div>
+          <label htmlFor="firstName" className={labelClass}>Prénom</label>
+          <input id="firstName" name="firstName" required autoComplete="given-name" className={fieldClass} />
         </div>
-      ) : null}
-
-      <form className="w-full max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6" onSubmit={handleSubmit}>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="lastName" className="text-sm">Nom</label>
-          <input id="lastName" name="lastName" type="text" required placeholder="Votre nom" className="h-11 rounded-xl border-2 border-black/20 bg-white/90 px-4 outline-none focus:border-primary" />
+        <div className="sm:col-span-2">
+          <label htmlFor="email" className={labelClass}>E-mail</label>
+          <input id="email" name="email" type="email" required autoComplete="email" className={fieldClass} />
         </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="firstName" className="text-sm">Prénom</label>
-          <input id="firstName" name="firstName" type="text" required placeholder="Votre prénom" className="h-11 rounded-xl border-2 border-black/20 bg-white/90 px-4 outline-none focus:border-primary" />
+        <div className="sm:col-span-2">
+          <label htmlFor="message" className={labelClass}>Message</label>
+          <textarea id="message" name="message" required rows={6} className={textareaClass} />
         </div>
-        <div className="flex flex-col gap-2 md:col-span-2">
-          <label htmlFor="email" className="text-sm">Email</label>
-          <input id="email" name="email" type="email" required placeholder="votre@email.com" className="h-11 rounded-xl border-2 border-black/20 bg-white/90 px-4 outline-none focus:border-primary" />
-        </div>
-        <div className="flex flex-col gap-2 md:col-span-2">
-          <label htmlFor="message" className="text-sm">Message</label>
-          <textarea id="message" name="message" required placeholder="Votre message" rows={6} className="rounded-xl border-2 border-black/20 bg-white/90 p-4 outline-none focus:border-primary" />
-        </div>
-        <div className="md:col-span-2 flex justify-end">
-          <Button label={sending ? 'Envoi...' : 'Envoyer'} size="md" variant="primary" className="w-fit hover:cursor-pointer" disabled={sending} />
+        <div className="flex flex-col gap-3 sm:col-span-2">
+          {status === 'ok' && (
+            <p role="status" className="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800">
+              Votre message est bien envoyé. Nous vous répondrons rapidement.
+            </p>
+          )}
+          {status === 'error' && (
+            <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+              Le message n&apos;est pas parti. Réessayez ou écrivez-nous sur WhatsApp.
+            </p>
+          )}
+          <button type="submit" disabled={sending} className={submitClass}>{sending ? 'Envoi...' : 'Envoyer mon message'}</button>
         </div>
       </form>
     </section>
@@ -78,5 +57,3 @@ const ContactForm = ({
 }
 
 export default ContactForm
-
-

@@ -3,25 +3,26 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon"
+import { COMPANY, WHATSAPP_URL } from "@/lib/legal/company"
 
-const WHATSAPP_NUMBER = "+966 54 731 9133"
-const WHATSAPP_URL = "https://wa.me/966547319133"
+// Ces pages ont déjà leur lien WhatsApp : le bouton y cacherait les formulaires
+const HIDDEN_ON = ["/admin", "/reservation", "/contact", "/checkout"]
 
+/** Bouton flottant, mobile et tablette. Rond sur téléphone pour ne pas cacher les autres boutons */
 export default function WhatsAppButton() {
-  if (usePathname().startsWith("/admin")) return null
+  const pathname = usePathname()
+  if (HIDDEN_ON.some((path) => pathname.startsWith(path))) return null
 
   return (
     <Link
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="whatsapp-float fixed bottom-6 right-6 z-50 flex lg:hidden items-center gap-3 bg-[#25D366] rounded-full font-body text-[#0B2A17] shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group px-5 py-3"
-      aria-label={`Contacter sur WhatsApp : ${WHATSAPP_NUMBER}`}
+      className="whatsapp-float fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center gap-3 rounded-full bg-[#25D366] font-body text-[#0B2A17] shadow-lg transition-shadow hover:shadow-xl sm:bottom-6 sm:right-6 sm:h-12 sm:w-auto sm:px-5 lg:hidden"
+      aria-label={`Contacter sur WhatsApp : ${COMPANY.phoneDisplay}`}
     >
-      <WhatsAppIcon className="h-6 w-6 shrink-0 text-white" />
-      <span className="whitespace-nowrap text-sm font-semibold">Contactez-nous</span>
-      <span className="sr-only">WhatsApp</span>
+      <WhatsAppIcon className="h-7 w-7 shrink-0 text-white sm:h-6 sm:w-6" />
+      <span className="hidden whitespace-nowrap text-sm font-semibold sm:inline">Contactez-nous</span>
     </Link>
   )
 }
-

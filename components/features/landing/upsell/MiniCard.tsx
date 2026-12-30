@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -26,9 +27,9 @@ export const MiniCard: React.FC<MiniCardProps> = ({ imageSrc, title, href, onCli
   
   const cardContent = (
     <div
-      className="relative col-span-1 w-full h-full bg-cover bg-center rounded-3xl rounded-br-none overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 hover:scale-[1.02]"
-      style={{ backgroundImage: `url('${imageSrc}')` }}
+      className="relative col-span-1 w-full h-full rounded-3xl rounded-br-none overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 hover:scale-[1.02]"
     >
+      <Image src={imageSrc} alt="" fill sizes="(min-width: 1024px) 200px, 50vw" className="object-cover" />
       <div className="bg-linear-to-b from-black/60 via-transparent to-black/50 lg:from-transparent absolute inset-0 transition-opacity duration-300 group-hover:opacity-80" />
       <h3 className="absolute inset-x-4 top-4 text-left text-white text-lg leading-tight font-medium z-10 lg:inset-x-5 lg:top-5 lg:text-xl">
         {title}

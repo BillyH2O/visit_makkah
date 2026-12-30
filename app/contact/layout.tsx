@@ -13,7 +13,7 @@ function getBaseUrl() {
 const baseUrl = getBaseUrl()
 
 export const metadata: Metadata = {
-  title: "Contact - VisitMakkah",
+  title: "Contact",
   description: "Contactez VisitMakkah pour vos questions sur l'Omra, les visas, les formules et les services. Email : visitmakkah@visit-makkah.fr | WhatsApp : +966 54 731 9133",
   keywords: [
     "contact VisitMakkah",
@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     "questions visa",
   ],
   openGraph: {
-    title: "Contact - VisitMakkah",
+    title: "Contact",
     description: "Contactez VisitMakkah pour vos questions sur l'Omra, les visas, les formules et les services.",
     url: `${baseUrl}/contact`,
     type: "website",
   },
   twitter: {
-    title: "Contact - VisitMakkah",
+    title: "Contact",
     description: "Contactez VisitMakkah pour vos questions sur l'Omra, les visas, les formules et les services.",
   },
   alternates: {

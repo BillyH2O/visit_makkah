@@ -199,11 +199,7 @@ body {
   }
 }
 
+/* Le bandeau cookies prend la place du bouton WhatsApp */
 html.cookie-banner-visible .whatsapp-float {
-  bottom: 13rem !important;
-}
-@media (min-width: 640px) {
-  html.cookie-banner-visible .whatsapp-float {
-    bottom: 9rem !important;
-  }
+  display: none;
 }

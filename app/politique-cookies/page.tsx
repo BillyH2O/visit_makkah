@@ -20,11 +20,12 @@ export default function PolitiqueCookies() {
       </LegalSection>
       <LegalSection title="2. Cookies optionnels">
         <p>
-          Aucun cookie de mesure d’audience ou publicitaire n’est déposé aujourd’hui. S’ils étaient
-          ajoutés, un consentement explicite (accepter / refuser) serait exigé.
+          Mesure des visites par Google, chargée avec Google Tag Manager. Rien n’est chargé et aucun
+          de ces cookies n’est déposé avant que vous ayez accepté. Si vous refusez, le site
+          fonctionne de la même façon.
         </p>
         <p>
-          Vous pouvez <CookiePreferencesButton>rouvrir le bandeau</CookiePreferencesButton>.
+          Vous pouvez <CookiePreferencesButton>changer d’avis à tout moment</CookiePreferencesButton>. Si vous retirez votre accord, les cookies de mesure sont effacés.
         </p>
       </LegalSection>
       <LegalSection title="3. Documents liés">

@@ -1,4 +1,5 @@
  import { NextRequest } from 'next/server'
+import { escapeHtml } from '@/lib/html'
 import { sendMail } from '@/lib/mail'
 
 export const runtime = 'nodejs'
@@ -34,12 +35,12 @@ export async function POST(req: NextRequest) {
     const htmlAdmin = `
       <div style="font-family:system-ui,Arial,sans-serif;font-size:14px;line-height:1.5">
         <h2 style="margin:0 0 12px 0">Nouveau message de contact</h2>
-        <p><strong>Nom:</strong> ${name || '—'}</p>
-        <p><strong>Email:</strong> ${email || '—'}</p>
-        <p><strong>Téléphone:</strong> ${phone || '—'}</p>
-        <p><strong>Objet:</strong> ${subject}</p>
+        <p><strong>Nom:</strong> ${escapeHtml(name) || '—'}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email) || '—'}</p>
+        <p><strong>Téléphone:</strong> ${escapeHtml(phone) || '—'}</p>
+        <p><strong>Objet:</strong> ${escapeHtml(subject)}</p>
         <p><strong>Message:</strong></p>
-        <pre style="white-space:pre-wrap;font-family:inherit">${message}</pre>
+        <pre style="white-space:pre-wrap;font-family:inherit">${escapeHtml(message)}</pre>
       </div>
     `
 
@@ -54,11 +55,11 @@ export async function POST(req: NextRequest) {
     if (email) {
       const htmlUser = `
         <div style="font-family:system-ui,Arial,sans-serif;font-size:14px;line-height:1.5">
-          <p>Bonjour${name ? ` ${name}` : ''},</p>
+          <p>Bonjour${name ? ` ${escapeHtml(name)}` : ''},</p>
           <p>Nous avons bien reçu votre message et vous répondrons dans les plus brefs délais.</p>
           <p style="margin-top:12px;opacity:0.8">Copie de votre message:</p>
           <blockquote style="margin:8px 0;padding-left:12px;border-left:3px solid #e5e7eb">
-            <pre style="white-space:pre-wrap;font-family:inherit">${message}</pre>
+            <pre style="white-space:pre-wrap;font-family:inherit">${escapeHtml(message)}</pre>
           </blockquote>
           <p style="margin-top:16px">Cordialement,<br/>Visit Makkah</p>
         </div>

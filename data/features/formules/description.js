@@ -20,7 +20,7 @@ export const standard1 = {
 }
 
 export const standard2 = {
-    title: "Formule standart accompagnement Omra",
+    title: "Formule standard accompagnement Omra",
     image: "/images/clocktower.png",
     description: "<ul class='list-disc list-inside'><li>guide privée de 1 à 6 personnes</li><li>Rite de la Omra</li><li>Arafat</li><li>Mouzdelifa</li><li>Mina</li><li>Jamarat</li><li>Djébel el-Nour</li></ul>",
     color: "#E9FAFF",

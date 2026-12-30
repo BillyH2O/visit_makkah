@@ -38,7 +38,7 @@ export const services = [
 ]
 
 export const highlight = {
-  title: "Réservation d’hotel",
+  title: "Réservation d’hôtel",
   descriptionHtml: "En réservant votre hôtel via Visit Mekkah, vous profitez des meilleurs tarifs négociés (encore plus favorable que chez Booking) tout en soutenant une initiative familiale.<br /><br />C’est plus avantageux pour vous, et cela permet à notre équipe de vous accompagner sans frais supplémentaires.",
   price: "190€",
   infoLabel: "+100€/personne supplémentaire",

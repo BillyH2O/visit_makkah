@@ -12,16 +12,13 @@ import { useDepositSettings } from "@/hooks/useDepositSettings";
 import { useProductAvailability } from "@/hooks/useProductAvailability";
 import { useProductPriceForDate } from "@/hooks/useProductPriceForDate";
 import { useProductsByCategory } from "@/hooks/useProducts";
+import { fieldClass, labelClass, selectClass } from "@/lib/form-styles";
 import { COMPANY, LEGAL_PATHS } from "@/lib/legal/company";
 import { calculatePrice } from "@/lib/pricing";
 import { MAX_PEOPLE, isTransport, needsDate } from "@/lib/reservation";
 
 type Props = { initialProductId: string; initialDate: string; initialPeople: number };
 
-const fieldClass =
-  "h-11 w-full rounded-lg border border-stone-300 bg-white px-4 text-[15px] text-black outline-none focus:border-primary";
-const selectClass = "h-11 border-stone-300 bg-white text-[15px] focus:border-primary focus:ring-0 focus:ring-offset-0";
-const labelClass = "mb-1.5 block text-sm font-medium text-black";
 const buttonClass =
   "h-12 w-full rounded-lg px-6 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
 

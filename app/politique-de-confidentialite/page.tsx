@@ -37,6 +37,7 @@ export default function PolitiqueConfidentialite() {
           </li>
           <li>Messages de contact, WhatsApp, e-mail</li>
           <li>Données techniques (IP, logs) et cookies nécessaires</li>
+          <li>Mesure des visites par Google, seulement avec votre accord</li>
         </ul>
       </LegalSection>
 
@@ -63,15 +64,15 @@ export default function PolitiqueConfidentialite() {
 
       <LegalSection title="5. Destinataires et transferts">
         <p>
-          Destinataires : équipe Visit Makkah, Vercel (hébergement), Stripe (paiement), prestataires
-          e-mail, autorités saoudiennes et prestataires locaux nécessaires au visa, au transport ou
+          Destinataires : équipe Visit Makkah, Vercel (hébergement), Stripe (paiement), Google
+          (mesure des visites, seulement avec votre accord), prestataires e-mail, autorités saoudiennes et prestataires locaux nécessaires au visa, au transport ou
           à l’accompagnement sur place.
         </p>
         <p>
           Le Royaume-Uni bénéficie d’une décision d’adéquation de la Commission européenne. Le
           transfert de documents d’identité vers l’Arabie saoudite est nécessaire à l’exécution de
           la prestation de visa. Il repose sur l’article 49.1.b du RGPD (exécution du contrat) et,
-          lorsque c’est possible, sur des garanties contractuelles. Stripe et Vercel peuvent traiter
+          lorsque c’est possible, sur des garanties contractuelles. Stripe, Vercel et Google peuvent traiter
           des données aux États-Unis (clauses types / Data Privacy Framework).
         </p>
       </LegalSection>

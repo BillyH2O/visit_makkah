@@ -25,8 +25,13 @@ export const COMPANY = {
     address: '440 N Barranca Ave #4133, Covina, CA 91723, États-Unis',
     url: 'https://vercel.com',
   },
-  lastUpdated: '24 août 2026',
+  lastUpdated: '30 décembre 2026',
 } as const
+
+/** Délai d'annulation remboursée, repris dans la FAQ et les CGV */
+export const FREE_CANCELLATION_HOURS = 72
+
+export const WHATSAPP_URL = `https://wa.me/${COMPANY.phoneTel.slice(1)}`
 
 export const LEGAL_PATHS = {
   mentions: '/mentions-legales',

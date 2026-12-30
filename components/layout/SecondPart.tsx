@@ -9,9 +9,11 @@ import { TestimonialSectionHorizontal } from "../features/landing/avis/Testimoni
 type Props = {
   /** Couleur de la section juste au-dessus, pour un fondu sans coupure */
   from?: string;
+  /** false quand la page montre déjà les avis plus haut */
+  testimonials?: boolean;
 };
 
-export const SecondPart = ({ from = "#FFFFFF" }: Props) => {
+export const SecondPart = ({ from = "#FFFFFF", testimonials = true }: Props) => {
   return (
     <>
       <div className="relative w-full h-full">
@@ -21,7 +23,7 @@ export const SecondPart = ({ from = "#FFFFFF" }: Props) => {
               <FaqSection />
               <Image src="/images/nabawi.png" alt="Motif" width={100} height={100} className="absolute right-0 -bottom-7 object-cover" />
               </div>
-              <TestimonialSectionHorizontal />
+              {testimonials && <TestimonialSectionHorizontal />}
           <Image src="/images/Kaaba.png" alt="Motif" width={100} height={100} className="absolute left-0 bottom-0 object-cover" />
         </div>  
         <div className="bg-ink relative w-full h-full">

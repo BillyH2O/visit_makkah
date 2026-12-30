@@ -1,6 +1,6 @@
 export const formulesDescription = {
     premium: {
-        title: "Formule Premium Makkah + Medine",
+        title: "Formule Premium Makkah + Médine",
         description: "Accompagnement complet pour vos démarches de visa, vos formules Omra et vos visites légiférées en Arabie Saoudite.",
         color: "primary",
         firstPrice: "540",

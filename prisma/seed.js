@@ -177,7 +177,7 @@ function buildSeedData(categoryIds) {
       landingTitle: "Réservation d'hôtel",
       landingBio: 'Les meilleurs hôtels à des prix imbattables.',
       landingGradientClassName: "rounded-3xl bg-[linear-gradient(to_top,rgba(107,114,128,0.8)_40%,rgba(107,114,128,0)_60%)]",
-      detailTitle: "Réservation d'hotel",
+      detailTitle: "Réservation d'hôtel",
       longDescriptionHtml: "En réservant votre hôtel via Visit Mekkah, vous profitez des meilleurs tarifs négociés (encore plus favorable que chez Booking) tout en soutenant une initiative familiale.<br /><br />C'est plus avantageux pour vous, et cela permet à notre équipe de vous accompagner sans frais supplémentaires.",
       categoryId: categoryIds.SERVICE,
       isHighlight: true,

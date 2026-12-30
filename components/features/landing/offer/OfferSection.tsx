@@ -14,11 +14,12 @@ export const OfferSection = () => {
       {loading ? (
         <Loader label="Chargement des offres..." />
       ) : (
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        // Sur mobile, les cartes défilent sur le côté pour ne pas allonger la page
+        <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {(products ?? []).map((p) => {
             const photo = getFormuleImage(p.slug);
             return (
-              <li key={p.id}>
+              <li key={p.id} className="w-[80%] shrink-0 snap-start sm:w-auto">
                 <PhotoCard
                   href="/formules"
                   image={photo?.src || p.imageUrl || "/images/placeholder.png"}

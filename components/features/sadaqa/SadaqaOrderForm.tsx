@@ -5,6 +5,7 @@ import Link from "next/link";
 import Counter from "@/components/ui/Counter";
 import { useCheckout } from "@/hooks/useCheckout";
 import { navbarData } from "@/data";
+import { fieldClass, labelClass } from "@/lib/form-styles";
 import { COMPANY, LEGAL_PATHS } from "@/lib/legal/company";
 import { formatPrice } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
@@ -23,9 +24,6 @@ type Props = {
 
 const QUICK_QUANTITIES = [1, 3, 5, 10];
 
-const fieldClass =
-  "h-11 w-full rounded-lg border border-stone-300 bg-white px-4 text-[15px] text-black outline-none focus:border-primary";
-const labelClass = "mb-1.5 block text-sm font-medium text-black";
 
 const SadaqaOrderForm = ({ productId, title, unitAmount, unit, quantityLabel, forOthersOnly = false, infoLabel, contains }: Props) => {
   const dedications = DEDICATIONS.filter((d) => !forOthersOnly || d.value !== "self");

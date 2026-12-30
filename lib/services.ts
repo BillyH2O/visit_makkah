@@ -1,8 +1,8 @@
 export const SERVICE_TYPES = [
-  { value: 'omra-privee', label: 'Omra privée', title: 'Omra privée' },
-  { value: 'visites', label: 'Visites', title: 'Visites à Makkah et Médine' },
-  { value: 'transferts', label: 'Transferts', title: 'Transferts aéroport et gare' },
-  { value: 'hotel', label: 'Hôtel', title: 'Réservation d’hôtel' },
+  { value: 'omra-privee', label: 'Omra privée', title: 'Omra privée', description: 'Accomplissez votre Omra avec un guide francophone rien que pour vous et vos proches, à Makkah.' },
+  { value: 'visites', label: 'Visites', title: 'Visites à Makkah et Médine', description: 'Visitez les lieux saints de Makkah et de Médine avec un guide francophone.' },
+  { value: 'transferts', label: 'Transferts', title: 'Transferts aéroport et gare', description: 'Transferts privés entre l’aéroport de Jeddah, la gare et votre hôtel à Makkah.' },
+  { value: 'hotel', label: 'Hôtel', title: 'Réservation d’hôtel', description: 'Demandez un devis pour votre hôtel : VisitMakkah réserve pour vous.' },
 ] as const
 
 export type ServiceType = (typeof SERVICE_TYPES)[number]['value']

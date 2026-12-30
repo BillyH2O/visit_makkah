@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { COMPANY, LEGAL_PATHS } from '@/lib/legal/company'
+import { COMPANY, LEGAL_PATHS, FREE_CANCELLATION_HOURS } from '@/lib/legal/company'
 import { LegalLink, LegalPageShell, LegalSection, LegalUpdated } from '@/components/legal/LegalPageShell'
 
 export const metadata: Metadata = {
@@ -57,9 +57,11 @@ export default function CgvPage() {
       <LegalSection title="5. Dates, modification, annulation">
         <p>
           Les prestations sur place sont liées à des dates. Toute modification est soumise à
-          disponibilité et peut entraîner des frais. Sauf mention plus favorable lors de la
-          commande, une annulation à moins de 14 jours du début de la prestation peut entraîner la
-          conservation de tout ou partie des sommes versées, correspondant aux frais déjà engagés.
+          disponibilité et peut entraîner des frais. Pour les formules et les services, une annulation
+          faite au moins {FREE_CANCELLATION_HOURS} heures avant le début de la prestation est
+          remboursée. Passé ce délai, tout ou partie des sommes versées peut être conservé,
+          correspondant aux frais déjà engagés. Les réservations d’hôtel suivent les conditions
+          d’annulation de l’établissement ; les visas suivent le § 4.
         </p>
       </LegalSection>
 

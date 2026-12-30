@@ -1,3 +1,5 @@
+import { FREE_CANCELLATION_HOURS } from "@/lib/legal/company";
+
 export const faqData = {
   text: {
     label: "FAQ",
@@ -12,8 +14,8 @@ Pour les ressortissants étrangers éligibles, vous devez compter un délai entr
     },
     {
       question: "💳 Puis-je obtenir un remboursement en cas d’imprévu ?",
-      answer: `Pour les formules omra vous pouvez obtenir un remboursement en respectant un délai de prévenance d'au moins 72 heures.
-Pour les services ce même délai s'applique sauf pour les réservations d'hôtel, où il faudra consulter les conditions d'annulation.`,
+      answer: `Oui. Pour les formules et les services, vous êtes remboursé si vous annulez au moins ${FREE_CANCELLATION_HOURS} heures avant le début de la prestation.
+Pour les réservations d'hôtel, ce sont les conditions d'annulation de l'hôtel qui s'appliquent. Pour les visas, les frais déjà engagés ne sont pas remboursés automatiquement.`,
     },
     {
       question: "🌴 Qu’est-ce que l’Omra et en quoi diffère-t-elle du Hajj ?",

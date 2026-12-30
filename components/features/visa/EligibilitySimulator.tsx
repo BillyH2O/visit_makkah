@@ -1,16 +1,12 @@
 "use client"
 
 import { useMemo, useState } from 'react'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { fieldClass, labelClass, selectClass } from '@/lib/form-styles'
+import { cn } from '@/lib/utils'
 
-type Nationality =
-  | 'France'
-  | 'Schengen (autre)'
-  | 'USA'
-  | 'UK'
-  | 'Algérie'
-  | 'Maroc'
-  | 'Tunisie'
-  | 'Autre'
+const NATIONALITIES = ['France', 'Schengen (autre)', 'USA', 'UK', 'Algérie', 'Maroc', 'Tunisie', 'Autre'] as const
+type Nationality = (typeof NATIONALITIES)[number]
 
 type Eligibility = {
   eligible: boolean
@@ -20,7 +16,7 @@ type Eligibility = {
 
 export default function EligibilitySimulator({ id }: { id: string }) {
   const [nationality, setNationality] = useState<Nationality>('France')
-  const [age, setAge] = useState<number>(30)
+  const [age, setAge] = useState('30')
   const [isMuslim, setIsMuslim] = useState<boolean>(true)
   const [hasResidentPermit, setHasResidentPermit] = useState<boolean>(false)
   const [hasValidVisaUsed, setHasValidVisaUsed] = useState<boolean>(false)
@@ -34,7 +30,7 @@ export default function EligibilitySimulator({ id }: { id: string }) {
 
     const isAlgMar = nationality === 'Algérie' || nationality === 'Maroc'
     const isTun = nationality === 'Tunisie'
-    const foreignersCond = age < 60 && (hasResidentPermit || hasValidVisaUsed)
+    const foreignersCond = age !== '' && Number(age) < 60 && (hasResidentPermit || hasValidVisaUsed)
 
     const foreigners: Eligibility = isTun
       ? { eligible: false, label: 'Non éligible', note: "Tunisie: difficultés actuelles pour l'e‑Visa." }
@@ -56,73 +52,62 @@ export default function EligibilitySimulator({ id }: { id: string }) {
     return { omra, foreigners, tourist }
   }, [nationality, age, isMuslim, hasResidentPermit, hasValidVisaUsed])
 
+  const visas = [
+    { title: "Visa Omra", status: result.omra },
+    { title: "Visa touriste, étrangers résidant en Schengen, USA ou UK", status: result.foreigners },
+    { title: "Visa touriste (e-Visa)", status: result.tourist },
+  ]
+  const checks = [
+    { label: "Voyageur musulman", checked: isMuslim, onChange: setIsMuslim },
+    { label: "Titre de séjour USA, UK ou UE", checked: hasResidentPermit, onChange: setHasResidentPermit },
+    { label: "Visa USA ou UK, encore valable 3 mois et déjà utilisé (Schengen non accepté)", checked: hasValidVisaUsed, onChange: setHasValidVisaUsed },
+  ]
+
   return (
-    <div id={id} className="w-full max-w-4xl mx-auto border border-black/10 rounded-2xl p-6 bg-white/70 dark:bg-black/30">
-      <h3 className="text-2xl font-semibold mb-4">Simulateur d’éligibilité</h3>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-2">
-          <label className="text-sm">Nationalité</label>
-          <select
-            value={nationality}
-            onChange={(e) => setNationality(e.target.value as Nationality)}
-            className="h-11 rounded-xl border-2 border-black/20 bg-white/90 px-3 outline-none focus:border-primary"
-          >
-            {['France','Schengen (autre)','USA','UK','Algérie','Maroc','Tunisie','Autre'].map((opt) => (
-              <option key={opt} value={opt}>{opt}</option>
-            ))}
-          </select>
+    <div id={id} className="grid w-full max-w-5xl scroll-mt-28 items-start gap-5 font-body lg:grid-cols-[1.35fr_1fr]">
+      <div className="grid gap-4 rounded-xl bg-white p-6 sm:grid-cols-2 md:p-8">
+        <div>
+          <label htmlFor="visa-nationalite" className={labelClass}>Nationalité</label>
+          <Select value={nationality} onValueChange={(value) => { if (value) setNationality(value as Nationality) }}>
+            <SelectTrigger id="visa-nationalite" className={selectClass}><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {NATIONALITIES.map((option) => <SelectItem key={option} value={option}>{option}</SelectItem>)}
+            </SelectContent>
+          </Select>
         </div>
-
-        <div className="flex flex-col gap-2">
-          <label className="text-sm">Âge</label>
-          <input
-            type="number"
-            min={0}
-            value={age}
-            onChange={(e) => setAge(Number(e.target.value) || 0)}
-            className="h-11 rounded-xl border-2 border-black/20 bg-white/90 px-3 outline-none focus:border-primary"
-          />
+        <div>
+          <label htmlFor="visa-age" className={labelClass}>Âge</label>
+          <input id="visa-age" type="number" inputMode="numeric" min={0} max={120} value={age} onChange={(e) => setAge(e.target.value)} className={fieldClass} />
         </div>
-
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={isMuslim} onChange={(e) => setIsMuslim(e.target.checked)} />
-          <span className="text-sm">Voyageur musulman</span>
-        </label>
-
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={hasResidentPermit} onChange={(e) => setHasResidentPermit(e.target.checked)} />
-          <span className="text-sm">Titre de séjour USA / UK / UE</span>
-        </label>
-
-        <label className="flex items-center gap-2 md:col-span-2">
-          <input type="checkbox" checked={hasValidVisaUsed} onChange={(e) => setHasValidVisaUsed(e.target.checked)} />
-          <span className="text-sm">Visa USA / UK avec ≥ 3 mois restants et déjà utilisé (Schengen non accepté)</span>
-        </label>
+        <div className="space-y-2.5 sm:col-span-2">
+          {checks.map(({ label, checked, onChange }) => (
+            <label key={label} className="flex cursor-pointer items-start gap-3 rounded-lg border border-stone-300 px-4 py-3 text-[15px] has-checked:border-ink">
+              <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-ink" />
+              {label}
+            </label>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-        <EligibilityCard title="🌙 Visa Omra" status={result.omra} />
-        <EligibilityCard title="🌍 Étrangers résidant Schengen/USA/UK" status={result.foreigners} />
-        <EligibilityCard title="🕌 Visa Touriste (e‑Visa)" status={result.tourist} />
-      </div>
-
-      <p className="text-xs text-gray-500 mt-4">Ce simulateur est indicatif. Les exigences peuvent évoluer selon l’administration saoudienne.</p>
-    </div>
-  )
-}
-
-function EligibilityCard({ title, status }: { title: string; status: Eligibility }) {
-  return (
-    <div className="rounded-xl border border-black/10 p-4 bg-white/60 dark:bg-black/30">
-      <h4 className="font-medium mb-2">{title}</h4>
-      <span
-        className={`inline-block text-xs px-2 py-1 rounded-full ${
-          status.eligible ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
-        }`}
-      >
-        {status.label}
-      </span>
+      <aside aria-live="polite" className="rounded-xl bg-ink p-6 text-white md:p-8">
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">Votre résultat</p>
+        <ul className="mt-4 divide-y divide-white/20">
+          {visas.map(({ title, status }) => (
+            <li key={title} className="py-4 first:pt-0">
+              <div className="flex items-start justify-between gap-4">
+                <span className="font-semibold leading-snug">{title}</span>
+                <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold", status.eligible ? "bg-green-100 text-green-900" : "bg-white/15 text-white")}>
+                  {status.label}
+                </span>
+              </div>
+              {!status.eligible && status.note && <p className="mt-1.5 text-sm leading-relaxed text-white/80">{status.note}</p>}
+            </li>
+          ))}
+        </ul>
+        <p className="border-t border-white/20 pt-4 text-xs leading-relaxed text-white/80">
+          Résultat indicatif : les règles peuvent changer selon l&apos;administration saoudienne.
+        </p>
+      </aside>
     </div>
   )
 }
