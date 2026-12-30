@@ -70,7 +70,7 @@ export default function AvisPage() {
       )}
       </MotifFrame>
 
-      <div className="w-full bg-black">
+      <div className="w-full bg-ink">
         <Footer />
       </div>
     </div>

@@ -14,7 +14,7 @@ export default function Contact() {
         <ContactForm />
         <QRContact imageSrc="/images/qrcode3.png" />
       </MotifFrame>
-      <div className="w-full bg-black"><Footer /></div>
+      <div className="w-full bg-ink"><Footer /></div>
     </div>
   )
 }

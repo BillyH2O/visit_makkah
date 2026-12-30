@@ -65,7 +65,7 @@ export default function NotFound() {
 
       </MotifFrame>
 
-      <div className="w-full bg-black relative z-10">
+      <div className="w-full bg-ink relative z-10">
         <Footer />
       </div>
     </div>

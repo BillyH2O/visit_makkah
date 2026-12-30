@@ -87,7 +87,7 @@ body {
 }
 
 :root {
-  --ink: #15131B;
+  --ink: #0B0B0B;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

@@ -14,7 +14,7 @@ export default function CheckoutCancelPage() {
         <p className="text-gray-600 dark:text-gray-300">Vous pouvez réessayer quand vous voulez.</p>
       </div>
       </MotifFrame>
-      <div className="w-full bg-black"><Footer /></div>
+      <div className="w-full bg-ink"><Footer /></div>
     </div>
   )
 }

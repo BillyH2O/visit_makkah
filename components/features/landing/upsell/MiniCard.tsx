@@ -33,7 +33,7 @@ export const MiniCard: React.FC<MiniCardProps> = ({ imageSrc, title, href, onCli
       <h3 className="absolute inset-x-4 top-4 text-left text-white text-lg leading-tight font-medium z-10 lg:inset-x-5 lg:top-5 lg:text-xl">
         {title}
       </h3>
-      <div className="absolute -bottom-px -right-px bg-[#000904] rounded-tl-3xl w-14 h-14 lg:w-16 lg:h-16 flex items-center justify-center group-hover:bg-[#000904]/90 transition-colors duration-300">
+      <div className="absolute -bottom-px -right-px bg-ink rounded-tl-3xl w-14 h-14 lg:w-16 lg:h-16 flex items-center justify-center group-hover:bg-ink/90 transition-colors duration-300">
         <div className="bg-primary relative rounded-full w-10 h-10 flex items-center justify-center group-hover:bg-primary/90 transition-colors duration-300">
           <ArrowUpRight className="w-6 h-6 text-white group-hover:scale-110 transition-transform duration-300" />
         </div>

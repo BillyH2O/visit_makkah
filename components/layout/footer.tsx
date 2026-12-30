@@ -52,7 +52,7 @@ const linkClass = "text-white/90 transition-colors hover:text-primary";
 export function Footer({ className, ...props }: React.ComponentProps<"footer">) {
   return (
     <footer
-      className={cn("relative z-10 w-full bg-[#0B0B0B] px-4 font-body text-white md:px-10", className)}
+      className={cn("relative z-10 w-full bg-ink px-4 font-body text-white md:px-10", className)}
       {...props}
     >
       <div className="mx-auto max-w-7xl pt-12">

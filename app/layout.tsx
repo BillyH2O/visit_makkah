@@ -135,8 +135,8 @@ export const metadata: Metadata = {
     maximumScale: 5,
   },
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#000000" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#0B0B0B" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0B0B" },
   ],
   appleWebApp: {
     capable: true,
@@ -151,7 +151,7 @@ export const metadata: Metadata = {
     "geo.position": "48.8566;2.3522",
     "ICBM": "48.8566, 2.3522",
     "mobile-web-app-capable": "yes",
-    "msapplication-TileColor": "#000000",
+    "msapplication-TileColor": "#0B0B0B",
     "google-site-verification": "1XkgTaFIhuamOMoRTA8Ez_JpXGk6_ZZCrih5Eo0hHo8",
   },
 };

@@ -16,7 +16,7 @@ type Props = {
 };
 
 const SadaqaHero = ({ label, title, description, price, unit, image, imageAlt, imageClassName, imageNote, tallImage = false }: Props) => (
-  <section className="relative w-full overflow-hidden bg-[#15131B] pt-20 font-body text-white">
+  <section className="relative w-full overflow-hidden bg-ink pt-20 font-body text-white">
     <div className={cn("relative z-10 mx-auto flex w-full max-w-6xl flex-col justify-center px-4 md:px-10 xl:px-0", tallImage ? "lg:min-h-[620px] 2xl:min-h-[700px]" : "lg:min-h-[520px]")}>
       <div className="flex flex-col items-start gap-5 py-12 lg:max-w-[480px]">
         <p className="rounded-full border border-primary/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-primary sm:text-xs">
@@ -42,8 +42,8 @@ const SadaqaHero = ({ label, title, description, price, unit, image, imageAlt, i
           : "h-[340px] sm:h-[460px]"
       )}>
       <Image src={image} alt={imageAlt} fill priority sizes="(min-width: 1024px) 54vw, 100vw" className={cn("object-cover", imageClassName)} />
-      <div className="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-[#15131B] to-transparent lg:hidden" />
-      <div className={cn("absolute inset-y-0 -left-0.5 hidden bg-linear-to-r from-[#15131B] from-5% to-transparent lg:block", tallImage ? "w-[24%] via-[#15131B]/50" : "w-[40%] via-[#15131B]/70")} />
+      <div className="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-ink to-transparent lg:hidden" />
+      <div className={cn("absolute inset-y-0 -left-0.5 hidden bg-linear-to-r from-ink from-5% to-transparent lg:block", tallImage ? "w-[24%] via-ink/50" : "w-[40%] via-ink/70")} />
       {imageNote && (
         <p className="absolute bottom-3 right-3 rounded bg-black/70 px-2.5 py-1 text-xs font-medium">{imageNote}</p>
       )}

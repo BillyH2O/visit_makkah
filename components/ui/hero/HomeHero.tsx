@@ -9,7 +9,7 @@ export const HomeHero = () => {
   const { primary, secondary } = heroData.buttons;
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#15131B] pt-20 font-body text-white">
+    <section className="relative w-full overflow-hidden bg-ink pt-20 font-body text-white">
       <div className="relative mx-auto flex w-full max-w-7xl flex-col px-4 md:px-10 lg:min-h-[calc(100svh-5rem)] lg:justify-center xl:px-0">
         <div className="relative z-10 flex flex-col items-start gap-6 py-12 lg:max-w-[620px] lg:py-20">
           <p className="rounded-full border border-primary/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-primary sm:text-xs">
@@ -26,7 +26,7 @@ export const HomeHero = () => {
               {primary.label}
               <span aria-hidden className="ml-2">→</span>
             </Link>
-            <Link href={secondary.href} className={`${ctaClass} border border-white/60 bg-[#15131B]/40 text-white hover:bg-white/10`}>
+            <Link href={secondary.href} className={`${ctaClass} border border-white/60 bg-ink/40 text-white hover:bg-white/10`}>
               {secondary.label}
             </Link>
           </div>
@@ -47,8 +47,8 @@ export const HomeHero = () => {
           sizes="(min-width: 1024px) 60vw, 100vw"
           className="object-cover object-[50%_60%]"
         />
-        <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-[#15131B] to-transparent lg:hidden" />
-        <div className="absolute inset-y-0 -left-0.5 hidden w-[45%] bg-linear-to-r from-[#15131B] from-5% via-[#15131B]/75 to-transparent lg:block" />
+        <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-ink to-transparent lg:hidden" />
+        <div className="absolute inset-y-0 -left-0.5 hidden w-[45%] bg-linear-to-r from-ink from-5% via-ink/75 to-transparent lg:block" />
       </div>
     </section>
   );

@@ -27,7 +27,7 @@ export const FaqItem = ({ question, answer, index, openIndex, onClick }: FaqItem
         >
           <path 
             d="m4.5 7.2 3.793 3.793a1 1 0 0 0 1.414 0L13.5 7.2" 
-            stroke="#15131B" 
+            stroke="var(--ink)" 
             strokeWidth="1.5" 
             strokeLinecap="round" 
             strokeLinejoin="round" 
