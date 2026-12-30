@@ -4,6 +4,7 @@ export const footerData = {
     { title: 'Instagram', href: 'https://www.instagram.com/VisitMakkah.guideomra', icon: 'InstagramIcon' },
     { title: 'TikTok', href: 'https://www.tiktok.com/@VisitMakkah.guideomra', icon: 'TiktokIcon' },
     { title: 'Snapchat', href: 'https://www.snapchat.com/add/Visitmakkah', icon: 'SnapchatIcon' },
+    { title: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61590474985964', icon: 'FacebookIcon' },
   ],
   linkGroups: [
     {

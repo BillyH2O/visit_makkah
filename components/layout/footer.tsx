@@ -36,6 +36,15 @@ const socialIcons: Record<string, React.ReactNode> = {
       <Image src="/images/snap.png" alt="" width={20} height={20} className="size-5" />
     </span>
   ),
+  FacebookIcon: (
+    <svg className="size-7" viewBox="0 0 24 24" aria-hidden>
+      <circle cx="12" cy="12" r="12" fill="#0866FF" />
+      <path
+        fill="#fff"
+        d="M16.67 15.47 17.2 12h-3.33V9.75c0-.95.47-1.87 1.96-1.87h1.51V4.93s-1.37-.24-2.69-.24c-2.74 0-4.53 1.66-4.53 4.67V12H7.08v3.47h3.04v8.38a12.1 12.1 0 0 0 3.75 0v-8.38z"
+      />
+    </svg>
+  ),
 };
 
 const linkClass = "text-white/90 transition-colors hover:text-primary";
@@ -48,7 +57,7 @@ export function Footer({ className, ...props }: React.ComponentProps<"footer">) 
     >
       <div className="mx-auto max-w-7xl pt-12">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.35fr_repeat(5,1fr)]">
-          <div className="col-span-2 flex flex-col items-start gap-4 md:col-span-3 lg:col-span-1">
+          <div className="col-span-2 flex flex-col items-center gap-4 text-center md:col-span-3 lg:col-span-1 lg:items-start lg:text-left">
             <Link href="/">
               <Image
                 src="/images/logo_footer.png"

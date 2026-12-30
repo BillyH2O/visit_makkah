@@ -50,7 +50,7 @@ export const Navbar = () => (
           <li key={item.label}>
             <Link
               href={item.href}
-              className="text-[15px] font-medium text-navy transition-colors hover:text-primary"
+              className="text-[15px] font-medium text-black transition-colors hover:text-primary"
             >
               {item.label}
             </Link>
@@ -75,7 +75,7 @@ export const Navbar = () => (
           <div className="flex flex-col gap-6 p-4">
             {navbarData.menuItems.map((item) => (
               <SheetClose asChild key={item.label}>
-                <Link href={item.href} className="font-medium text-navy">
+                <Link href={item.href} className="font-medium text-black">
                   {item.label}
                 </Link>
               </SheetClose>
