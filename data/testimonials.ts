@@ -110,12 +110,6 @@ export const testimonials: TestimonialItem[] = [
     name: 'Abderahman',
   },
   {
-    id: '18',
-    text: 'Il y a à peu moins de deux ans, mon cousin et moi avons eu le plaisir de partir en Omra avec l\'accompagnement du frere Houssem qui nous a accueillis chaleureusement. Nous avons été très satisfaits de sa prestation, car il a suivi la Sunnah à la perfection, était ponctuel, a pris le temps de tout expliquer clairement, et nous avons beaucoup appris. Nous le recommandons sans hésitation !',
-    image: '',
-    name: 'Moulay',
-  },
-  {
     id: '19',
     text: 'J\'ai eu l\'occasion de faire ma omra avec Usseim.\n\nJ\'ai été très satisfait de l\'accompagnement proposé. Le guide connaissait parfaitement les rites et prenait le temps d\'expliquer chaque étape avec clarté, patience et bienveillance. Grâce à lui, j\'ai pu effectuer mes adorations dans les meilleures conditions, en comprenant pleinement leur sens et leur importance.\n\nL\'organisation était fluide, les horaires respectés.  Cela m\'a permis de vivre cette expérience spirituelle avec sérénité et concentration.\n\nJe recommande vivement Usseim à tous ceux qui souhaitent faire une Omra de manière apaisée et bien encadrée.',
     image: '',
