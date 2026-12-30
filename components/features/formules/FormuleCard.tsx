@@ -51,13 +51,15 @@ const FormuleCard = ({ product, featured = false, className }: Props) => {
   return (
     <article
       className={cn(
-        "flex flex-col rounded-xl bg-white p-4 text-black",
-        featured ? "border-2 border-ink" : "border-t-[3px] border-primary",
+        "flex flex-col rounded-xl bg-white text-black",
+        featured ? "border-2 border-ink" : "border border-stone-200",
         className
       )}
     >
+      {/* Photo jusqu'aux bords de la carte */}
+      <div className="aspect-[10/7] overflow-hidden rounded-t-[10px]">
       {featured ? (
-        <div className="grid aspect-[10/7] w-full grid-cols-2 grid-rows-2 gap-1 overflow-hidden rounded-lg">
+        <div className="grid h-full grid-cols-2 grid-rows-2 gap-1">
           {premiumImages.map((image, index) => (
             <div key={image.src} className={cn("relative", index === 0 && "row-span-2")}>
               <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1280px) 150px, 50vw" className={cn("object-cover", image.className)} />
@@ -70,10 +72,12 @@ const FormuleCard = ({ product, featured = false, className }: Props) => {
           alt={photo?.alt || title}
           width={600}
           height={420}
-          className={cn("aspect-[10/7] w-full rounded-lg object-cover", photo ? photo.className : metadata?.imageClassName)}
+          className={cn("h-full w-full object-cover", photo ? photo.className : metadata?.imageClassName)}
         />
       )}
-      <h2 className="mt-4 font-display text-xl font-bold leading-snug text-ink">{title}</h2>
+      </div>
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <h2 className="font-display text-xl font-bold leading-snug text-ink">{title}</h2>
       <div
         className="mt-3 flex-1 text-sm leading-relaxed [&_ul]:list-outside [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5"
         dangerouslySetInnerHTML={{ __html: product.longDescriptionHtml || "" }}
@@ -122,6 +126,7 @@ const FormuleCard = ({ product, featured = false, className }: Props) => {
             featured && "border-ink bg-ink text-white hover:border-ink hover:bg-ink/90"
           )}
         />
+      </div>
       </div>
     </article>
   );
