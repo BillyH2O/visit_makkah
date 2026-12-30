@@ -73,7 +73,7 @@ const SelectContent = React.forwardRef<
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        "relative z-50 max-h-[min(22rem,var(--radix-select-content-available-height))] min-w-[8rem] w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-slate-200 bg-popover font-body text-popover-foreground shadow-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        "relative z-50 max-h-[min(22rem,var(--radix-select-content-available-height))] min-w-[8rem] w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-stone-200 bg-popover font-body text-popover-foreground shadow-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         className
       )}
       position={position}

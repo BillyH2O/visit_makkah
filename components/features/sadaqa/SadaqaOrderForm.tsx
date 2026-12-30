@@ -11,7 +11,7 @@ import { DEDICATIONS, MAX_SADAQA_QUANTITY, type Dedication } from "@/lib/sadaqa"
 type Props = { productId: string; unitAmount: number; quantityLabel: string; forOthersOnly?: boolean; infoLabel?: string };
 
 const fieldClass =
-  "h-11 w-full rounded-lg border border-slate-300 bg-white px-4 text-[15px] text-black outline-none focus:border-primary";
+  "h-11 w-full rounded-lg border border-stone-300 bg-white px-4 text-[15px] text-black outline-none focus:border-primary";
 const labelClass = "mb-1.5 block text-sm font-medium text-black";
 
 const SadaqaOrderForm = ({ productId, unitAmount, quantityLabel, forOthersOnly = false, infoLabel }: Props) => {
@@ -33,7 +33,7 @@ const SadaqaOrderForm = ({ productId, unitAmount, quantityLabel, forOthersOnly =
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-4 rounded-xl bg-white p-5 md:p-8">
-      <h2 className="font-display text-2xl font-bold text-navy">Commander</h2>
+      <h2 className="font-display text-2xl font-bold text-ink">Commander</h2>
 
       <div role="group" aria-label={quantityLabel}>
         <span className={labelClass}>{quantityLabel}</span>
@@ -41,14 +41,14 @@ const SadaqaOrderForm = ({ productId, unitAmount, quantityLabel, forOthersOnly =
           value={quantity}
           onValueChange={setQuantity}
           max={MAX_SADAQA_QUANTITY}
-          triggerClassName="h-11 w-full rounded-lg border-slate-300 bg-white px-3 text-[15px]"
+          triggerClassName="h-11 w-full rounded-lg border-stone-300 bg-white px-3 text-[15px]"
         />
       </div>
 
       <div>
         <label htmlFor="dedicace" className={labelClass}>Je dédie cette sadaqa à</label>
         <Select value={dedication} onValueChange={(value) => { if (value) setDedication(value as Dedication); }}>
-          <SelectTrigger id="dedicace" className="h-11 border-slate-300 bg-white text-[15px] focus:border-primary focus:ring-0 focus:ring-offset-0">
+          <SelectTrigger id="dedicace" className="h-11 border-stone-300 bg-white text-[15px] focus:border-primary focus:ring-0 focus:ring-offset-0">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -75,18 +75,18 @@ const SadaqaOrderForm = ({ productId, unitAmount, quantityLabel, forOthersOnly =
         <input id="whatsapp" type="tel" required minLength={8} maxLength={40} autoComplete="tel" placeholder="+33" value={phone} onChange={(e) => setPhone(e.target.value)} className={fieldClass} />
       </div>
 
-      <div className="border-t border-slate-200 pt-4">
+      <div className="border-t border-stone-200 pt-4">
         <p className="flex items-center justify-between gap-4">
           <span className="text-sm font-medium">Total</span>
           <span aria-live="polite" className="font-display text-3xl font-bold text-primary">{total} €</span>
         </p>
-        {infoLabel && <p className="mt-2 text-sm text-slate-600">{infoLabel}</p>}
+        {infoLabel && <p className="mt-2 text-sm text-stone-600">{infoLabel}</p>}
       </div>
 
       <label className="flex w-fit cursor-pointer items-center gap-2.5 text-sm">
-        <input type="checkbox" required checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="h-4 w-4 shrink-0 accent-navy" />
+        <input type="checkbox" required checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="h-4 w-4 shrink-0 accent-ink" />
         <span>
-          J&apos;accepte les <Link href={LEGAL_PATHS.cgv} target="_blank" className="text-navy underline">CGV</Link>
+          J&apos;accepte les <Link href={LEGAL_PATHS.cgv} target="_blank" className="text-ink underline">CGV</Link>
         </span>
       </label>
 

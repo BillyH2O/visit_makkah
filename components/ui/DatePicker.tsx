@@ -123,7 +123,7 @@ export function DatePicker({
           <ChevronDown className="ml-auto h-4 w-4 shrink-0 opacity-60 transition-transform duration-200" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto overflow-hidden rounded-xl border-slate-200 p-0 font-body shadow-xl" align="start" sideOffset={6}>
+      <PopoverContent className="w-auto overflow-hidden rounded-xl border-stone-200 p-0 font-body shadow-xl" align="start" sideOffset={6}>
         <Calendar
           value={selectedDate}
           onChange={handleSelect}

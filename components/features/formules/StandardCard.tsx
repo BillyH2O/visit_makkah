@@ -118,7 +118,7 @@ const StandardCard = ({title, image, description, color, firstUnitAmount, basePr
                     </h3>
                 </div>
                 {periodName && (
-                  <p className="text-xs text-blue-600 dark:text-blue-400 font-medium">
+                  <p className="text-xs text-primary font-medium">
                     Prix {periodName}
                   </p>
                 )}

@@ -19,8 +19,8 @@ import { MAX_PEOPLE, isTransport, needsDate } from "@/lib/reservation";
 type Props = { initialProductId: string; initialDate: string; initialPeople: number };
 
 const fieldClass =
-  "h-11 w-full rounded-lg border border-slate-300 bg-white px-4 text-[15px] text-black outline-none focus:border-primary";
-const selectClass = "h-11 border-slate-300 bg-white text-[15px] focus:border-primary focus:ring-0 focus:ring-offset-0";
+  "h-11 w-full rounded-lg border border-stone-300 bg-white px-4 text-[15px] text-black outline-none focus:border-primary";
+const selectClass = "h-11 border-stone-300 bg-white text-[15px] focus:border-primary focus:ring-0 focus:ring-offset-0";
 const labelClass = "mb-1.5 block text-sm font-medium text-black";
 const buttonClass =
   "h-12 w-full rounded-lg px-6 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
@@ -129,10 +129,10 @@ const ReservationForm = ({ initialProductId, initialDate, initialPeople }: Props
   };
 
   return (
-    <main className="min-h-[60vh] w-full bg-[#E9F2FC] px-4 pb-20 pt-28 font-body md:pt-32 text-black md:px-10">
+    <main className="min-h-[60vh] w-full bg-[#F7F5F1] px-4 pb-20 pt-28 font-body md:pt-32 text-black md:px-10">
       <div className="mx-auto grid max-w-5xl items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
         <section className="rounded-xl bg-white p-5 md:p-8">
-          <h1 className="font-display text-2xl font-bold text-navy md:text-3xl">Réservez votre formule</h1>
+          <h1 className="font-display text-2xl font-bold text-ink md:text-3xl">Réservez votre formule</h1>
 
           {productsLoading ? (
             <Loader label="Chargement des formules..." />
@@ -166,7 +166,7 @@ const ReservationForm = ({ initialProductId, initialDate, initialPeople }: Props
                     availableDates={availableDates}
                     unavailableDates={unavailableDates}
                     placeholder="Choisir une date"
-                    className="h-11 rounded-lg border-slate-300 px-4! text-[15px]"
+                    className="h-11 rounded-lg border-stone-300 px-4! text-[15px]"
                   />
                 </div>
               )}
@@ -200,11 +200,11 @@ const ReservationForm = ({ initialProductId, initialDate, initialPeople }: Props
               </div>
 
               <label className="flex cursor-pointer items-start gap-2.5 text-sm sm:col-span-2">
-                <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-navy" />
+                <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-ink" />
                 <span>
                   J&apos;accepte les{" "}
-                  <Link href={LEGAL_PATHS.cgv} target="_blank" className="text-navy underline">CGV</Link> et la{" "}
-                  <Link href={LEGAL_PATHS.privacy} target="_blank" className="text-navy underline">politique de confidentialité</Link>
+                  <Link href={LEGAL_PATHS.cgv} target="_blank" className="text-ink underline">CGV</Link> et la{" "}
+                  <Link href={LEGAL_PATHS.privacy} target="_blank" className="text-ink underline">politique de confidentialité</Link>
                 </span>
               </label>
 
@@ -224,7 +224,7 @@ const ReservationForm = ({ initialProductId, initialDate, initialPeople }: Props
                   </button>
                 )}
                 {product && unitAmount != null && (
-                  <button type="button" onClick={handlePay} disabled={status === "sending" || paying} className={`${buttonClass} border-2 border-navy bg-white text-navy hover:bg-navy hover:text-white`}>
+                  <button type="button" onClick={handlePay} disabled={status === "sending" || paying} className={`${buttonClass} border-2 border-ink bg-white text-ink hover:bg-ink hover:text-white`}>
                     {paying ? "Ouverture du paiement..." : "Payer directement"}
                   </button>
                 )}
@@ -233,7 +233,7 @@ const ReservationForm = ({ initialProductId, initialDate, initialPeople }: Props
           )}
         </section>
 
-        <aside className="rounded-xl bg-navy p-6 text-white md:p-8">
+        <aside className="rounded-xl bg-ink p-6 text-white md:p-8">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">Votre choix</p>
           <h2 className="mt-3 font-display text-xl font-bold leading-snug md:text-2xl">
             {product ? product.detailTitle || product.name : "Aucune formule choisie"}

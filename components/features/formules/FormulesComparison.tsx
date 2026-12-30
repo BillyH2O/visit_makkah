@@ -14,11 +14,11 @@ const FormulesComparison = ({ products }: { products: ProductDTO[] }) => {
 
   return (
     <div className="rounded-xl bg-white p-5 md:p-6">
-      <h2 className="font-display text-xl font-bold text-navy md:text-2xl">Comparer en un coup d&apos;œil</h2>
+      <h2 className="font-display text-xl font-bold text-ink md:text-2xl">Comparer en un coup d&apos;œil</h2>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[720px] text-sm text-black">
           <thead>
-            <tr className="border-b border-slate-200">
+            <tr className="border-b border-stone-200">
               <th scope="col" className="py-3 pr-4 text-left font-semibold">Formule</th>
               {columns.map((p) => (
                 <th key={p.id} scope="col" className="px-4 py-3 text-center font-semibold">
@@ -30,7 +30,7 @@ const FormulesComparison = ({ products }: { products: ProductDTO[] }) => {
           </thead>
           <tbody>
             {comparisonRows.map((row) => (
-              <tr key={row.key} className="border-b border-slate-200">
+              <tr key={row.key} className="border-b border-stone-200">
                 <th scope="row" className="py-3 pr-4 text-left font-semibold">{row.label}</th>
                 {columns.map((p) => (
                   <td key={p.id} className="px-4 py-3 text-center">{details[p.slug][row.key]}</td>

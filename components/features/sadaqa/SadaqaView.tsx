@@ -30,7 +30,7 @@ const formatPrice = (cents?: number | null) =>
   cents != null ? `${(cents / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} €` : "Sur devis";
 
 const htmlClass =
-  "text-[15px] leading-relaxed [&_li]:mb-1 [&_p]:mb-4 [&_strong]:text-navy [&_ul]:mb-4 [&_ul]:list-outside! [&_ul]:list-disc [&_ul]:pl-5 [&>br]:hidden";
+  "text-[15px] leading-relaxed [&_li]:mb-1 [&_p]:mb-4 [&_strong]:text-ink [&_ul]:mb-4 [&_ul]:list-outside! [&_ul]:list-disc [&_ul]:pl-5 [&>br]:hidden";
 
 const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductDTO[] }) => {
   const content = contentOf(product);
@@ -52,21 +52,21 @@ const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductD
         tallImage={content.tallImage}
       />
 
-      <section id="sadaqa" className="w-full scroll-mt-20 bg-[#E9F2FC] px-4 py-12 font-body text-black md:px-10 md:py-16">
+      <section id="sadaqa" className="w-full scroll-mt-20 bg-[#F7F5F1] px-4 py-12 font-body text-black md:px-10 md:py-16">
         <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.25fr_1fr]">
           <div>
-            <h2 className="font-display text-2xl font-bold text-navy md:text-3xl">La valeur de cette aumône</h2>
+            <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">La valeur de cette aumône</h2>
             {content.value ? (
               <div className="mt-5 space-y-5 text-[15px] leading-relaxed md:text-base">
                 <div>
                   <p>{content.value.hadith}</p>
-                  <p className="mt-1 text-sm text-slate-600">{content.value.source}</p>
+                  <p className="mt-1 text-sm text-stone-600">{content.value.source}</p>
                 </div>
                 <p>{content.value.text}</p>
                 <ul className="space-y-3">
                   {dedicationCards.map((card) => (
                     <li key={card.title} className="rounded-xl border-l-4 border-primary bg-white px-5 py-4">
-                      <p className="font-semibold text-navy">{card.title}</p>
+                      <p className="font-semibold text-ink">{card.title}</p>
                       <p className="mt-0.5 text-[15px]">{card.text}</p>
                     </li>
                   ))}
@@ -95,11 +95,11 @@ const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductD
       {others.length > 0 && (
         <section className="w-full bg-white px-4 py-12 font-body text-black md:px-10 md:py-16">
           <div className="mx-auto max-w-6xl">
-            <h2 className="font-display text-2xl font-bold text-navy md:text-3xl">Nos autres sadaqas</h2>
+            <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">Nos autres sadaqas</h2>
             <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {others.map((other) => (
                 <li key={other.id}>
-                  <Link href={`/sadaqa/${other.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 transition-shadow hover:shadow-lg">
+                  <Link href={`/sadaqa/${other.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl border border-stone-200 transition-shadow hover:shadow-lg">
                     <span className="relative block h-44 overflow-hidden">
                       <Image
                         src={contentOf(other).image ?? (other.imageUrl || "/images/placeholder.png")}
@@ -110,7 +110,7 @@ const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductD
                       />
                     </span>
                     <span className="flex flex-1 flex-col gap-3 p-4">
-                      <span className="flex-1 font-display text-lg font-bold leading-snug text-navy">
+                      <span className="flex-1 font-display text-lg font-bold leading-snug text-ink">
                         {contentOf(other).title ?? (other.detailTitle || other.name)}
                       </span>
                       <span className="flex items-center justify-between gap-3">
