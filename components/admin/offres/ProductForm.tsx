@@ -4,7 +4,7 @@ import type { AdminProduct } from '@/hooks/useAdminProducts'
 import SaveButton from '@/components/admin/common/SaveButton'
 import Image from 'next/image'
 import ProductTranslationsFields, { cleanTranslations } from '@/components/admin/offres/ProductTranslationsFields'
-import { sadaqaContent } from '@/data/features/sadaqa/content'
+import { FEATURED_SADAQA } from '@/data/features/sadaqa/content'
 import type { ProductTranslations } from '@/lib/i18n/product'
 import { getFormuleImage } from '@/data/features/formules/images'
 
@@ -230,7 +230,7 @@ export default function ProductForm({ product, onSave, onCancel }: Props) {
         }}
         value={translations}
         onChange={setTranslations}
-        fixedInCode={!!product && product.slug in sadaqaContent}
+        fixedInCode={product?.slug === FEATURED_SADAQA}
       />
 
       <details className="rounded-lg border border-stone-200 p-4">
