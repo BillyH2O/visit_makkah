@@ -80,7 +80,7 @@ const FormuleCard = ({ product, featured = false }: { product: ProductDTO; featu
       />
 
       <div className="mt-6 flex flex-wrap items-baseline gap-2">
-        <span className="font-display text-3xl font-bold text-primary-strong">
+        <span className="font-display text-3xl font-bold text-primary">
           {price != null ? `${price}€` : "Sur devis"}
         </span>
         {price != null && oldPrice != null && oldPrice > price && (
