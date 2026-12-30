@@ -2,8 +2,9 @@
 
 import * as React from "react"
 import { format } from "date-fns"
-import { fr } from "date-fns/locale"
+import { ar, enGB, fr } from "date-fns/locale"
 import { Calendar as CalendarIcon, ChevronDown } from "lucide-react"
+import { useI18n } from "@/components/i18n/I18nProvider"
 import { Calendar } from "@/components/ui/calendar-rac"
 import {
   Popover,
@@ -13,6 +14,8 @@ import {
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { today, getLocalTimeZone, CalendarDate, DateValue } from "@internationalized/date"
+
+const DATE_LOCALES = { fr, en: enGB, ar }
 
 type DatePickerProps = {
   date?: Date
@@ -47,6 +50,8 @@ export function DatePicker({
   placeholder = "Sélectionner une date",
   compact = false,
 }: DatePickerProps) {
+  const { t, locale: language } = useI18n()
+  const locale = DATE_LOCALES[language]
   const [open, setOpen] = React.useState(false)
   
   // Convert Date to CalendarDate for react-aria-components
@@ -115,17 +120,17 @@ export function DatePicker({
       <PopoverTrigger asChild>
         <Button
           variant={"outline"}
-          aria-label={compact ? (date ? `Date : ${format(date, "PPP", { locale: fr })}` : "Choisir une date") : undefined}
+          aria-label={compact ? (date ? `${t("Date")} : ${format(date, "PPP", { locale })}` : t("Choisir une date")) : undefined}
           className={cn(
-            "w-full justify-start text-left font-normal data-[state=open]:border-primary [&[data-state=open]>svg:last-child]:rotate-180",
+            "w-full justify-start text-start font-normal data-[state=open]:border-primary [&[data-state=open]>svg:last-child]:rotate-180",
             !date && "text-muted-foreground",
             compact && "h-11 min-w-0 gap-2 px-3",
             className
           )}
         >
-          <CalendarIcon className={cn("h-4 w-4 shrink-0", compact ? date && "hidden" : "mr-2")} />
-          {date ? format(date, compact ? "dd/MM/yy" : "PPP", { locale: fr }) : <span>{placeholder}</span>}
-          <ChevronDown className="ml-auto h-4 w-4 shrink-0 opacity-60 transition-transform duration-200" />
+          <CalendarIcon className={cn("h-4 w-4 shrink-0", compact ? date && "hidden" : "me-2")} />
+          {date ? format(date, compact ? "dd/MM/yy" : "PPP", { locale }) : <span>{t(placeholder)}</span>}
+          <ChevronDown className="ms-auto h-4 w-4 shrink-0 opacity-60 transition-transform duration-200" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto overflow-hidden rounded-xl border-stone-200 p-0 font-body shadow-xl" align="start" sideOffset={6}>

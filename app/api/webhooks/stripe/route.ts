@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
+import { i18nFor } from '@/lib/i18n/server'
 import { sendMail } from '@/lib/mail'
 import { createCalendarEvent } from '@/lib/google-calendar'
 import { dedicationText, parseSadaqaDetails } from '@/lib/sadaqa'
@@ -292,7 +293,7 @@ export async function POST(req: NextRequest) {
               console.log(`[webhooks/stripe] ✅ Google Calendar is configured, creating event...`)
               const productName = order.items[0]?.product?.name || 'Commande'
               const orderTotal = (order.totalAmount / 100).toFixed(2)
-              const currencySymbol = order.currency === 'EUR' ? '€' : order.currency
+              const currencySymbol = order.currency.toUpperCase() === 'EUR' ? '€' : order.currency
               const customerName = name || email?.split('@')[0] || 'Client'
               
               const eventSummary = `📅 ${productName} - ${order.orderNumber}`
@@ -352,10 +353,12 @@ ${order.items.map(item => `• ${item.name} × ${item.quantity}`).join('\n')}
             if (!smtpConfigured) {
               throw new Error('SMTP not configured - cannot send email')
             }
+            // E-mail dans la langue choisie par le client sur le site
+            const { t, dir, date: formatDay } = i18nFor(session.metadata?.locale)
             const orderTotal = (order.totalAmount / 100).toFixed(2)
-            const currencySymbol = order.currency === 'EUR' ? '€' : order.currency
+            const currencySymbol = order.currency.toUpperCase() === 'EUR' ? '€' : order.currency
             const reservationDateStr = order.reservationDate
-              ? new Date(order.reservationDate).toLocaleDateString('fr-FR', {
+              ? formatDay(order.reservationDate, {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric',
@@ -365,7 +368,7 @@ ${order.items.map(item => `• ${item.name} × ${item.quantity}`).join('\n')}
             const itemsList = order.items
               .map(
                 (item) =>
-                  `• ${item.name} × ${item.quantity} - ${((item.unitAmount * item.quantity) / 100).toFixed(2)}${currencySymbol}`
+                  `• ${t(item.name)} × ${item.quantity} - ${((item.unitAmount * item.quantity) / 100).toFixed(2)}${currencySymbol}`
               )
               .join('\n')
 
@@ -375,90 +378,90 @@ ${order.items.map(item => `• ${item.name} × ${item.quantity}`).join('\n')}
             console.log(`[webhooks/stripe] Email - Using quantityLabel: "${quantityLabel}" for product: ${productName}, category: ${productCategoryCode}`)
 
             const htmlCustomer = `
-              <div style="font-family:system-ui,Arial,sans-serif;font-size:14px;line-height:1.6;max-width:600px;margin:0 auto">
-                <h2 style="color:#1a1a1a;margin:0 0 20px 0">Confirmation de votre commande</h2>
-                <p>Bonjour${customerName ? ` ${customerName}` : ''},</p>
-                <p>Nous avons bien reçu votre paiement. Votre commande a été confirmée.</p>
+              <div dir="${dir}" style="font-family:system-ui,Arial,sans-serif;font-size:14px;line-height:1.6;max-width:600px;margin:0 auto">
+                <h2 style="color:#1a1a1a;margin:0 0 20px 0">${t('Confirmation de votre commande')}</h2>
+                <p>${t('Bonjour {name},', { name: customerName })}</p>
+                <p>${t('Nous avons bien reçu votre paiement. Votre commande a été confirmée.')}</p>
                 
                 <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:20px 0">
-                  <h3 style="margin:0 0 12px 0;color:#1a1a1a">Détails de la commande</h3>
-                  <p style="margin:4px 0"><strong>Numéro de commande:</strong> ${order.orderNumber}</p>
-                  <p style="margin:4px 0"><strong>Date:</strong> ${new Date(order.createdAt).toLocaleDateString('fr-FR', {
+                  <h3 style="margin:0 0 12px 0;color:#1a1a1a">${t('Détails de la commande')}</h3>
+                  <p style="margin:4px 0"><strong>${t('Numéro de commande')}:</strong> ${order.orderNumber}</p>
+                  <p style="margin:4px 0"><strong>${t('Date')}:</strong> ${formatDay(order.createdAt, {
                     year: 'numeric',
                     month: 'long',
                     day: 'numeric',
                     hour: '2-digit',
                     minute: '2-digit',
                   })}</p>
-                  ${reservationDateStr ? `<p style="margin:4px 0"><strong>Date de réservation:</strong> ${reservationDateStr}</p>` : ''}
-                  ${totalPeople ? `<p style="margin:4px 0"><strong>${quantityLabel}:</strong> ${totalPeople}</p>` : ''}
+                  ${reservationDateStr ? `<p style="margin:4px 0"><strong>${t('Date de réservation')}:</strong> ${reservationDateStr}</p>` : ''}
+                  ${totalPeople ? `<p style="margin:4px 0"><strong>${t(quantityLabel)}:</strong> ${totalPeople}</p>` : ''}
                 </div>
 
                 <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:20px 0">
-                  <h3 style="margin:0 0 12px 0;color:#1a1a1a">Vos informations de contact</h3>
-                  <p style="margin:4px 0"><strong>Email:</strong> ${email || '—'}</p>
-                  ${phone ? `<p style="margin:4px 0"><strong>Téléphone:</strong> ${phone}</p>` : ''}
+                  <h3 style="margin:0 0 12px 0;color:#1a1a1a">${t('Vos informations de contact')}</h3>
+                  <p style="margin:4px 0"><strong>${t('E-mail')}:</strong> ${email || '—'}</p>
+                  ${phone ? `<p style="margin:4px 0"><strong>${t('Téléphone')}:</strong> ${phone}</p>` : ''}
                 </div>
 
                 <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:20px 0">
-                  <h3 style="margin:0 0 12px 0;color:#1a1a1a">Articles commandés</h3>
+                  <h3 style="margin:0 0 12px 0;color:#1a1a1a">${t('Articles commandés')}</h3>
                   <pre style="white-space:pre-wrap;font-family:inherit;margin:0">${itemsList}</pre>
                 </div>
 
                 <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:16px;margin:20px 0">
                   <p style="margin:0;font-size:18px;font-weight:600;color:#166534">
-                    <strong>Total payé: ${orderTotal}${currencySymbol}</strong>
+                    <strong>${t('Total payé')}: ${orderTotal}${currencySymbol}</strong>
                   </p>
                 </div>
 
                 ${invoicePdfUrl ? `
                 <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:16px;margin:20px 0;text-align:center">
-                  <p style="margin:0 0 12px 0;color:#1e40af;font-weight:600">📄 Votre facture</p>
-                  <a href="${invoicePdfUrl}" style="display:inline-block;background:#2563eb;color:white;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:500">Télécharger la facture PDF</a>
-                  ${invoiceHostedUrl ? `<p style="margin:12px 0 0 0;font-size:12px"><a href="${invoiceHostedUrl}" style="color:#2563eb">Voir la facture en ligne</a></p>` : ''}
+                  <p style="margin:0 0 12px 0;color:#1e40af;font-weight:600">📄 ${t('Votre facture')}</p>
+                  <a href="${invoicePdfUrl}" style="display:inline-block;background:#2563eb;color:white;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:500">${t('Télécharger la facture PDF')}</a>
+                  ${invoiceHostedUrl ? `<p style="margin:12px 0 0 0;font-size:12px"><a href="${invoiceHostedUrl}" style="color:#2563eb">${t('Voir la facture en ligne')}</a></p>` : ''}
                 </div>
                 ` : ''}
 
-                <p style="margin-top:24px">Nous vous contacterons prochainement pour finaliser les détails de votre réservation.</p>
-                <p style="margin-top:16px">Cordialement,<br/><strong>Visit Makkah</strong></p>
+                <p style="margin-top:24px">${t('Nous vous contacterons prochainement pour finaliser les détails de votre réservation.')}</p>
+                <p style="margin-top:16px">${t('Cordialement,')}<br/><strong>Visit Makkah</strong></p>
                 
                 <p style="margin-top:24px;font-size:12px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:16px">
-                  Si vous avez des questions, n'hésitez pas à nous contacter à <a href="mailto:visitmakkah@visit-makkah.fr" style="color:#2563eb">visitmakkah@visit-makkah.fr</a>
+                  ${t("Si vous avez des questions, n'hésitez pas à nous contacter à")} <a href="mailto:visitmakkah@visit-makkah.fr" style="color:#2563eb">visitmakkah@visit-makkah.fr</a>
                 </p>
               </div>
             `
 
-            const textCustomer = `Confirmation de votre commande
+            const textCustomer = `${t('Confirmation de votre commande')}
 
-Bonjour${customerName ? ` ${customerName}` : ''},
+${t('Bonjour {name},', { name: customerName })}
 
-Nous avons bien reçu votre paiement. Votre commande a été confirmée.
+${t('Nous avons bien reçu votre paiement. Votre commande a été confirmée.')}
 
-Détails de la commande:
-- Numéro de commande: ${order.orderNumber}
-- Date: ${new Date(order.createdAt).toLocaleDateString('fr-FR')}
-${reservationDateStr ? `- Date de réservation: ${reservationDateStr}\n` : ''}
-${totalPeople ? `- ${quantityLabel}: ${totalPeople}\n` : ''}
+${t('Détails de la commande')}:
+- ${t('Numéro de commande')}: ${order.orderNumber}
+- ${t('Date')}: ${formatDay(order.createdAt, {})}
+${reservationDateStr ? `- ${t('Date de réservation')}: ${reservationDateStr}\n` : ''}
+${totalPeople ? `- ${t(quantityLabel)}: ${totalPeople}\n` : ''}
 
-Vos informations de contact:
-- Email: ${email || '—'}
-${phone ? `- Téléphone: ${phone}\n` : ''}
+${t('Vos informations de contact')}:
+- ${t('E-mail')}: ${email || '—'}
+${phone ? `- ${t('Téléphone')}: ${phone}\n` : ''}
 
-Articles commandés:
+${t('Articles commandés')}:
 ${itemsList}
 
-Total payé: ${orderTotal}${currencySymbol}
-${invoicePdfUrl ? `\nVotre facture: ${invoicePdfUrl}\n` : ''}
-Nous vous contacterons prochainement pour finaliser les détails de votre réservation.
+${t('Total payé')}: ${orderTotal}${currencySymbol}
+${invoicePdfUrl ? `\n${t('Votre facture')}: ${invoicePdfUrl}\n` : ''}
+${t('Nous vous contacterons prochainement pour finaliser les détails de votre réservation.')}
 
-Cordialement,
+${t('Cordialement,')}
 Visit Makkah
 
-Pour toute question: visitmakkah@visit-makkah.fr`
+${t('Pour toute question')}: visitmakkah@visit-makkah.fr`
 
             await sendMail({
               to: email,
-              subject: `Confirmation de commande ${order.orderNumber}`,
+              subject: `${t('Confirmation de commande')} ${order.orderNumber}`,
               html: htmlCustomer,
               text: textCustomer,
             })
@@ -476,7 +479,7 @@ Pour toute question: visitmakkah@visit-makkah.fr`
           const adminEmail = process.env.ADMIN_EMAIL || 'visitmakkah@visit-makkah.fr'
           console.log(`[webhooks/stripe] Sending admin notification email to ${adminEmail}`)
           const orderTotal = (order.totalAmount / 100).toFixed(2)
-          const currencySymbol = order.currency === 'EUR' ? '€' : order.currency
+          const currencySymbol = order.currency.toUpperCase() === 'EUR' ? '€' : order.currency
           const reservationDateStr = order.reservationDate
             ? new Date(order.reservationDate).toLocaleDateString('fr-FR', {
                 year: 'numeric',

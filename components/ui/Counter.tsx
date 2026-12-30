@@ -2,6 +2,7 @@
 
 import { Minus, Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useI18n } from "@/components/i18n/I18nProvider"
 import { useState, useEffect } from "react"
 
 type CounterProps = {
@@ -21,6 +22,7 @@ export default function Counter({
   min = 1,
   max = 1000
 }: CounterProps) {
+  const { t } = useI18n()
   const [inputValue, setInputValue] = useState<string>(value.toString())
 
   useEffect(() => {
@@ -90,7 +92,7 @@ export default function Counter({
             "flex h-6 w-6 items-center justify-center rounded-sm border border-input bg-background text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
             value <= min && "opacity-30"
           )}
-          aria-label="Diminuer"
+          aria-label={t("Diminuer")}
         >
           <Minus className="h-4 w-4" />
         </button>
@@ -113,7 +115,7 @@ export default function Counter({
             "flex h-6 w-6 items-center justify-center rounded-sm border border-input bg-background text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
             value >= max && "opacity-30"
           )}
-          aria-label="Augmenter"
+          aria-label={t("Augmenter")}
         >
           <Plus className="h-4 w-4" />
         </button>

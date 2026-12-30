@@ -5,7 +5,8 @@ import { TestimonialItem, useTestimonials } from "@/hooks/useTestimonials";
 import { SectionTitle } from "../../../ui/SectionTitle";
 import { TestimonialsRow } from "./testimonials-rows-1";
 import Loader from "@/components/ui/Loader";
-import Link from "next/link";
+import Link from "@/components/i18n/Link";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import { ArrowRight } from "lucide-react";
 
 
@@ -15,6 +16,7 @@ const sliceRows = (arr: TestimonialItem[]) => {
 }
 
 export const TestimonialSectionHorizontal = () => {
+  const { t } = useI18n()
   const { data, loading } = useTestimonials()
   const { first, second } = sliceRows(data ?? [])
   return (
@@ -38,7 +40,8 @@ export const TestimonialSectionHorizontal = () => {
           >
           </motion.div>
 
-          <div className="flex flex-col justify-center gap-6 mt-10 [mask-image:linear-gradient(to_right,transparent,black_25%,black_75%,transparent)] w-full overflow-hidden">
+          {/* Les avis restent dans leur langue d'origine, le français */}
+          <div lang="fr" dir="ltr" className="flex flex-col justify-center gap-6 mt-10 [mask-image:linear-gradient(to_right,transparent,black_25%,black_75%,transparent)] w-full overflow-hidden">
             <TestimonialsRow testimonials={first} duration={70} />
             <TestimonialsRow testimonials={second} className="hidden md:block" duration={76} />
           </div>
@@ -54,8 +57,8 @@ export const TestimonialSectionHorizontal = () => {
               href="/avis"
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-medium shadow-lg hover:shadow-xl"
             >
-              Voir tous les avis
-              <ArrowRight className="w-4 h-4" />
+              {t("Voir tous les avis")}
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </Link>
           </motion.div>
         </div>

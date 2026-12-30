@@ -1,8 +1,10 @@
+"use client";
+
 import { Fragment } from "react";
-import Link from "next/link";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import Link from "@/components/i18n/Link";
 import { Navbar } from "@/components/layout/navbar";
 import { SecondPart } from "@/components/layout/SecondPart";
-import { formatPrice } from "@/lib/pricing";
 import { getSadaqaContent } from "@/lib/sadaqa-content";
 import type { ProductDTO } from "@/types/product";
 import MotifFrame from "@/components/ui/MotifFrame";
@@ -11,9 +13,10 @@ import SadaqaHero from "./SadaqaHero";
 import SadaqaOrderForm from "./SadaqaOrderForm";
 
 const htmlClass =
-  "text-[15px] leading-relaxed [&_li]:mb-1 [&_p]:mb-4 [&_strong]:text-ink [&_ul]:mb-4 [&_ul]:list-outside! [&_ul]:list-disc [&_ul]:pl-5 [&>br]:hidden";
+  "text-[15px] leading-relaxed [&_li]:mb-1 [&_p]:mb-4 [&_strong]:text-ink [&_ul]:mb-4 [&_ul]:list-outside! [&_ul]:list-disc [&_ul]:ps-5 [&>br]:hidden";
 
 const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductDTO[] }) => {
+  const { t, html, price } = useI18n();
   const content = getSadaqaContent(product);
   const steps = [
     "Vous choisissez la quantité et la personne à qui vous dédiez votre sadaqa.",
@@ -28,7 +31,7 @@ const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductD
         label={content.label ?? "Sadaqa"}
         title={content.title}
         description={content.description ?? product.description ?? ""}
-        price={formatPrice(product.unitAmount)}
+        price={price(product.unitAmount)}
         unit={content.unit}
         image={content.image}
         imageAlt={content.imageAlt ?? content.title}
@@ -53,43 +56,43 @@ const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductD
             contains={content.contains}
           />
         ) : (
-          <Link href="/contact" className="block rounded-xl bg-primary p-6 text-center font-semibold text-primary-foreground">Nous contacter</Link>
+          <Link href="/contact" className="block rounded-xl bg-primary p-6 text-center font-semibold text-primary-foreground">{t("Nous contacter")}</Link>
         )}
         </div>
 
         <div className="mx-auto mt-12 grid max-w-5xl items-start gap-10 border-t border-stone-300 pt-10 md:mt-16 md:pt-14 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
             <div>
-              <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">La valeur de cette aumône</h2>
+              <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">{t("La valeur de cette aumône")}</h2>
               {content.value ? (
                 <>
                   <figure className="mt-5">
                     <blockquote className="font-display text-xl font-semibold leading-relaxed text-ink md:text-2xl md:leading-relaxed">
                       {/* ﷺ reste en graisse normale : en gras, il devient illisible */}
-                      {content.value.hadith.split("ﷺ").map((part, index) => (
+                      {t(content.value.hadith).split("ﷺ").map((part, index) => (
                         <Fragment key={index}>
                           {index > 0 && <span className="font-body font-normal">ﷺ</span>}
                           {part}
                         </Fragment>
                       ))}
                     </blockquote>
-                    <figcaption className="mt-3 text-sm text-stone-600">{content.value.source}</figcaption>
+                    <figcaption className="mt-3 text-sm text-stone-600">{t(content.value.source)}</figcaption>
                   </figure>
-                  <p className="mt-5 text-[15px] leading-relaxed md:text-base">{content.value.text}</p>
+                  <p className="mt-5 text-[15px] leading-relaxed md:text-base">{t(content.value.text)}</p>
                 </>
               ) : (
-                <div className={`mt-5 ${htmlClass}`} dangerouslySetInnerHTML={{ __html: product.longDescriptionHtml || "" }} />
+                <div className={`mt-5 ${htmlClass}`} dangerouslySetInnerHTML={{ __html: html(product.longDescriptionHtml || "") }} />
               )}
             </div>
 
             <div>
-              <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">Comment ça se passe</h2>
+              <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">{t("Comment ça se passe")}</h2>
               <ol className="mt-5 space-y-4">
                 {steps.map((step, index) => (
                   <li key={step} className="flex items-start gap-4">
                     <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-display text-sm font-bold text-white">
                       {index + 1}
                     </span>
-                    <span className="pt-1.5 text-[15px] leading-relaxed md:text-base">{step}</span>
+                    <span className="pt-1.5 text-[15px] leading-relaxed md:text-base">{t(step)}</span>
                   </li>
                 ))}
               </ol>
@@ -100,7 +103,7 @@ const SadaqaView = ({ product, others }: { product: ProductDTO; others: ProductD
       {others.length > 0 && (
         <section className="w-full bg-white px-5 py-12 font-body text-black md:px-16 md:py-16 xl:px-24">
           <div className="mx-auto max-w-6xl">
-            <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">Nos autres sadaqas</h2>
+            <h2 className="font-display text-2xl font-bold text-ink md:text-3xl">{t("Nos autres sadaqas")}</h2>
             <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {others.map((other) => (
                 <li key={other.id}><SadaqaCard product={other} /></li>

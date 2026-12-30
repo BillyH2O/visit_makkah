@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "@/components/i18n/I18nProvider";
+
 interface FaqItemProps {
   question: string;
   answer: string;
@@ -9,13 +11,14 @@ interface FaqItemProps {
 }
 
 export const FaqItem = ({ question, answer, index, openIndex, onClick }: FaqItemProps) => {
+  const { t } = useI18n();
   const isOpen = openIndex === index;
 
   return (
     <div className="w-full border-b border-stone-200 py-4 cursor-pointer" onClick={onClick}>
       <div className="flex items-center justify-between">
         <h3 className="text-base font-medium">
-          {question}
+          {t(question)}
         </h3>
         <svg 
           width="18" 
@@ -39,7 +42,7 @@ export const FaqItem = ({ question, answer, index, openIndex, onClick }: FaqItem
           isOpen ? "opacity-100 max-h-[900px] translate-y-0 pt-4" : "opacity-0 max-h-0 -translate-y-2"
         }`}
       >
-        {answer}
+        {t(answer)}
       </p>
     </div>
   );

@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useState } from 'react'
+import { useI18n } from '@/components/i18n/I18nProvider'
 
 export type ContactFormData = {
   lastName: string
@@ -14,6 +15,7 @@ export type ContactFormData = {
 export type ContactStatus = 'idle' | 'ok' | 'error'
 
 export function useContact() {
+  const { locale } = useI18n()
   const [sending, setSending] = useState(false)
   const [status, setStatus] = useState<ContactStatus>('idle')
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
@@ -39,6 +41,7 @@ export function useContact() {
           phone: data.phone,
           subject: data.subject || 'Contact site',
           message: data.message,
+          locale,
         }),
       })
 
@@ -57,7 +60,7 @@ export function useContact() {
     } finally {
       setSending(false)
     }
-  }, [])
+  }, [locale])
 
   return { sending, status, errorMsg, sendContact, reset }
 }

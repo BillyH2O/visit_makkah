@@ -1,7 +1,9 @@
 "use client"
 
 import { useState } from 'react'
-import Link from 'next/link'
+import { useI18n } from '@/components/i18n/I18nProvider'
+import Link from '@/components/i18n/Link'
+import { rich } from '@/components/i18n/rich'
 import { cn } from '@/lib/utils'
 import { useCheckout } from '@/hooks/useCheckout'
 import Button from '@/components/ui/MainButton'
@@ -24,6 +26,7 @@ type Props = {
 }
 
 export default function CheckoutButton({ productId, quantity = 1, peopleCount, reservationDate, className, label = 'Réserver', size = 'sm', variant = 'secondary', disabled, inline = false, tone }: Props) {
+  const { t } = useI18n()
   const { startCheckout, loading } = useCheckout()
   const [accepted, setAccepted] = useState(false)
 
@@ -44,14 +47,13 @@ export default function CheckoutButton({ productId, quantity = 1, peopleCount, r
           onChange={(e) => setAccepted(e.target.checked)}
         />
         <span>
-          J&apos;accepte les{' '}
-          <Link href={LEGAL_PATHS.cgv} target="_blank" className={cn('underline font-semibold', tone === 'dark' ? 'text-white' : 'text-black')}>
-            CGV
-          </Link>
+          {rich(t("J'accepte les {cgv}"), {
+            cgv: <Link href={LEGAL_PATHS.cgv} target="_blank" className={cn('underline font-semibold', tone === 'dark' ? 'text-white' : 'text-black')}>{t('CGV')}</Link>,
+          })}
         </span>
       </label>
       <Button
-        label={loading ? '...' : label}
+        label={loading ? '...' : t(label)}
         size={size}
         variant={variant}
         blur={true}

@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { i18nFor } from '@/lib/i18n/server'
 import { stripe } from '@/lib/stripe'
 import { calculateOrderAmounts } from '@/lib/pricing'
 import { MAX_SADAQA_QUANTITY, parseSadaqaDetails } from '@/lib/sadaqa'
@@ -63,7 +64,7 @@ function generateOrderNumber(): string {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}))
-    const { productId, quantity = 1, successUrl, cancelUrl, customerEmail, peopleCount, reservationDate, sadaqa } = body as {
+    const { productId, quantity = 1, successUrl, cancelUrl, customerEmail, peopleCount, reservationDate, sadaqa, locale: requestedLocale } = body as {
       productId?: string
       quantity?: number
       successUrl?: string
@@ -72,7 +73,9 @@ export async function POST(req: NextRequest) {
       peopleCount?: number
       reservationDate?: string
       sadaqa?: unknown
+      locale?: string
     }
+    const { locale, t, html, money, path } = i18nFor(requestedLocale)
 
     if (!productId) {
       return new Response('Missing productId', { status: 400 })
@@ -104,8 +107,8 @@ export async function POST(req: NextRequest) {
     }
 
     const baseUrl = getBaseUrl()
-    const success = successUrl || `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`
-    const cancel = cancelUrl || `${baseUrl}/checkout/cancel`
+    const success = successUrl || `${baseUrl}${path('/checkout/success')}?session_id={CHECKOUT_SESSION_ID}`
+    const cancel = cancelUrl || `${baseUrl}${path('/checkout/cancel')}`
 
     // Load deposit settings (global)
     // Logique de tarification :
@@ -207,6 +210,7 @@ export async function POST(req: NextRequest) {
         metadata: {
           peopleCount: groupSize,
           unit: unitLabelLong,
+          locale,
           ...(sadaqaDetails ? { sadaqa: sadaqaDetails } : {}),
         },
         reservationDate: parsedReservationDate && !isNaN(parsedReservationDate.getTime()) ? parsedReservationDate : null,
@@ -239,6 +243,8 @@ export async function POST(req: NextRequest) {
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
+      // Stripe n'a pas l'arabe : sa page s'affiche alors dans la langue du navigateur
+      locale: locale === 'ar' ? 'auto' : locale,
       customer_creation: 'always',
       phone_number_collection: { enabled: true },
       billing_address_collection: 'required',
@@ -249,13 +255,13 @@ export async function POST(req: NextRequest) {
       custom_fields: [
         {
           key: 'first_name',
-          label: { type: 'custom', custom: 'Prénom' },
+          label: { type: 'custom', custom: t('Prénom') },
           type: 'text',
           optional: false,
         },
         {
           key: 'last_name',
-          label: { type: 'custom', custom: 'Nom' },
+          label: { type: 'custom', custom: t('Nom') },
           type: 'text',
           optional: false,
         },
@@ -267,11 +273,11 @@ export async function POST(req: NextRequest) {
             currency: defaultPrice.currency,
             unit_amount: baseUnitAmountDeposit,
             product_data: {
-              name: periodName ? `${product.name} (${periodName})` : product.name,
+              name: periodName ? `${t(product.name)} (${t(periodName)})` : t(product.name),
               description: (() => {
-                const baseDesc = stripHtmlTags(product.description || '')
+                const baseDesc = stripHtmlTags(html(product.description || ''))
                 const depositText = depositFactor < 1 
-                  ? `\n\n* Paiement de ${depositPercent}% d'acompte. Le reste sera à payer sur place.`
+                  ? `\n\n* ${t("Paiement de {percent} % d'acompte. Le reste sera à payer sur place.", { percent: depositPercent })}`
                   : ''
                 const fullDesc = baseDesc + depositText
                 return fullDesc.trim() || undefined
@@ -288,13 +294,13 @@ export async function POST(req: NextRequest) {
                     currency: defaultPrice.currency,
                     unit_amount: extraUnitAmountDeposit,
                     product_data: {
-                      name: `Supplément ${unitLabelLong.toLowerCase()}`,
+                      name: t(`Supplément ${unitLabelLong.toLowerCase()}`),
                       description: (() => {
                         const baseDesc = includedPeople > 0
-                          ? `Inclus: ${includedPeople} ${unitLabelShort} × ${(applicableUnitAmount / 100).toFixed(0)}€ | Supplément: ${extraUnits} ${unitLabelShort} × ${(extraPerPersonCents / 100).toFixed(0)}€`
-                          : `${extraUnits} x ${(extraPerPersonCents / 100).toFixed(0)}€`
+                          ? `${t('Inclus')} : ${includedPeople} ${t(unitLabelShort)} × ${money(Math.round(applicableUnitAmount / 100))} | ${t('Supplément')} : ${extraUnits} ${t(unitLabelShort)} × ${money(Math.round(extraPerPersonCents / 100))}`
+                          : `${extraUnits} x ${money(Math.round(extraPerPersonCents / 100))}`
                         const depositText = depositFactor < 1 
-                          ? `\n\n* Paiement de ${depositPercent}% d'acompte. Le reste sera à payer sur place.`
+                          ? `\n\n* ${t("Paiement de {percent} % d'acompte. Le reste sera à payer sur place.", { percent: depositPercent })}`
                           : ''
                         return baseDesc + depositText
                       })(),
@@ -314,6 +320,7 @@ export async function POST(req: NextRequest) {
         peopleCount: String(groupSize), 
         depositFactor: String(depositFactor),
         categoryCode: categoryCode || '',
+        locale,
       },
       customer_email: customerEmail || undefined,
     })

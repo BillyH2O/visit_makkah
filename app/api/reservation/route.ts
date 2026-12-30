@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { NextRequest } from 'next/server'
 import type { OrderMetadata } from '@/lib/follow-up'
 import { escapeHtml } from '@/lib/html'
+import { i18nFor } from '@/lib/i18n/server'
 import { sendMail } from '@/lib/mail'
 import { calculatePrice } from '@/lib/pricing'
 import { prisma } from '@/lib/prisma'
@@ -13,11 +14,11 @@ export const runtime = 'nodejs'
 const clean = (value: unknown, max = 200) =>
   typeof value === 'string' ? value.replace(/[\r\n]+/g, ' ').trim().slice(0, max) : ''
 
-const toHtml = (intro: string[], rows: [string, string][], outro: string[] = []) => `
-  <div style="font-family:system-ui,Arial,sans-serif;font-size:14px;line-height:1.5">
+const toHtml = (intro: string[], rows: [string, string][], outro: string[] = [], dir = 'ltr') => `
+  <div dir="${dir}" style="font-family:system-ui,Arial,sans-serif;font-size:14px;line-height:1.5">
     ${intro.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}
     <table style="border-collapse:collapse">
-      ${rows.map(([label, value]) => `<tr><td style="padding:4px 16px 4px 0"><strong>${escapeHtml(label)}</strong></td><td style="padding:4px 0">${escapeHtml(value)}</td></tr>`).join('')}
+      ${rows.map(([label, value]) => `<tr><td style="padding:4px 0;padding-inline-end:16px"><strong>${escapeHtml(label)}</strong></td><td style="padding:4px 0">${escapeHtml(value)}</td></tr>`).join('')}
     </table>
     ${outro.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}
   </div>`
@@ -34,6 +35,8 @@ export async function POST(req: NextRequest) {
     const email = clean(body?.email)
     const date = clean(body?.date, 10)
     const people = Number(body?.peopleCount)
+    // Langue du client, pour son e-mail ; ceux de l'équipe restent en français
+    const { locale, dir, t, money, date: formatDay } = i18nFor(body?.locale)
 
     if (
       !productId || !name || phone.replace(/\D/g, '').length < 8 ||
@@ -98,6 +101,7 @@ export async function POST(req: NextRequest) {
           reservationDate: needsDate(categoryCode) ? validDay : null,
           metadata: {
             source: 'form',
+            locale,
             name,
             peopleCount: people,
             unit: byVehicle ? 'Véhicules' : 'Personnes',
@@ -142,13 +146,22 @@ export async function POST(req: NextRequest) {
 
     // La demande est déjà arrivée : un accusé de réception en échec ne doit pas la faire renvoyer
     try {
-      const intro = [`Bonjour ${name},`, 'Nous avons bien reçu votre demande de réservation. Nous vous répondrons rapidement par WhatsApp ou par e-mail.']
-      const outro = ['Cordialement,', 'Visit Makkah']
+      const intro = [
+        t('Bonjour {name},', { name }),
+        t('Nous avons bien reçu votre demande de réservation. Nous vous répondrons rapidement par WhatsApp ou par e-mail.'),
+      ]
+      const outro = [t('Cordialement,'), 'Visit Makkah']
+      const translated: Record<string, string> = {
+        Formule: t(product.detailTitle || product.name),
+        'Date souhaitée': validDay ? formatDay(validDay, { dateStyle: 'full', timeZone: 'UTC' }) : '',
+        'Montant total': price != null ? money(Math.round(price)) : t('Sur devis'),
+      }
+      const customerRows = rows.map(([label, value]): [string, string] => [t(label === 'Nom' ? 'Nom complet' : label), translated[label] ?? value])
       await sendMail({
         to: email,
-        subject: 'Votre demande de réservation – Visit Makkah',
-        html: toHtml(intro, rows, outro),
-        text: toText(intro, rows, outro),
+        subject: t('Votre demande de réservation – Visit Makkah'),
+        html: toHtml(intro, customerRows, outro, dir),
+        text: toText(intro, customerRows, outro),
       })
     } catch {}
 

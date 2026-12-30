@@ -29,6 +29,8 @@ export type OrderMetadata = {
   /** Unité du nombre : personnes, véhicules ou quantité */
   unit?: string
   followUp?: FollowUp
+  /** Langue du site au moment de la demande */
+  locale?: string
   sadaqa?: unknown
 }
 

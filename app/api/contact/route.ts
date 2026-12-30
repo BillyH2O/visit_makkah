@@ -1,5 +1,6 @@
  import { NextRequest } from 'next/server'
 import { escapeHtml } from '@/lib/html'
+import { i18nFor } from '@/lib/i18n/server'
 import { sendMail } from '@/lib/mail'
 
 export const runtime = 'nodejs'
@@ -10,6 +11,7 @@ type ContactPayload = {
   phone?: string
   subject?: string
   message?: string
+  locale?: string
 }
                                                                                                                                     
 function sanitize(input?: string) {
@@ -53,22 +55,24 @@ export async function POST(req: NextRequest) {
     })
 
     if (email) {
+      const { t, dir } = i18nFor(body.locale)
+      const hello = name ? t('Bonjour {name},', { name }) : t('Bonjour,')
       const htmlUser = `
-        <div style="font-family:system-ui,Arial,sans-serif;font-size:14px;line-height:1.5">
-          <p>Bonjour${name ? ` ${escapeHtml(name)}` : ''},</p>
-          <p>Nous avons bien reçu votre message et vous répondrons dans les plus brefs délais.</p>
-          <p style="margin-top:12px;opacity:0.8">Copie de votre message:</p>
-          <blockquote style="margin:8px 0;padding-left:12px;border-left:3px solid #e5e7eb">
+        <div dir="${dir}" style="font-family:system-ui,Arial,sans-serif;font-size:14px;line-height:1.5">
+          <p>${escapeHtml(hello)}</p>
+          <p>${t('Nous avons bien reçu votre message et vous répondrons dans les plus brefs délais.')}</p>
+          <p style="margin-top:12px;opacity:0.8">${t('Copie de votre message :')}</p>
+          <blockquote style="margin:8px 0;padding-inline-start:12px;border-inline-start:3px solid #e5e7eb">
             <pre style="white-space:pre-wrap;font-family:inherit">${escapeHtml(message)}</pre>
           </blockquote>
-          <p style="margin-top:16px">Cordialement,<br/>Visit Makkah</p>
+          <p style="margin-top:16px">${t('Cordialement,')}<br/>Visit Makkah</p>
         </div>
       `
       await sendMail({
         to: email,
-        subject: 'Nous avons bien reçu votre message',
+        subject: t('Nous avons bien reçu votre message'),
         html: htmlUser,
-        text: `Nous avons bien reçu votre message:\n\n${message}`,
+        text: `${t('Nous avons bien reçu votre message')} :\n\n${message}`,
       })
     }
 

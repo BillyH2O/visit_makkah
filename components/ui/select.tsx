@@ -2,9 +2,13 @@ import * as React from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
 import { Check, ChevronDown, ChevronUp } from "lucide-react"
 
+import { useI18n } from "@/components/i18n/I18nProvider"
 import { cn } from "@/lib/utils"
 
-const Select = SelectPrimitive.Root
+/** Radix a besoin du sens de lecture : il ne le lit pas dans la page */
+const Select = (props: React.ComponentProps<typeof SelectPrimitive.Root>) => (
+  <SelectPrimitive.Root dir={useI18n().dir} {...props} />
+)
 
 const SelectGroup = SelectPrimitive.Group
 
@@ -17,7 +21,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-10 w-full items-center justify-between gap-3 rounded-lg border border-input bg-background px-4 py-2 text-left text-sm transition-colors data-[state=open]:border-primary ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
+      "flex h-10 w-full items-center justify-between gap-3 rounded-lg border border-input bg-background px-4 py-2 text-start text-sm transition-colors data-[state=open]:border-primary ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
       className
     )}
     {...props}
@@ -120,12 +124,12 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-pointer select-none items-center rounded-lg py-2.5 pl-3 pr-9 text-sm leading-snug outline-none transition-colors focus:bg-primary/15 data-[state=checked]:bg-primary/10 data-[state=checked]:font-medium data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full cursor-pointer select-none items-center rounded-lg py-2.5 ps-3 pe-9 text-sm leading-snug outline-none transition-colors focus:bg-primary/15 data-[state=checked]:bg-primary/10 data-[state=checked]:font-medium data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     {...props}
   >
-    <span className="absolute right-3 flex h-4 w-4 text-primary items-center justify-center">
+    <span className="absolute end-3 flex h-4 w-4 text-primary items-center justify-center">
       <SelectPrimitive.ItemIndicator>
         <Check className="h-4 w-4" />
       </SelectPrimitive.ItemIndicator>

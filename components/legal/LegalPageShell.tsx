@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
-import Link from 'next/link'
+import Link from '@/components/i18n/Link'
 import { Navbar } from '@/components/layout/navbar'
 import { Footer } from '@/components/layout/footer'
 import MotifFrame from '@/components/ui/MotifFrame'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import type { I18n } from '@/lib/i18n/translate'
 import { COMPANY } from '@/lib/legal/company'
 
 export function LegalPageShell({
@@ -50,6 +51,11 @@ export function LegalLink({ href, children }: { href: string; children: ReactNod
   )
 }
 
-export function LegalUpdated() {
-  return <p className="text-sm text-gray-500 pt-4 border-t border-gray-200">Dernière mise à jour : {COMPANY.lastUpdated}</p>
+export function LegalUpdated({ i18n: { t, locale } }: { i18n: I18n }) {
+  return (
+    <p className="text-sm text-gray-500 pt-4 border-t border-gray-200">
+      {t('Dernière mise à jour')} : {t(COMPANY.lastUpdated)}
+      {locale !== 'fr' && <span className="block pt-2">{t('Cette page est traduite du français. En cas de différence, la version française fait foi.')}</span>}
+    </p>
+  )
 }

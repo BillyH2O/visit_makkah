@@ -2,7 +2,9 @@
 
 import { MenuIcon } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/i18n/Link";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import {
@@ -38,31 +40,35 @@ const WhatsAppLink = ({ className = "" }: { className?: string }) => (
   </a>
 );
 
-export const Navbar = () => (
-  <header className="fixed left-0 right-0 top-0 z-50 h-20 w-full bg-white px-4 font-body shadow-sm md:px-10">
-    <nav className="mx-auto flex h-full max-w-7xl items-center justify-between gap-6">
+export const Navbar = () => {
+  const { t } = useI18n();
+  return (
+  <header className="fixed inset-x-0 top-0 z-50 h-20 w-full bg-white px-4 font-body shadow-sm md:px-10">
+    <nav className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 xl:gap-6">
       <Link href={navbarData.logo.href} className="shrink-0">
         <Logo />
       </Link>
 
-      <ul className="hidden items-center gap-4 lg:flex xl:gap-7">
+      <ul className="hidden items-center gap-3 lg:flex min-[1100px]:gap-4 xl:gap-7">
         {navbarData.menuItems.map((item) => (
           <li key={item.label}>
             <Link
               href={item.href}
-              className="text-[15px] font-medium text-black transition-colors hover:text-primary"
+              className="whitespace-nowrap text-[14px] font-medium text-black transition-colors hover:text-primary min-[1100px]:text-[15px]"
             >
-              {item.label}
+              {t(item.label)}
             </Link>
           </li>
         ))}
       </ul>
 
+      <div className="flex shrink-0 items-center gap-2">
+      <LanguageSwitcher />
       <WhatsAppLink className="hidden lg:inline-flex" />
 
       <Sheet>
         <SheetTrigger asChild className="lg:hidden">
-          <Button variant="outline" size="icon" aria-label="Ouvrir le menu">
+          <Button variant="outline" size="icon" className="h-11 w-11" aria-label={t("Ouvrir le menu")}>
             <MenuIcon className="h-4 w-4" />
           </Button>
         </SheetTrigger>
@@ -76,7 +82,7 @@ export const Navbar = () => (
             {navbarData.menuItems.map((item) => (
               <SheetClose asChild key={item.label}>
                 <Link href={item.href} className="font-medium text-black">
-                  {item.label}
+                  {t(item.label)}
                 </Link>
               </SheetClose>
             ))}
@@ -84,6 +90,8 @@ export const Navbar = () => (
           </div>
         </SheetContent>
       </Sheet>
+      </div>
     </nav>
   </header>
-);
+  );
+};

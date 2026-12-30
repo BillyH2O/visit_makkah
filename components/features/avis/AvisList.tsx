@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import type { TestimonialItem } from "@/data/testimonials";
 import { cn } from "@/lib/utils";
 
@@ -8,12 +9,13 @@ const STEP = 9;
 const LONG_TEXT = 260;
 
 const AvisCard = ({ text, name }: TestimonialItem) => {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const isLong = text.length > LONG_TEXT;
   return (
     <figure data-open={open || undefined} className="flex h-full flex-col rounded-xl border border-stone-200 bg-white p-5">
       <span aria-hidden className="h-6 font-display text-5xl font-bold leading-none text-primary">“</span>
-      <blockquote className={cn("mt-3 whitespace-pre-line text-[15px] leading-relaxed text-black", isLong && !open && "line-clamp-6")}>
+      <blockquote lang="fr" dir="ltr" className={cn("mt-3 whitespace-pre-line text-[15px] leading-relaxed text-black", isLong && !open && "line-clamp-6")}>
         {text.replace(/\n{2,}/g, "\n").trim()}
       </blockquote>
       {isLong && (
@@ -23,8 +25,8 @@ const AvisCard = ({ text, name }: TestimonialItem) => {
           onClick={() => setOpen(!open)}
           className="mt-2 cursor-pointer self-start text-sm font-semibold text-ink underline underline-offset-4"
         >
-          {open ? "Réduire" : "Lire la suite"}
-          <span className="sr-only"> de l&apos;avis de {name}</span>
+          {t(open ? "Réduire" : "Lire la suite")}
+          <span className="sr-only">{` ${t("de l'avis de {name}", { name })}`}</span>
         </button>
       )}
       <figcaption className="mt-auto pt-4 font-semibold text-ink">{name}</figcaption>
@@ -33,6 +35,7 @@ const AvisCard = ({ text, name }: TestimonialItem) => {
 };
 
 const AvisList = ({ items }: { items: TestimonialItem[] }) => {
+  const { t } = useI18n();
   const [shown, setShown] = useState(STEP);
   return (
     <>
@@ -50,7 +53,7 @@ const AvisList = ({ items }: { items: TestimonialItem[] }) => {
           onClick={() => setShown(shown + STEP)}
           className="mx-auto flex h-12 cursor-pointer items-center rounded-lg border-2 border-ink bg-white px-6 text-[15px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
         >
-          Voir plus d&apos;avis ({items.length - shown})
+          {t("Voir plus d'avis")} ({items.length - shown})
         </button>
       )}
     </>

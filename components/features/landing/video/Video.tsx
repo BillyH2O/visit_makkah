@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import { useI18n } from '@/components/i18n/I18nProvider';
+import Link from '@/components/i18n/Link';
 import { aboutData } from '@/data/features/landing/about';
 
 const DEFAULT_VIDEO = 'https://www.youtube.com/watch?v=V1RPi2MYptM';
@@ -12,6 +13,7 @@ const getYoutubeId = (src: string) =>
 
 /** Qui nous sommes, à côté de la vidéo de présentation, à taille fixe. L'adresse se règle dans l'administration. */
 export const VideoSection = () => {
+  const { t, html } = useI18n();
   const [src, setSrc] = useState<string | null>(null);
 
   useEffect(() => {
@@ -39,14 +41,14 @@ export const VideoSection = () => {
       <div className="absolute inset-0 bg-ink/80" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
       <div>
-        <h2 className="font-display text-3xl font-bold leading-tight md:text-[2.5rem]">{aboutData.title}</h2>
+        <h2 className="font-display text-3xl font-bold leading-tight md:text-[2.5rem]">{t(aboutData.title)}</h2>
         <div className="mt-5 space-y-4 text-base leading-relaxed text-white/90 md:text-lg [&_strong]:text-white">
           {aboutData.content.map(({ text }) => (
-            <p key={text} dangerouslySetInnerHTML={{ __html: text }} />
+            <p key={text} dangerouslySetInnerHTML={{ __html: html(text) }} />
           ))}
         </div>
         <Link href="/contact" className="mt-7 inline-flex h-12 items-center rounded-lg bg-primary px-6 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary/85">
-          Nous contacter
+          {t("Nous contacter")}
         </Link>
       </div>
       {/* Cadre vertical : les vidéos de la chaîne sont au format 9:16 */}
@@ -54,7 +56,7 @@ export const VideoSection = () => {
         {youtubeId ? (
           <iframe
             src={`https://www.youtube.com/embed/${youtubeId}?rel=0`}
-            title="Vidéo de présentation VisitMakkah"
+            title={t("Vidéo de présentation VisitMakkah")}
             className="h-full w-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

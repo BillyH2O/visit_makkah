@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from 'react'
+import { useI18n } from '@/components/i18n/I18nProvider'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { fieldClass, labelClass, selectClass } from '@/lib/form-styles'
 import { cn } from '@/lib/utils'
@@ -15,6 +16,7 @@ type Eligibility = {
 }
 
 export default function EligibilitySimulator({ id }: { id: string }) {
+  const { t } = useI18n()
   const [nationality, setNationality] = useState<Nationality>('France')
   const [age, setAge] = useState('30')
   const [isMuslim, setIsMuslim] = useState<boolean>(true)
@@ -67,45 +69,45 @@ export default function EligibilitySimulator({ id }: { id: string }) {
     <div id={id} className="grid w-full max-w-5xl scroll-mt-28 items-start gap-5 font-body lg:grid-cols-[1.35fr_1fr]">
       <div className="grid gap-4 rounded-xl bg-white p-6 sm:grid-cols-2 md:p-8">
         <div>
-          <label htmlFor="visa-nationalite" className={labelClass}>Nationalité</label>
+          <label htmlFor="visa-nationalite" className={labelClass}>{t('Nationalité')}</label>
           <Select value={nationality} onValueChange={(value) => { if (value) setNationality(value as Nationality) }}>
             <SelectTrigger id="visa-nationalite" className={selectClass}><SelectValue /></SelectTrigger>
             <SelectContent>
-              {NATIONALITIES.map((option) => <SelectItem key={option} value={option}>{option}</SelectItem>)}
+              {NATIONALITIES.map((option) => <SelectItem key={option} value={option}>{t(option)}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
         <div>
-          <label htmlFor="visa-age" className={labelClass}>Âge</label>
+          <label htmlFor="visa-age" className={labelClass}>{t('Âge')}</label>
           <input id="visa-age" type="number" inputMode="numeric" min={0} max={120} value={age} onChange={(e) => setAge(e.target.value)} className={fieldClass} />
         </div>
         <div className="space-y-2.5 sm:col-span-2">
           {checks.map(({ label, checked, onChange }) => (
             <label key={label} className="flex cursor-pointer items-start gap-3 rounded-lg border border-stone-300 px-4 py-3 text-[15px] has-checked:border-ink">
               <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-ink" />
-              {label}
+              {t(label)}
             </label>
           ))}
         </div>
       </div>
 
       <aside aria-live="polite" className="rounded-xl bg-ink p-6 text-white md:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-primary">Votre résultat</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">{t('Votre résultat')}</p>
         <ul className="mt-4 divide-y divide-white/20">
           {visas.map(({ title, status }) => (
             <li key={title} className="py-4 first:pt-0">
               <div className="flex items-start justify-between gap-4">
-                <span className="font-semibold leading-snug">{title}</span>
+                <span className="font-semibold leading-snug">{t(title)}</span>
                 <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold", status.eligible ? "bg-green-100 text-green-900" : "bg-white/15 text-white")}>
-                  {status.label}
+                  {t(status.label)}
                 </span>
               </div>
-              {!status.eligible && status.note && <p className="mt-1.5 text-sm leading-relaxed text-white/80">{status.note}</p>}
+              {!status.eligible && status.note && <p className="mt-1.5 text-sm leading-relaxed text-white/80">{t(status.note)}</p>}
             </li>
           ))}
         </ul>
         <p className="border-t border-white/20 pt-4 text-xs leading-relaxed text-white/80">
-          Résultat indicatif : les règles peuvent changer selon l&apos;administration saoudienne.
+          {t("Résultat indicatif : les règles peuvent changer selon l'administration saoudienne.")}
         </p>
       </aside>
     </div>

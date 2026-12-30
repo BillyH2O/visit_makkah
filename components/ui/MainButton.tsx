@@ -1,7 +1,7 @@
 "use client"
 
 import React from 'react'
-import Link from 'next/link'
+import Link from '@/components/i18n/Link'
 import { cn } from '@/lib/utils'
 
 type ButtonVariant = 'primary' | 'neutral' | 'secondary'

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import CardDescription from "@/components/features/formules/CardDescription";
 import Button from "@/components/ui/MainButton";
 import { DatePicker } from "@/components/ui/DatePicker";
@@ -25,6 +26,7 @@ type Props = { product: ProductDTO; featured?: boolean; className?: string };
 
 /** Carte commune aux formules, aux services et aux visas */
 const FormuleCard = ({ product, featured = false, className }: Props) => {
+  const { t, html, money } = useI18n();
   const [peopleCount, setPeopleCount] = useState<number | undefined>(undefined);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const withDate = needsDate(product.categoryCode);
@@ -46,7 +48,7 @@ const FormuleCard = ({ product, featured = false, className }: Props) => {
   const availableDates = useMemo(() => availability?.availableDates.map(parseLocalDate) ?? [], [availability]);
   const unavailableDates = useMemo(() => availability?.unavailableDates.map(parseLocalDate) ?? [], [availability]);
 
-  const title = product.detailTitle || product.name;
+  const title = t(product.detailTitle || product.name);
   const photo = getFormuleImage(product.slug);
   const byVehicle = isTransport(product);
   // Même règle que le paiement : un visa se règle en entier
@@ -66,14 +68,14 @@ const FormuleCard = ({ product, featured = false, className }: Props) => {
         <div className="grid h-full grid-cols-2 grid-rows-2 gap-1">
           {premiumImages.map((image, index) => (
             <div key={image.src} className={cn("relative", index === 0 && "row-span-2")}>
-              <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1280px) 150px, 50vw" className={cn("object-cover", image.className)} />
+              <Image src={image.src} alt={t(image.alt)} fill sizes="(min-width: 1280px) 150px, 50vw" className={cn("object-cover", image.className)} />
             </div>
           ))}
         </div>
       ) : (
         <Image
           src={photo?.src || product.imageUrl || "/images/placeholder.png"}
-          alt={photo?.alt || title}
+          alt={photo ? t(photo.alt) : title}
           width={600}
           height={420}
           className={cn("h-full w-full object-cover", photo ? photo.className : metadata?.imageClassName)}
@@ -82,22 +84,22 @@ const FormuleCard = ({ product, featured = false, className }: Props) => {
       </div>
       <div className="flex flex-1 flex-col p-4 sm:p-5">
       <h2 className="font-display text-xl font-bold leading-snug text-ink">{title}</h2>
-      <CardDescription html={product.longDescriptionHtml || ""} title={title} />
+      <CardDescription html={html(product.longDescriptionHtml || "")} title={title} />
 
       <div className="mt-4 flex flex-wrap items-baseline gap-2">
         <span className="font-display text-3xl font-bold text-primary">
-          {price != null ? `${price}€` : "Sur devis"}
+          {price != null ? money(price) : t("Sur devis")}
         </span>
         {price != null && oldPrice != null && oldPrice > price && (
-          <span className="text-lg text-stone-500 line-through">{oldPrice}€</span>
+          <span className="text-lg text-stone-500 line-through">{money(oldPrice)}</span>
         )}
       </div>
       <div className={cn("mt-1 text-xs leading-relaxed text-stone-600", withDate && "min-h-5")}>
-        {priceData?.periodName && <p className="font-medium text-ink">Prix {priceData.periodName}</p>}
+        {priceData?.periodName && <p className="font-medium text-ink">{t("Prix {period}", { period: t(priceData.periodName) })}</p>}
         {extraPerPersonCents > 0 && includedPeople > 0 && (
-          <p>+{Math.round(extraPerPersonCents / 100)}€ par personne supplémentaire</p>
+          <p>{t("+{price} par personne supplémentaire", { price: money(Math.round(extraPerPersonCents / 100)) })}</p>
         )}
-        {withDeposit && price != null && <p>Acompte de {depositPercent} %, le reste à payer sur place.</p>}
+        {withDeposit && price != null && <p>{t("Acompte de {percent} %, le reste à payer sur place.", { percent: depositPercent })}</p>}
       </div>
 
       <div className="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-2">
@@ -122,7 +124,7 @@ const FormuleCard = ({ product, featured = false, className }: Props) => {
           triggerClassName="w-full! h-11! px-3"
         />
         <Button
-          label={price != null ? "Réserver" : "Demander un devis"}
+          label={t(price != null ? "Réserver" : "Demander un devis")}
           variant="primary"
           size="sm"
           href={reservationHref(product.id, { date: selectedDate, people: peopleCount })}

@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useState } from 'react'
+import { useI18n } from '@/components/i18n/I18nProvider'
 import type { SadaqaDetails } from '@/lib/sadaqa'
 
 export type StartCheckoutOptions = {
@@ -14,6 +15,7 @@ export type StartCheckoutOptions = {
 }
 
 export function useCheckout() {
+  const { locale } = useI18n()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -25,7 +27,7 @@ export function useCheckout() {
       const res = await fetch('/api/checkout/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId, ...opts }),
+        body: JSON.stringify({ productId, locale, ...opts }),
       })
       if (!res.ok) {
         const text = await res.text()
@@ -43,7 +45,7 @@ export function useCheckout() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [locale])
 
   return { startCheckout, loading, error }
 }

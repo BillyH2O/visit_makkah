@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { 
   Users, 
@@ -56,6 +57,7 @@ const stats: StatItem[] = [
 ];
 
 export const WhyUs = ({ from = "#FFFFFF" }: { from?: string }) => {
+  const { t } = useI18n();
   return (
     <section className="w-full py-14 md:py-20" style={{ background: `linear-gradient(to bottom, ${from}, #F7F5F1 320px)` }}>
       <div className="relative z-10 w-full max-w-7xl mx-auto px-5 md:px-16 xl:px-24 2xl:px-0">
@@ -72,9 +74,9 @@ export const WhyUs = ({ from = "#FFFFFF" }: { from?: string }) => {
               return (
                 <div key={index} className="flex flex-col rounded-xl bg-white p-4 sm:p-6">
                   <Icon className="h-6 w-6 text-primary" />
-                  <p className="mt-3 break-words font-display text-xl font-bold leading-tight text-ink sm:text-3xl">{stat.value}</p>
-                  <h3 className="mt-1.5 text-sm font-semibold text-black sm:text-base">{stat.title}</h3>
-                  {stat.description && <p className="mt-0.5 text-sm text-stone-600">{stat.description}</p>}
+                  <p className="mt-3 break-words font-display text-xl font-bold leading-tight text-ink sm:text-3xl"><bdi>{t(stat.value)}</bdi></p>
+                  <h3 className="mt-1.5 text-sm font-semibold text-black sm:text-base">{t(stat.title)}</h3>
+                  {stat.description && <p className="mt-0.5 text-sm text-stone-600">{t(stat.description)}</p>}
                 </div>
               );
             })}

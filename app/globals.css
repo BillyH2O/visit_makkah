@@ -203,3 +203,13 @@ body {
 html.cookie-banner-visible .whatsapp-float {
   display: none;
 }
+
+/* Arabe : une police qui a ces lettres, et jamais d'espace entre elles, car elles sont liées */
+html[lang='ar'] body {
+  --font-lexend: var(--font-arabic);
+  --font-inter: var(--font-arabic);
+  --font-montserrat: var(--font-arabic);
+}
+html[lang='ar'] * {
+  letter-spacing: 0 !important;
+}

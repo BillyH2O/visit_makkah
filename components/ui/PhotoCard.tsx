@@ -1,6 +1,8 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
-import { formatPrice } from "@/lib/pricing";
+import { useI18n } from "@/components/i18n/I18nProvider";
+import Link from "@/components/i18n/Link";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -18,7 +20,9 @@ type Props = {
 };
 
 /** Carte photo commune à l'accueil et aux sadaqas */
-const PhotoCard = ({ href, image, imageAlt = "", imageClassName, title, text, price, oldPrice, priceLabel, className }: Props) => (
+const PhotoCard = ({ href, image, imageAlt = "", imageClassName, title, text, price, oldPrice, priceLabel, className }: Props) => {
+  const { t, price: format } = useI18n();
+  return (
   <Link
     href={href}
     className={cn(
@@ -29,29 +33,30 @@ const PhotoCard = ({ href, image, imageAlt = "", imageClassName, title, text, pr
     <span className="relative block aspect-[10/7] overflow-hidden">
       <Image
         src={image}
-        alt={imageAlt}
+        alt={t(imageAlt)}
         fill
         sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
         className={cn("object-cover transition-transform duration-300 group-hover:scale-105", imageClassName)}
       />
     </span>
     <span className="flex flex-1 flex-col p-4 sm:p-5">
-      <span className="font-display text-base font-bold leading-snug text-ink sm:text-lg">{title}</span>
-      {text && <span className="mt-1.5 text-sm leading-relaxed text-stone-600">{text}</span>}
+      <span className="font-display text-base font-bold leading-snug text-ink sm:text-lg">{t(title)}</span>
+      {text && <span className="mt-1.5 text-sm leading-relaxed text-stone-600">{t(text)}</span>}
       <span className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-2 pt-4">
         <span>
-          {priceLabel && price != null && <span className="block text-xs text-stone-600">{priceLabel}</span>}
-          <span className="font-display text-xl font-bold text-primary sm:text-2xl">{formatPrice(price)}</span>
+          {priceLabel && price != null && <span className="block text-xs text-stone-600">{t(priceLabel)}</span>}
+          <span className="font-display text-xl font-bold text-primary sm:text-2xl">{format(price)}</span>
           {price != null && oldPrice != null && oldPrice > price && (
-            <span className="ml-2 text-sm text-stone-500 line-through">{formatPrice(oldPrice)}</span>
+            <span className="ms-2 text-sm text-stone-500 line-through">{format(oldPrice)}</span>
           )}
         </span>
         <span className="text-sm font-semibold">
-          Découvrir <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
+          {t("Découvrir")} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1">→</span>
         </span>
       </span>
     </span>
   </Link>
-);
+  );
+};
 
 export default PhotoCard;
