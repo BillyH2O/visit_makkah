@@ -1,6 +1,4 @@
-import { CtaSection } from "../features/landing/CtaSection"
 import FaqSection from "../features/landing/faq/FaqSection"
-import { GallerySection } from "../features/landing/gallery/GallerySection"
 import { UpsellSection } from "../features/landing/upsell/UpsellSection"
 import { Footer } from "./footer"
 import { WhyUs } from "../features/landing/WhyUs"
@@ -23,8 +21,6 @@ export const SecondPart = () => {
         </div>  
         <div className="bg-[#000904] relative w-full h-full">
             <section className="w-full mx-auto max-w-7xl px-4 sm:px-12 xl:px-32 2xl:px-0 py-12 lg:py-32 flex flex-col items-center justify-center gap-64 relative z-20">
-                <GallerySection />
-                <CtaSection />
                 <UpsellSection />
             </section>
         </div>
