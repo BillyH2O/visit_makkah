@@ -4,6 +4,7 @@ import { useI18n } from "@/components/i18n/I18nProvider";
 import CardDescription from "@/components/features/formules/CardDescription";
 import Button from "@/components/ui/MainButton";
 import { DatePicker } from "@/components/ui/DatePicker";
+import PhotoBadge from "@/components/ui/PhotoBadge";
 import Selector from "@/components/ui/Selector";
 import { getFormuleImage, premiumImages } from "@/data/features/formules/images";
 import { useDepositSettings } from "@/hooks/useDepositSettings";
@@ -63,7 +64,8 @@ const FormuleCard = ({ product, featured = false, className }: Props) => {
       )}
     >
       {/* Photo jusqu'aux bords de la carte */}
-      <div className="aspect-video overflow-hidden rounded-t-[10px]">
+      <div className="relative aspect-video overflow-hidden rounded-t-[10px]">
+      {featured && <PhotoBadge label="Recommandée" />}
       {featured ? (
         <div className="grid h-full grid-cols-2 grid-rows-2 gap-1">
           {premiumImages.map((image, index) => (

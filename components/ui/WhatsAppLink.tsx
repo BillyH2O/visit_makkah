@@ -14,7 +14,7 @@ const WhatsAppLink = ({ children, message, className }: { children: ReactNode; m
       className
     )}
   >
-    <WhatsAppIcon className="h-5 w-5 shrink-0 text-white" />
+    <WhatsAppIcon className="h-6 w-6 shrink-0 text-white" />
     {children}
   </a>
 );

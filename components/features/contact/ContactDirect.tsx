@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import SocialLinks from "@/components/ui/SocialLinks";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import WhatsAppLink from "@/components/ui/WhatsAppLink";
 import { COMPANY } from "@/lib/legal/company";
 
@@ -11,8 +12,15 @@ const ContactDirect = () => {
   return (
   <aside className="rounded-xl bg-ink p-6 text-white md:p-8">
     <p className="text-xs font-semibold uppercase tracking-wider text-primary">{t("Contact direct")}</p>
-    <h2 className="mt-3 font-display text-xl font-bold leading-snug md:text-2xl">{t("Parlez-nous sur WhatsApp")}</h2>
-    <p className="mt-2 text-sm text-white/90">{ltr(COMPANY.phoneDisplay)}</p>
+    <div className="mt-4 flex items-center gap-4">
+      <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#25D366]">
+        <WhatsAppIcon className="h-12 w-12 text-white" />
+      </span>
+      <div>
+        <h2 className="font-display text-xl font-bold leading-snug md:text-2xl">{t("Parlez-nous sur WhatsApp")}</h2>
+        <p className="mt-1 text-sm text-white/90">{ltr(COMPANY.phoneDisplay)}</p>
+      </div>
+    </div>
     <WhatsAppLink className="mt-5 w-full">{t("Ouvrir WhatsApp")}</WhatsAppLink>
 
     {/* Sur téléphone, on ne peut pas scanner son propre écran : le bouton suffit */}

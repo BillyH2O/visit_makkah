@@ -35,7 +35,7 @@ const WhatsAppLink = ({ className = "" }: { className?: string }) => (
     rel="noopener noreferrer"
     className={`h-11 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 text-[15px] font-medium text-[#0B2A17] transition-colors hover:bg-[#1FBF5B] ${className}`}
   >
-    <WhatsAppIcon className="h-5 w-5 text-white" />
+    <WhatsAppIcon className="h-6 w-6 shrink-0 text-white" />
     {navbarData.whatsapp.label}
   </a>
 );

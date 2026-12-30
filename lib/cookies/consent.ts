@@ -1,7 +1,7 @@
 export const CONSENT_STORAGE_KEY = 'visitmakkah_cookie_consent'
 // 3 : le bandeau annonce la mesure d'audience, les anciens choix sont redemandés
 export const CONSENT_VERSION = 3
-const MAX_AGE_DAYS = 180
+export const MAX_AGE_DAYS = 180
 const CHANGE_EVENT = 'visitmakkah:consent-change'
 
 export type CookieConsent = {

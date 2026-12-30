@@ -34,7 +34,7 @@ export default async function PolitiqueConfidentialite({ params }: Props) {
           <li>{t('Documents transmis pour un visa (passeport, titre de séjour, photos) — données d’identification, parfois biométriques au sens large, traitées uniquement pour la formalité demandée')}</li>
           <li>{t('Messages de contact, WhatsApp, e-mail')}</li>
           <li>{t('Données techniques (IP, logs) et cookies nécessaires')}</li>
-          <li>{t('Mesure des visites par Google, seulement avec votre accord')}</li>
+          <li>{t('Mesure des visites par Google ; les cookies de mesure, seulement avec votre accord')}</li>
         </ul>
       </LegalSection>
 

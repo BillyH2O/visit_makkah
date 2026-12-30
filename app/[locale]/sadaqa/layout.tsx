@@ -7,8 +7,8 @@ type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata(await getI18n(params), {
     path: "/sadaqa",
-    title: "Sadaqa - Aumônes et Actes de Charité",
-    description: "Participez à des actes de charité (Sadaqa) pour votre Omra : Omra Badal, sacrifice de mouton, Sadaqa Jariya et dépôt de Coran à la Mosquée Sacrée. Faites une bonne action pendant votre pèlerinage.",
+    title: "Sadaqa à La Mecque",
+    description: "Offrez une sadaqa à La Mecque, pour vous ou pour un proche : packs d'eau, dépôt de Coran à la Mosquée Sacrée, sacrifice de mouton, Sadaqa Jariya et Omra Badal.",
     keywords: [
       "Sadaqa",
       "aumône",

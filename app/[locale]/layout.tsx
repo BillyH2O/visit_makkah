@@ -139,11 +139,11 @@ export default async function RootLayout({ children, params }: Props) {
   return (
     <html lang={locale} dir={dir} className="scroll-smooth overflow-x-hidden">
       <body className={`${fontVariables} antialiased overflow-x-clip`}>
+        <GoogleTagManager />
         <MetaTags />
         <I18nProvider locale={locale} messages={clientMessages[locale]}>
           <CatalogProvider catalog={catalog}>{children}</CatalogProvider>
           <CookieBanner />
-          <GoogleTagManager />
           <WhatsAppButton />
         </I18nProvider>
       </body>

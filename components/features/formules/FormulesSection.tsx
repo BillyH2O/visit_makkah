@@ -2,13 +2,13 @@ import { useI18n } from "@/components/i18n/I18nProvider";
 import FormuleCard from "@/components/features/formules/FormuleCard";
 import FormulesComparison from "@/components/features/formules/FormulesComparison";
 import Loader from "@/components/ui/Loader";
+import { sortFormules } from "@/data/features/formules/order";
 import { useProductsByCategory } from "@/hooks/useProducts";
 
 export const FormulesSection = () => {
   const { t } = useI18n();
-  const { data: standard, loading: standardLoading } = useProductsByCategory("OFFRE", { isPremium: false });
-  const { data: premium, loading: premiumLoading } = useProductsByCategory("OFFRE", { isPremium: true });
-  const products = [...(standard ?? []), ...(premium ?? [])];
+  const { data, loading } = useProductsByCategory("OFFRE");
+  const products = sortFormules(data ?? []);
 
   return (
     <section id="formules" className="w-full bg-[#F7F5F1] px-5 pb-20 pt-32 font-body md:px-16 xl:px-24 2xl:px-10">
@@ -22,7 +22,7 @@ export const FormulesSection = () => {
           <p className="text-sm text-stone-600">{t("Aucune Omra ne peut être accomplie durant la période du Hajj.")}</p>
         </div>
 
-        {standardLoading || premiumLoading ? (
+        {loading ? (
           <Loader label="Chargement des formules..." />
         ) : products.length === 0 ? (
           <p className="py-16 text-center text-stone-600">{t("Les formules sont momentanément indisponibles.")}</p>
@@ -30,7 +30,7 @@ export const FormulesSection = () => {
           <>
             <div className="grid grid-cols-1 gap-5 has-data-open:items-start md:grid-cols-2 xl:grid-cols-4">
               {products.map((p) => (
-                <FormuleCard key={p.id} product={p} featured={premium?.includes(p)} />
+                <FormuleCard key={p.id} product={p} featured={p.isPremium} />
               ))}
             </div>
             <FormulesComparison products={products} />

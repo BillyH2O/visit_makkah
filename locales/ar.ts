@@ -573,7 +573,8 @@ const messages: Messages = {
 
   // Cookies et page introuvable
   'Vos cookies': 'ملفات الارتباط',
-  'Certains sont nécessaires au site et au paiement. Avec votre accord, Google mesure aussi les visites, pour nous aider à améliorer le site.': 'بعضها ضروري للموقع وللدفع. وبموافقتكم، تقيس Google الزيارات أيضًا لمساعدتنا على تحسين الموقع.',
+  "Certains sont nécessaires au site et au paiement. Avec votre accord, Google en dépose aussi pour mesurer les visites et nous aider à améliorer le site.": "بعضها ضروري لعمل الموقع وللدفع. وبموافقتكم، تضع Google أيضًا ملفات لقياس الزيارات ومساعدتنا على تحسين الموقع.",
+  "Recommandée": "موصى بها",
   'En savoir plus': 'معرفة المزيد',
   'Nécessaires': 'ضرورية',
   'Toujours actifs': 'مفعّلة دائمًا',

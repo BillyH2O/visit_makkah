@@ -25,7 +25,7 @@ export default async function PolitiqueCookies({ params }: Props) {
         <p>{t('Session, tunnel de paiement Stripe, espace admin et mémorisation de votre choix cookies (6 mois). Pas de consentement requis.')}</p>
       </LegalSection>
       <LegalSection title={t('2. Cookies optionnels')}>
-        <p>{t('Mesure des visites par Google, chargée avec Google Tag Manager. Rien n’est chargé et aucun de ces cookies n’est déposé avant que vous ayez accepté. Si vous refusez, le site fonctionne de la même façon.')}</p>
+        <p>{t('Mesure des visites par Google, chargée avec Google Tag Manager. Le script de Google est présent sur chaque page, mais aucun de ces cookies n’est déposé avant que vous ayez accepté. Sans votre accord, Google reçoit seulement des signaux techniques sans cookie (page ouverte, type d’appareil). Si vous refusez, le site fonctionne de la même façon.')}</p>
         <p>{rich(t('Vous pouvez {link}. Si vous retirez votre accord, les cookies de mesure sont effacés.'), { link: <CookiePreferencesButton>{t('changer d’avis à tout moment')}</CookiePreferencesButton> })}</p>
       </LegalSection>
       <LegalSection title={t('3. Documents liés')}>

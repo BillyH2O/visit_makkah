@@ -59,7 +59,7 @@ export function CookieBanner() {
       <div className="pointer-events-auto w-full rounded-xl border border-stone-200 bg-white p-5 text-black shadow-2xl sm:max-w-[420px]">
         <h2 id="cookie-banner-title" className="font-display text-lg font-bold text-ink">{t('Vos cookies')}</h2>
         <p id="cookie-banner-desc" className="mt-1.5 text-sm leading-relaxed">
-          {t('Certains sont nécessaires au site et au paiement. Avec votre accord, Google mesure aussi les visites, pour nous aider à améliorer le site.')}{' '}
+          {t('Certains sont nécessaires au site et au paiement. Avec votre accord, Google en dépose aussi pour mesurer les visites et nous aider à améliorer le site.')}{' '}
           <Link href={LEGAL_PATHS.cookies} className="underline underline-offset-2">{t('En savoir plus')}</Link>
         </p>
         {customize && (

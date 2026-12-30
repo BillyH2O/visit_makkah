@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import Link from "@/components/i18n/Link";
+import PhotoBadge from "@/components/ui/PhotoBadge";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -10,6 +11,8 @@ type Props = {
   image: string;
   imageAlt?: string;
   imageClassName?: string;
+  /** Petite étiquette sur la photo */
+  badge?: string;
   title: string;
   text?: string;
   /** En centimes ; sans prix, la carte affiche « Sur devis » */
@@ -20,7 +23,7 @@ type Props = {
 };
 
 /** Carte photo commune à l'accueil et aux sadaqas */
-const PhotoCard = ({ href, image, imageAlt = "", imageClassName, title, text, price, oldPrice, priceLabel, className }: Props) => {
+const PhotoCard = ({ href, image, imageAlt = "", imageClassName, badge, title, text, price, oldPrice, priceLabel, className }: Props) => {
   const { t, price: format } = useI18n();
   return (
   <Link
@@ -38,6 +41,7 @@ const PhotoCard = ({ href, image, imageAlt = "", imageClassName, title, text, pr
         sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
         className={cn("object-cover transition-transform duration-300 group-hover:scale-105", imageClassName)}
       />
+      {badge && <PhotoBadge label={badge} />}
     </span>
     <span className="flex flex-1 flex-col p-4 sm:p-5">
       <span className="font-display text-base font-bold leading-snug text-ink sm:text-lg">{t(title)}</span>
