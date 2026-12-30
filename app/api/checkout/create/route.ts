@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { productTexts } from '@/lib/i18n/product'
 import { i18nFor } from '@/lib/i18n/server'
 import { stripe } from '@/lib/stripe'
 import { calculateOrderAmounts } from '@/lib/pricing'
@@ -101,6 +102,8 @@ export async function POST(req: NextRequest) {
       return new Response('Product not found or inactive', { status: 404 })
     }
 
+    const texts = productTexts(product.metadata, locale)
+    const title = texts.title || t(product.name)
     const defaultPrice = product.prices[0]
     if (!defaultPrice || defaultPrice.unitAmount == null || !defaultPrice.currency) {
       return new Response('Product has no active price', { status: 400 })
@@ -273,9 +276,9 @@ export async function POST(req: NextRequest) {
             currency: defaultPrice.currency,
             unit_amount: baseUnitAmountDeposit,
             product_data: {
-              name: periodName ? `${t(product.name)} (${t(periodName)})` : t(product.name),
+              name: periodName ? `${title} (${t(periodName)})` : title,
               description: (() => {
-                const baseDesc = stripHtmlTags(html(product.description || ''))
+                const baseDesc = stripHtmlTags(texts.description || html(product.description || ''))
                 const depositText = depositFactor < 1 
                   ? `\n\n* ${t("Paiement de {percent} % d'acompte. Le reste sera à payer sur place.", { percent: depositPercent })}`
                   : ''

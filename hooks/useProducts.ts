@@ -1,6 +1,8 @@
 "use client"
 import { useEffect, useMemo, useState } from 'react'
 import { useCatalog } from '@/components/layout/CatalogProvider'
+import { useI18n } from '@/components/i18n/I18nProvider'
+import { localizeProduct } from '@/lib/i18n/product'
 import type { ProductDTO } from '@/types/product'
 
 type UseProductsOptions = {
@@ -12,6 +14,7 @@ type UseProductsOptions = {
 export function useProductsByCategory(category: 'OFFRE' | 'SADAQA' | 'VISA' | 'SERVICE', options?: UseProductsOptions) {
   const { limit, isPremium, isHighlight } = options ?? {}
   const catalog = useCatalog()
+  const { locale } = useI18n()
   // Déjà dans la page : aucune requête à attendre
   const ready = useMemo(
     () =>
@@ -47,7 +50,7 @@ export function useProductsByCategory(category: 'OFFRE' | 'SADAQA' | 'VISA' | 'S
         const res = await fetch(`/api/products?${params.toString()}`, { signal: controller.signal })
         if (!res.ok) throw new Error(`Failed to fetch products (${res.status})`)
         const json = await res.json()
-        if (!cancelled) setData(json.products as ProductDTO[])
+        if (!cancelled) setData((json.products as ProductDTO[]).map((product) => localizeProduct(product, locale)))
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e : new Error('Failed to fetch products'))
       } finally {
@@ -59,7 +62,7 @@ export function useProductsByCategory(category: 'OFFRE' | 'SADAQA' | 'VISA' | 'S
       cancelled = true
       controller.abort()
     }
-  }, [hasCatalog, category, limit, isPremium, isHighlight])
+  }, [hasCatalog, category, limit, isPremium, isHighlight, locale])
 
   return ready ? { data: ready, loading: false, error: null } : { data, loading, error }
 }

@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { stripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
+import { productTexts } from '@/lib/i18n/product'
 import { i18nFor } from '@/lib/i18n/server'
 import { sendMail } from '@/lib/mail'
 import { createCalendarEvent } from '@/lib/google-calendar'
@@ -354,7 +355,7 @@ ${order.items.map(item => `• ${item.name} × ${item.quantity}`).join('\n')}
               throw new Error('SMTP not configured - cannot send email')
             }
             // E-mail dans la langue choisie par le client sur le site
-            const { t, dir, date: formatDay } = i18nFor(session.metadata?.locale)
+            const { locale, t, dir, date: formatDay } = i18nFor(session.metadata?.locale)
             const orderTotal = (order.totalAmount / 100).toFixed(2)
             const currencySymbol = order.currency.toUpperCase() === 'EUR' ? '€' : order.currency
             const reservationDateStr = order.reservationDate
@@ -368,7 +369,7 @@ ${order.items.map(item => `• ${item.name} × ${item.quantity}`).join('\n')}
             const itemsList = order.items
               .map(
                 (item) =>
-                  `• ${t(item.name)} × ${item.quantity} - ${((item.unitAmount * item.quantity) / 100).toFixed(2)}${currencySymbol}`
+                  `• ${productTexts(item.product?.metadata, locale).title || t(item.name)} × ${item.quantity} - ${((item.unitAmount * item.quantity) / 100).toFixed(2)}${currencySymbol}`
               )
               .join('\n')
 

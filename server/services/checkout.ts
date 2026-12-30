@@ -1,3 +1,5 @@
+import type { Locale } from '@/lib/i18n/config'
+import { productTexts } from '@/lib/i18n/product'
 import { prisma } from '@/lib/prisma'
 
 export type CheckoutSummary = {
@@ -14,7 +16,7 @@ export type CheckoutSummary = {
 }
 
 /** Récapitulatif d'un paiement, retrouvé avec l'identifiant de session que Stripe met dans l'adresse */
-export async function getCheckoutSummary(sessionId: string): Promise<CheckoutSummary | null> {
+export async function getCheckoutSummary(sessionId: string, locale: Locale): Promise<CheckoutSummary | null> {
   if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(sessionId)) return null
   try {
     const order = await prisma.order.findUnique({
@@ -41,7 +43,7 @@ export async function getCheckoutSummary(sessionId: string): Promise<CheckoutSum
     return {
       paid,
       number: order.orderNumber,
-      product: item.product?.detailTitle || item.name,
+      product: productTexts(item.product?.metadata, locale).title || item.product?.detailTitle || item.name,
       category: item.product?.category.code ?? null,
       people: metadata?.peopleCount ?? null,
       unit: metadata?.unit ?? 'Personnes',

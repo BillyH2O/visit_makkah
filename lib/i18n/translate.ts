@@ -64,6 +64,11 @@ export function createI18n(locale: Locale, messages: Messages = {}) {
       .join('')
   }
 
+  /** Vrai si tout le texte a une traduction dans le dossier locales */
+  const known = (source: string) =>
+    lookup(index, source) !== undefined ||
+    source.split(/<[^>]+>/).every((part) => !/\p{L}/u.test(part) || lookup(index, part) !== undefined)
+
   const number = (value: number, digits = 2) => value.toLocaleString(intl, { maximumFractionDigits: digits })
 
   /** Garde un prix, un numéro ou une adresse dans le bon sens au milieu d'un texte arabe */
@@ -78,6 +83,7 @@ export function createI18n(locale: Locale, messages: Messages = {}) {
     intl,
     t,
     html,
+    known,
     number,
     money,
     /** Prix en centimes ; sans prix, « Sur devis » */

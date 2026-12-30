@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { NextRequest } from 'next/server'
 import type { OrderMetadata } from '@/lib/follow-up'
 import { escapeHtml } from '@/lib/html'
+import { productTexts } from '@/lib/i18n/product'
 import { i18nFor } from '@/lib/i18n/server'
 import { sendMail } from '@/lib/mail'
 import { calculatePrice } from '@/lib/pricing'
@@ -152,7 +153,7 @@ export async function POST(req: NextRequest) {
       ]
       const outro = [t('Cordialement,'), 'Visit Makkah']
       const translated: Record<string, string> = {
-        Formule: t(product.detailTitle || product.name),
+        Formule: productTexts(product.metadata, locale).title || t(product.detailTitle || product.name),
         'Date souhaitée': validDay ? formatDay(validDay, { dateStyle: 'full', timeZone: 'UTC' }) : '',
         'Montant total': price != null ? money(Math.round(price)) : t('Sur devis'),
       }

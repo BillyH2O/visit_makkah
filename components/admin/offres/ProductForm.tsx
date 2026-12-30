@@ -3,6 +3,9 @@ import { useState } from 'react'
 import type { AdminProduct } from '@/hooks/useAdminProducts'
 import SaveButton from '@/components/admin/common/SaveButton'
 import Image from 'next/image'
+import ProductTranslationsFields, { cleanTranslations } from '@/components/admin/offres/ProductTranslationsFields'
+import { sadaqaContent } from '@/data/features/sadaqa/content'
+import type { ProductTranslations } from '@/lib/i18n/product'
 import { getFormuleImage } from '@/data/features/formules/images'
 
 type Props = {
@@ -35,6 +38,7 @@ export default function ProductForm({ product, onSave, onCancel }: Props) {
     })(),
     imageClassName: (product?.metadata as { imageClassName?: string } | null)?.imageClassName || '',
   })
+  const [translations, setTranslations] = useState<ProductTranslations>(product?.metadata?.translations ?? {})
   const [saving, setSaving] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -46,6 +50,7 @@ export default function ProductForm({ product, onSave, onCancel }: Props) {
         price: formData.price && formData.price.trim() !== '' ? Number.parseFloat(formData.price) : null,
         firstPrice: formData.firstPrice && formData.firstPrice.trim() !== '' ? Number.parseFloat(formData.firstPrice) : null,
         metadata: {
+          ...product?.metadata,
           infoLabel: formData.infoLabel || undefined,
           includedPeople:
             typeof formData.includedPeople === 'string'
@@ -56,6 +61,7 @@ export default function ProductForm({ product, onSave, onCancel }: Props) {
               ? Math.round(Number.parseFloat(formData.extraPerPersonEuro) * 100)
               : undefined,
           imageClassName: formData.imageClassName.trim() || undefined,
+          translations: cleanTranslations(translations),
         },
       }
       await onSave(payload)
@@ -214,6 +220,18 @@ export default function ProductForm({ product, onSave, onCancel }: Props) {
           />
         </div>
       </div>
+
+      <ProductTranslationsFields
+        french={{
+          title: formData.detailTitle || formData.name,
+          description: formData.longDescriptionHtml,
+          infoLabel: formData.infoLabel,
+          landingBio: formData.landingBio,
+        }}
+        value={translations}
+        onChange={setTranslations}
+        fixedInCode={!!product && product.slug in sadaqaContent}
+      />
 
       <details className="rounded-lg border border-stone-200 p-4">
         <summary className="cursor-pointer text-sm font-medium">Réglages techniques</summary>

@@ -131,7 +131,7 @@ export const revalidate = 300;
 
 export default async function RootLayout({ children, params }: Props) {
   const { locale, dir } = await getI18n(params);
-  const catalog = await getCatalog().catch((error) => {
+  const catalog = await getCatalog(locale).catch((error) => {
     console.error("[catalog] error:", error);
     return null;
   });

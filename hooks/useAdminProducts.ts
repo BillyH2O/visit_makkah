@@ -1,6 +1,15 @@
 "use client"
 import { useEffect, useState } from 'react'
+import type { ProductTranslations } from '@/lib/i18n/product'
 import type { CategoryCode } from '@/types/product'
+
+type AdminProductMetadata = {
+  infoLabel?: string
+  includedPeople?: number
+  extraPerPersonCents?: number
+  imageClassName?: string
+  translations?: ProductTranslations
+}
 
 export type AdminProduct = {
   id: string
@@ -20,7 +29,7 @@ export type AdminProduct = {
   firstPrice?: number | null
   imageUrl?: string
   categoryCode: CategoryCode
-  metadata?: { infoLabel?: string; includedPeople?: number; extraPerPersonCents?: number; imageClassName?: string } | null
+  metadata?: AdminProductMetadata | null
 }
 
 export function useAdminProducts(category?: CategoryCode) {
@@ -53,7 +62,7 @@ export function useAdminProducts(category?: CategoryCode) {
           detailColorHex?: string | null
           isPremium: boolean
           active: boolean
-          metadata?: { infoLabel?: string; includedPeople?: number; extraPerPersonCents?: number; imageClassName?: string } | null
+          metadata?: AdminProductMetadata | null
           prices: Array<{ unitAmount?: number | null; compareAtUnitAmount?: number | null }>
           images: Array<{ url: string }>
           category: { code: CategoryCode }

@@ -43,7 +43,7 @@ export default async function CheckoutSuccessPage({ params, searchParams }: Prop
   const i18n = await getI18n(params);
   const { t } = i18n;
   const { session_id } = await searchParams;
-  const order = typeof session_id === "string" ? await getCheckoutSummary(session_id) : null;
+  const order = typeof session_id === "string" ? await getCheckoutSummary(session_id, i18n.locale) : null;
 
   return (
     <div className={order ? "grid items-start gap-5 lg:grid-cols-[1.35fr_1fr]" : "mx-auto max-w-2xl"}>
