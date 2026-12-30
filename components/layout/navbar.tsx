@@ -45,7 +45,7 @@ export const Navbar = () => (
         <Logo />
       </Link>
 
-      <ul className="hidden items-center gap-7 lg:flex">
+      <ul className="hidden items-center gap-4 lg:flex xl:gap-7">
         {navbarData.menuItems.map((item) => (
           <li key={item.label}>
             <Link

@@ -1,7 +1,8 @@
+import { SERVICE_TYPES, serviceHref } from "@/lib/services";
+
 const menuItems = [
   { label: "Omra", href: "/formules" },
-  { label: "Visite Médine", href: "/formules" },
-  { label: "Nos Services", href: "/services" },
+  ...SERVICE_TYPES.map(({ value, label }) => ({ label, href: serviceHref(value) })),
   { label: "Sadaqa", href: "/sadaqa" },
   { label: "Visa", href: "/visa" },
   { label: "Contact", href: "/contact" },

@@ -8,7 +8,7 @@ import { useDepositSettings } from "@/hooks/useDepositSettings";
 import { useProductAvailability } from "@/hooks/useProductAvailability";
 import { useProductPriceForDate } from "@/hooks/useProductPriceForDate";
 import { calculatePrice } from "@/lib/pricing";
-import { reservationHref } from "@/lib/reservation";
+import { isTransport, reservationHref } from "@/lib/reservation";
 import { cn } from "@/lib/utils";
 import type { ProductDTO } from "@/types/product";
 
@@ -20,7 +20,10 @@ const parseLocalDate = (value: string) => {
   return new Date(year, month - 1, day);
 };
 
-const FormuleCard = ({ product, featured = false }: { product: ProductDTO; featured?: boolean }) => {
+type Props = { product: ProductDTO; featured?: boolean; className?: string };
+
+/** Carte commune aux formules et aux services */
+const FormuleCard = ({ product, featured = false, className }: Props) => {
   const [peopleCount, setPeopleCount] = useState<number | undefined>(undefined);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const { data: availability } = useProductAvailability(product.id);
@@ -43,12 +46,14 @@ const FormuleCard = ({ product, featured = false }: { product: ProductDTO; featu
 
   const title = product.detailTitle || product.name;
   const photo = getFormuleImage(product.slug);
+  const byVehicle = isTransport(product);
 
   return (
     <article
       className={cn(
         "flex flex-col rounded-xl bg-white p-4 text-black",
-        featured ? "border-2 border-ink" : "border-t-[3px] border-primary"
+        featured ? "border-2 border-ink" : "border-t-[3px] border-primary",
+        className
       )}
     >
       {featured ? (
@@ -87,7 +92,7 @@ const FormuleCard = ({ product, featured = false }: { product: ProductDTO; featu
         {extraPerPersonCents > 0 && includedPeople > 0 && (
           <p>+{Math.round(extraPerPersonCents / 100)}€ par personne supplémentaire</p>
         )}
-        {depositEnabled && <p>Acompte de {depositPercent} %, le reste à payer sur place.</p>}
+        {depositEnabled && price != null && <p>Acompte de {depositPercent} %, le reste à payer sur place.</p>}
       </div>
 
       <div className="mt-3 flex flex-col gap-3">
@@ -99,9 +104,16 @@ const FormuleCard = ({ product, featured = false }: { product: ProductDTO; featu
           placeholder="Choisir une date"
           className="h-11"
         />
-        <Selector value={peopleCount} onValueChange={setPeopleCount} triggerClassName="w-full! h-11!" />
+        <Selector
+          value={peopleCount}
+          onValueChange={setPeopleCount}
+          isTransport={byVehicle}
+          placeholder={byVehicle ? "Nombre de véhicules" : undefined}
+          label={byVehicle ? "Nombre de véhicules" : undefined}
+          triggerClassName="w-full! h-11!"
+        />
         <Button
-          label="Réserver"
+          label={price != null ? "Réserver" : "Demander un devis"}
           variant="primary"
           size="sm"
           href={reservationHref(product.id, { date: selectedDate, people: peopleCount })}

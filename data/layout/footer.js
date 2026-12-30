@@ -19,12 +19,12 @@ export const footerData = {
     {
       label: 'Services',
       links: [
-        { title: 'Réservation d\'hôtel', href: '/services' },
-        { title: 'Omra privée', href: '/services' },
-        { title: 'Visite des lieux sacrés à Makkah', href: '/services' },
-        { title: 'Visite guidée à Médine', href: '/services' },
-        { title: 'Transport aéroport vers hôtel', href: '/services' },
-        { title: 'Transport gare vers hôtel', href: '/services' },
+        { title: 'Réservation d\'hôtel', href: '/services?type=hotel' },
+        { title: 'Omra privée', href: '/services?type=omra-privee' },
+        { title: 'Visite des lieux sacrés à Makkah', href: '/services?type=visites' },
+        { title: 'Visite guidée à Médine', href: '/services?type=visites' },
+        { title: 'Transport aéroport vers hôtel', href: '/services?type=transferts' },
+        { title: 'Transport gare vers hôtel', href: '/services?type=transferts' },
       ],
     },
     {
